@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国产算力链｜产业链调研｜2026-11-29</title>
+<meta name="description" content="2026 三季报显示国产算力链利润池集中在存储与制造，而非 GPU 设计；板块 PE 已从 93x 压到 30x，11-27 政策脉冲修复资金面，2027 产能与订单才是分水岭。">
+<!-- rpnav-published: 2026-11-29 23:55 -->
+<!-- rpnav-title: 国产算力链：利润在存储与制造，估值在等 2027 -->
+<!-- rpnav-tag: AI 算力产业链 -->
+<!-- rpnav-summary: 长鑫科技前三季归母 1,320 亿元、中芯国际 73 亿元，远高于寒武纪 37 亿元与海光 28 亿元；2026 是业绩兑现年、股价杀估值年，11-27 只修复资金面。 -->
+<!-- rpnav-keywords: 国产算力 寒武纪 688256 海光信息 688041 中芯国际 688981 长鑫科技 688825 工业富联 601138 中际旭创 300308 HBM -->
+<!-- rpnav-priority: 高 -->
+<!-- rpnav-priority-detail: 按瓶颈硬度、利润可验证度与估值容错排序：长鑫科技、中芯国际、寒武纪、中际旭创、工业富联、长电科技。 -->
+<link rel="stylesheet" href="report-template.css" data-report-template="v1">
+<style>
+  .rp-hero{border-top:3px solid var(--gold)}
+  .rp-hero h1{letter-spacing:-.015em}
+  .rp-sub{max-width:62em}
+  .rp-kpi .rp-value{font-variant-numeric:tabular-nums}
+  .rp-chain--8{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rp-matrix td{vertical-align:top}
+  .rp-matrix .rp-num,.rp-matrix .rp-nowrap{white-space:nowrap}
+  .rp-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .rp-card-grid .rp-stock-card{margin:0}
+  .rp-tight p{margin:.35em 0}
+  @media(max-width:1080px){.rp-chain--8{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-card-grid{grid-template-columns:1fr}}
+  @media(max-width:640px){.rp-chain--8{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="rp-doc">
+<main class="rp-wrap">
+  <a class="rp-home-link" href="../research/index.html" data-report-page-home>← 返回报告库</a>
+
+  <header class="rp-hero">
+    <p class="rp-eyebrow">产业链调研 · 2026-11-29</p>
+    <h1>国产算力链：利润在存储与制造，估值在等 2027</h1>
+    <p class="rp-sub">2026 年三季报把利润池摊开了：长鑫科技前三季归母 1,320 亿元，是寒武纪、海光、中芯、工业富联四家之和的 2.4 倍；但全年是杀估值年，AI 算力指数最大回撤 43%，板块 PE 从 93x 压到 30x。11-27 的政策脉冲修复的是资金面，不是 2027 年的产能与订单。</p>
+    <div class="rp-meta">
+      <span class="rp-chip">调研日期 2026-11-29</span>
+      <span class="rp-chip">数据截至 2026-11-27 收盘</span>
+      <span class="rp-chip">财务期 2026 年三季报</span>
+      <span class="rp-chip">币种 CNY</span>
+      <span class="rp-chip">方法 Serenity 产业链瓶颈分析 + 公司全景与阵型 + 市场叙事与资金结构 + 退出条件</span>
+    </div>
+  </header>
+
+  <section class="rp-section" id="conclusion">
+    <p class="rp-chapter-no">01 / 一页结论</p>
+    <h2>利润在存储与制造，弹性在 GPU 设计，估值在等 2027</h2>
+
+    <div class="rp-takeaway">
+      <p><strong>这轮行情最大的预期差不是“国产芯片能不能用”，而是“利润落在谁手里”。</strong>2026 年三季报给出的答案很直接：长鑫科技归母 1,320 亿元、中芯国际 73 亿元；被市场当成旗手的 GPU 设计公司，寒武纪 37 亿元、海光 28 亿元。第二层预期差是估值——同一批公司利润增速 50%–900%，股价却从 6 月高点回撤 40%–74%，板块 PE 从 93x 压到 30x。</p>
+    </div>
+
+    <div class="rp-grid rp-four">
+      <div class="rp-kpi">
+        <p class="rp-label">长鑫科技 9M 归母</p>
+        <p class="rp-value">1,320 亿元</p>
+        <p class="rp-note">同比 +2,601%；是寒武纪、海光、中芯、富联四家之和的 2.4 倍。来源：公司三季报，2026-10-31 前披露。</p>
+      </div>
+      <div class="rp-kpi">
+        <p class="rp-label">AI 算力指数最大回撤</p>
+        <p class="rp-value rp-down">-43.43%</p>
+        <p class="rp-note">2026 年初至 11-13 累计 -16.13%。来源：证券市场周刊，2026-11-24。</p>
+      </div>
+      <div class="rp-kpi">
+        <p class="rp-label">板块 PE（整体法）</p>
+        <p class="rp-value">30.08x</p>
+        <p class="rp-note">7 月高点 92.92x；半导体同期 153.95x→33.52x。媒体统计口径，非本稿测算。</p>
+      </div>
+      <div class="rp-kpi">
+        <p class="rp-label">11-27 样本涨停</p>
+        <p class="rp-value rp-up">76 / 80</p>
+        <p class="rp-note">中位数 +13.48%，成交 2,976 亿元；科创50 单日 +15.07%。属政策驱动，不是业绩驱动。</p>
+      </div>
+    </div>
+
+    <h3>三条判断</h3>
+    <p><strong>产业：需求不是瓶颈，制造、HBM 与光芯片才是。</strong>2026 年上半年中国 AI 加速卡出货 200.8 万颗，国产合计约六成；2026Q2 中国 AI 服务器收入 121.6 亿美元、同比 +67.3%（IDC）。但中芯 14nm 及以下月产能只有 7.9 万片、占其总产能 7.1%，7nm 级平台中芯南方仅 3.5 万片/月；长鑫 HBM3 要到 2026 年底才量产、规模供货看 2027；光芯片端，200G EML 缺口约 20%、400mW CW 激光器缺口约 17%（中信证券测算）。需求越旺，瓶颈越值钱，也越难放量。</p>
+    <p><strong>盈利：整机与配套是“规模不经济”，利润在存储、光模块、PCB/CCL。</strong>工业富联毛利率 7.09%、浪潮 8.6%、华勤 7.6%、神州数码 3.2%；电源温控的英维克、申菱前三季归母分别 -7.6%、-5.4%，麦格米特扣非 -10.6%，欧陆通 -98.4%。“卖铲子”不等于赚钱。真正厚利在长鑫（毛利率 86.9%）、中际旭创（46.4%）、沪电（40.9%）、生益（35.4%）。</p>
+    <p><strong>交易：11-27 是政策底与情绪底，不是业绩底。</strong>国常会 285 字稳市表述、中央汇金类“平准基金”定位、广东算力规划与 BIS 断供共同点燃了单日涨停潮；但 12-07 摩尔线程 39.55% 解禁（市值 567 亿元）、12 月美联储议息、2027 年北美与国内 capex 指引，才是决定反弹能否变成趋势的变量。</p>
+
+    <h3>研究优先级：先研究谁</h3>
+    <p class="rp-note">研究优先级按“瓶颈硬度 × 利润可验证度 × 估值容错”排序，只表示下一步研究顺序，不是收益预测。价格与估值均为 2026-11-27 收盘。</p>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead>
+          <tr><th>顺序</th><th>公司</th><th>产业位置</th><th>先研究它的理由</th><th>上调条件</th><th>证伪条件</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rp-num">1</td>
+            <td><strong>长鑫科技</strong><br><span class="rp-ticker">688825</span></td>
+            <td>DRAM / HBM 制造</td>
+            <td>9M 归母 1,320 亿元、毛利率 86.9%、经营现金流/营收 0.9；市值 2.51 万亿元、PE TTM 14.2x；较 8-17 高点回撤 40%。HBM3 2026 年底量产、2027 规模供货。</td>
+            <td>HBM3 良率披露且达 70% 以上；2027 年 HBM 收入占比超过 15%；DRAM 价格 2027H1 不见顶。</td>
+            <td>DRAM 现货价格连续两季下跌；HBM 客户认证延后；2027-07 首发解禁前出现大股东减持。</td>
+          </tr>
+          <tr>
+            <td class="rp-num">2</td>
+            <td><strong>中芯国际</strong><br><span class="rp-ticker">688981</span></td>
+            <td>先进制程代工</td>
+            <td>唯一 7nm 级平台，Q3 利用率 97.3%、毛利率 29.9%；但 Q3 capex 10.94 亿美元、环比 -41%，2026 年 12 英寸月产能净增仅约 4 万片。PE 2026E 约 153x。</td>
+            <td>2027 年 capex 重回 60 亿美元以上；14nm 以下产能获批扩张；大基金三期增资落地到产能。</td>
+            <td>利用率跌破 90%；先进制程许可进一步收紧；2027 年收入指引低于 +15%。</td>
+          </tr>
+          <tr>
+            <td class="rp-num">3</td>
+            <td><strong>寒武纪</strong><br><span class="rp-ticker">688256</span></td>
+            <td>AI ASIC 设计</td>
+            <td>9M 营收 +106.8%、归母 +131.5%、净利率 39%；但存货 116.65 亿元（542 天）、预付款 30.44 亿元，经营现金流仅 2.28 亿元；2025 年前五客户占 88.66%。</td>
+            <td>合同负债回升至 5 亿元以上；思元 690 进入头部云厂集采；2027 年订单可见度覆盖两个季度。</td>
+            <td>存货周转天数继续上升且现金流转负；第一大客户收入占比回升；2026 年报预告低于 60 亿元。</td>
+          </tr>
+          <tr>
+            <td class="rp-num">4</td>
+            <td><strong>中际旭创</strong><br><span class="rp-ticker">300308</span></td>
+            <td>800G / 1.6T 光模块</td>
+            <td>9M 营收 +178%、归母 +212%、毛利率 46.4%、经营现金流/营收 11.5%；PE 2026E 20.6x，较 2026 高点 -62.6%。这是“业绩兑现 + 估值最低”的组合。</td>
+            <td>1.6T 2027 年出货占比超过 30%；北美 CSP 2027 capex 指引上修；毛利率维持 45% 以上。</td>
+            <td>北美 capex 指引下修超过 10%；800G 价格年降超过 20%；单季毛利率跌破 40%。</td>
+          </tr>
+          <tr>
+            <td class="rp-num">5</td>
+            <td><strong>工业富联</strong><br><span class="rp-ticker">601138</span></td>
+            <td>AI 服务器 ODM</td>
+            <td>9M 归母 403.7 亿元、+79.5%，PE 2026E 16.9x；云计算占收入 66.75%，Q3 AI-ASIC 服务器出货同比 +1.5 倍。但毛利率仅 7.09%、经营现金流/营收 0.3%、负债率 67.1%。</td>
+            <td>毛利率回升至 8% 以上；AI 服务器收入单列；经营现金流/营收转正至 3% 以上。</td>
+            <td>AI 服务器出货增速跌破 30%；北美客户砍单；应收账款周转天数超过 90 天。</td>
+          </tr>
+          <tr>
+            <td class="rp-num">6</td>
+            <td><strong>长电科技</strong><br><span class="rp-ticker">600584</span></td>
+            <td>先进封装</td>
+            <td>HBM3E 8 层已量产、12 层 2026-06 量产（媒体，未证实）；高深宽比 TSV 样品试制（公告 2026-11-02）；临港 78 亿元一期 2028H2 投产；PE 2026E 45.2x。</td>
+            <td>12 层 HBM 量产获客户确认；先进封装收入占比超过 25%；临港项目提前投产。</td>
+            <td>12 层量产再延后两个季度；capex 上调但毛利率不升；大客户转单给通富/甬矽。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">来源：各公司 2026 年三季报、东方财富 F10（2026-10-31 前披露）、IDC（2026-10）、证券市场周刊（2026-11-24）、公司公告（2026-11-02）。估值按前三季扣非×4/3 年化，非卖方一致预期。</p>
+
+    <h3>市场阶段与本稿与共识的差异</h3>
+    <div class="rp-grid rp-two">
+      <div class="rp-callout">
+        <p><strong>市场阶段：泡沫破裂后的政策底反弹。</strong>创业板自 6 月高点回撤 44.1%、科创50 回撤 39.0%，两融从 3 万亿降到 2.2 万亿，公募电子持仓从 43.4% 降到 35.8%。11-27 的涨停潮是超跌 + 政策 + 断供三因素叠加，广度极大（80/80），但只持续一天还不足以确认趋势。</p>
+      </div>
+      <div class="rp-goodbox">
+        <p><strong>与共识的三点差异：</strong>①共识把寒武纪当旗手，本稿认为利润池在长鑫、弹性在光模块与 PCB；②共识把 11-27 当反转，本稿认为政策底≠业绩底，12 月解禁与 2027 capex 是硬约束；③共识用 PE 判断贵贱，本稿用“瓶颈硬度 × 现金流 × 估值容错”分阵型——佰维 5.5x、江波龙 4.9x 的低 PE，可能是周期顶而不是便宜。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rp-section" id="industry">
+    <p class="rp-chapter-no">02 / 产业事实与瓶颈地图</p>
+    <h2>需求没有证伪，瓶颈在制造、HBM 与光芯片</h2>
+
+    <h3>2.1 需求：2026 没有证伪，2027 争的是斜率</h3>
+    <p>2026 年的需求由三条线共同支撑：互联网大厂资本开支、运营商算力投资、以及推理侧 Token 消耗。三条线在 2026 年都是加速的，分歧不在“有没有需求”，而在 2027 年的增速斜率——这恰好是当前估值最敏感的部分。</p>
+    <div class="rp-table-wrap">
+      <table>
+        <thead><tr><th>主体</th><th>2026 年已披露投入</th><th>同比</th><th>2027 口径</th><th>来源 / 日期</th></tr></thead>
+        <tbody>
+          <tr><td>阿里巴巴</td><td>FY27Q2（7–9 月）capex 504.77 亿元；AI 云收入 609.73 亿元</td><td>capex +60%、云 +53%</td><td>2027 与 2028H1 为投入高峰，2028H2 FCF 转正；20GW 目标或下调</td><td>财联社，2026-11-19</td></tr>
+          <tr><td>腾讯</td><td>Q3 capex 814.33 亿元；预付款从 245 亿元增至 1,629 亿元</td><td>+527%</td><td>2026 剩余及 2027 季度 capex 维持峰值，2028 回落；推理已可用国产芯片</td><td>证券时报，2026-11-18</td></tr>
+          <tr><td>字节跳动</td><td>计划超过 2,000 亿元（较初稿 +25%），另有传讨论至 700 亿美元</td><td>未获取到</td><td>未获取到</td><td>大众网 2026-05-10；TrendForce 2026-05-11</td></tr>
+          <tr><td>百度</td><td>Q3 capex 73.49 亿元</td><td>+116%</td><td>未获取到</td><td>虎嗅，2026-11-17</td></tr>
+          <tr><td>三大运营商</td><td>2026 年合计 2,596 亿元；电信算力 255 亿元（占 35%）、移动算力网络 +62.4%、联通算力占比 &gt;35%</td><td>合计 -9%，算力分项 +26%~+62%</td><td>移动 2027 年算力投资 &gt;1,000 亿元</td><td>观点网 2026-11-14；C114 2026-03-31</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rp-grid rp-three">
+      <div class="rp-kpi"><p class="rp-label">2026H1 中国 AI 加速卡</p><p class="rp-value">200.8 万颗</p><p class="rp-note">英伟达 33.8%（67.8 万颗，同比 -44%）、华为 28.5%（57.2 万颗）、寒武纪 4.6%（9.2 万颗），国产合计约六成。IDC / 集微，2026-10。</p></div>
+      <div class="rp-kpi"><p class="rp-label">OpenRouter 周 Token</p><p class="rp-value">210 万亿</p><p class="rp-note">11-16 至 11-22，环比 +8.25%；中国大模型周 Token 连续 30 周超美国。来源：OpenRouter，2026-11。</p></div>
+      <div class="rp-kpi"><p class="rp-label">2026Q2 中国 AI 服务器</p><p class="rp-value">121.6 亿美元</p><p class="rp-note">同比 +67.3%。IDC，2026-09。需求侧的高增与整机 7%–9% 的毛利率同时存在。</p></div>
+    </div>
+
+    <h3>2.2 八层链条：瓶颈只有四处</h3>
+    <div class="rp-chain rp-chain--8">
+      <div class="rp-node"><b>设备 / 材料</b>北方华创、中微公司、沪硅产业<span class="rp-small">增速放缓：北方华创 9M 营收 +15.3%、存货 448 天</span></div>
+      <div class="rp-node rp-bottleneck"><b>先进制程</b>中芯国际、华虹公司<span class="rp-small">瓶颈：7nm 级仅 3.5 万片/月，capex 连续三季下降</span></div>
+      <div class="rp-node rp-bottleneck"><b>存储 / HBM</b>长鑫科技、兆易创新、佰维、江波龙<span class="rp-small">瓶颈：HBM3 2026 年底量产，良率未披露</span></div>
+      <div class="rp-node"><b>先进封装</b>长电科技、通富微电、甬矽电子、华天科技<span class="rp-small">HBM3E 8 层量产，12 层待确认；2.5D 送样</span></div>
+      <div class="rp-node"><b>芯片设计</b>寒武纪、海光、沐曦、摩尔线程、燧原<span class="rp-small">弹性最大，但客户集中、备货激进、现金流弱</span></div>
+      <div class="rp-node rp-bottleneck"><b>整机 / 交换</b>工业富联、浪潮、紫光、锐捷、盛科<span class="rp-small">瓶颈在交换芯片：25.6T 量产、51.2T 仍在研发</span></div>
+      <div class="rp-node rp-bottleneck"><b>光互连 / PCB</b>中际旭创、新易盛、沪电、生益<span class="rp-small">瓶颈在上游：200G EML 缺口约 20%，高端 PCB 排单至 2028</span></div>
+      <div class="rp-node"><b>IDC / 电力 / 温控</b>润泽、光环、英维克、申菱<span class="rp-small">局部约束：一线城市能耗指标与绿电；温控价格战</span></div>
+    </div>
+    <p class="rp-note">读法：金色边框为瓶颈层。瓶颈不等于好投资——中芯瓶颈最硬但估值 153x，长鑫瓶颈硬但刚经历 40% 回撤；非瓶颈也不等于没利润——光模块的利润兑现度全链最高，整机的收入弹性最大。光芯片是“上游瓶颈、下游兑现”的分界点。</p>
+
+    <h3>利润分布：谁在真正赚钱</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>环节</th><th class="rp-num">毛利率</th><th class="rp-num">9M 归母（亿元）</th><th>代表公司</th><th>本稿判断</th></tr></thead>
+        <tbody>
+          <tr><td>存储 / HBM</td><td class="rp-num">86.9%</td><td class="rp-num">1,320</td><td>长鑫科技</td><td><span class="rp-tag rp-good">利润池</span> DRAM 超级周期 + HBM 期权</td></tr>
+          <tr><td>光模块</td><td class="rp-num">46%–48%</td><td class="rp-num">336</td><td>中际旭创 222、新易盛 114</td><td><span class="rp-tag rp-good">兑现</span> 海外 AI capex 的直接受益者</td></tr>
+          <tr><td>光芯片</td><td class="rp-num">81.7%</td><td class="rp-num">10</td><td>源杰科技</td><td><span class="rp-tag rp-good">稀缺</span> 200G EML / CW 缺口，定价权最强；市值小、客户集中</td></tr>
+          <tr><td>PCB / CCL</td><td class="rp-num">35%–41%</td><td class="rp-num">123</td><td>沪电 56、生益 67</td><td><span class="rp-tag rp-good">兑现</span> 高多层板与高速覆铜板量价齐升</td></tr>
+          <tr><td>晶圆制造</td><td class="rp-num">25.6%</td><td class="rp-num">73</td><td>中芯国际</td><td><span class="rp-tag rp-mid">瓶颈但贵</span> 扩产最慢，估值最贵</td></tr>
+          <tr><td>芯片设计</td><td class="rp-num">55%–57%</td><td class="rp-num">65</td><td>寒武纪 37、海光 28</td><td><span class="rp-tag rp-mid">弹性</span> 利润弹性大，现金流与客户集中是短板</td></tr>
+          <tr><td>封测</td><td class="rp-num">16%</td><td class="rp-num">47</td><td>长电 16、通富 31、华天 11</td><td><span class="rp-tag rp-low">薄利</span> 通富归母含 16.8 亿非经常性损益</td></tr>
+          <tr><td>整机 / ODM</td><td class="rp-num">7%–8.6%</td><td class="rp-num">443</td><td>工业富联 404、浪潮 39</td><td><span class="rp-tag rp-low">规模不经济</span> 收入大、利润率薄、现金流弱</td></tr>
+          <tr><td>交换 / 网络</td><td class="rp-num">32%–43%</td><td class="rp-num">11</td><td>锐捷 11、盛科 -0.2</td><td><span class="rp-tag rp-mid">分化</span> 交换芯片仍是国产替代硬骨头</td></tr>
+          <tr><td>IDC</td><td class="rp-num">46%</td><td class="rp-num">19</td><td>润泽 18、光环 0.6</td><td><span class="rp-tag rp-mid">重资产</span> 上架率与电价决定回报</td></tr>
+          <tr><td>电源 / 温控</td><td class="rp-num">17%–26%</td><td class="rp-num">5</td><td>英维克 3.7、申菱 1.4</td><td><span class="rp-tag rp-bad">量增利不增</span> 价格战与客户压价</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">来源：各公司 2026 年三季报，东方财富 F10，数据截至 2026-09-30。毛利率为前三季累计值；9M 归母为各环节所列公司合计，未剔除内部交易。</p>
+
+    <h3>2.3 瓶颈一：先进制程，扩产是“确定的慢”</h3>
+    <p>中芯的产能账本最能说明问题：Q3 月产能 111.68 万片（8 英寸等效），14nm 及以下只有 7.9 万片、占 7.1%；7nm 级平台中芯南方 3.5 万片/月。Q3 利用率 97.3%、毛利率 29.9%，满产；但 Q3 资本开支 10.94 亿美元、环比 -41%，连续三个季度下降，2026 年 12 英寸月产能净增仅约 4 万片。</p>
+    <p>设备端也没有出现“扩产爆发”：北方华创 9M 营收 314.7 亿元、+15.3%，归母 53.9 亿元、+5.1%，存货 448 天；中微 9M 营收 103.3 亿元、+28.1%，扣非 16.2 亿元。中芯联合大基金三期等增资 77.78 亿美元，说明钱不是约束，设备与许可才是。</p>
+    <p><strong>判断：</strong>2027 年国产先进制程的增量是“线性”的，不是“指数”的。任何假设 2027 年 7nm 产能翻倍的盈利预测，都缺乏 capex 与设备交期的支撑。</p>
+    <p class="rp-src">来源：中芯国际 2026Q3 业绩说明会（2026-11-13）、公司三季报；北方华创/中微 2026 年三季报；新浪财经 2026-11-13。</p>
+
+    <h3>2.4 瓶颈二：HBM 是 2027 的胜负手，NAND 是 2026 的利润、2027 的风险</h3>
+    <p>长鑫的 HBM3 是 2027 年最关键的供给变量：2026 年底量产、12 英寸月产能约 30 万片（媒体测算），良率未披露；华为自研 HiBL1.0 已随昇腾 950PR 于 2026Q1 商用，优先自用。封装端，长电 HBM3E 8 层已量产，12 层 2026-06 量产仅媒体口径、未获公告证实；高深宽比 TSV 样品试制（公告 2026-11-02）；通富 2.5D 加快量产；甬矽 2.5D 硅转接板仅送样、未量产。</p>
+    <p>存储周期的另一面同样重要：TrendForce 11-19 把 2026Q4 NAND 合约涨幅下修至 +8%~13%，2027Q1 转为 0~-5%，2027Q2 起跌价扩大；花旗预计 2027H2 NAND 供给过剩 5%。模组三厂 9M 归母合计约 318 亿元，经营现金流合计约 -260 亿元（媒体测算）；德明利单季毛利率从 57.4% 降到 38.8%、32.9%。</p>
+    <p><strong>判断：</strong>HBM 是瓶颈，NAND/DRAM 模组是周期。前者看 2027 放量，后者看 2027H1 见顶；把佰维 5.5x、江波龙 4.9x 当成“便宜”，是把周期顶部的利润年化了。</p>
+    <p class="rp-src">来源：TrendForce 2026-11-19；花旗 2026-11；长鑫科技招股书/三季报；长电科技公告 2026-11-02；芯智讯 2026-03-20。</p>
+
+    <h3>2.5 瓶颈三：光芯片比光模块更稀缺，交换芯片仍是硬骨头</h3>
+    <p>光互连的上游比光模块更缺：中信证券测算 2026 年 200G EML 缺口约 20%、400mW CW 激光器缺口约 17%，头部产能锁定至 2027、部分订单至 2028。源杰 9M 营收 16.09 亿元、+319.8%，归母 10.24 亿元、+866.9%，毛利率 81.7%（Q3 83.4%），是链条里定价权最强的环节之一。</p>
+    <p>光模块环节，旭创 2026Q1 800G 出货超过 300 万支、1.6T 超过 100 万支（港股交流纪要，非公告），2027 年订单覆盖全年，2.4T 2027H2 量产；新易盛 1.6T 在 2026H2 放量。交换芯片环节，盛科 25.6T/12.8T 已从“客户应用”升级为“客户量产”，51.2T 仍在研发验证，Q3 亏损收窄至 -338 万元；锐捷 800G 批量交付，200G/400G 份额 38.1%。移动+电信超节点集采合计超过 550 亿元（国联民生测算，媒体）。</p>
+    <p><strong>判断：</strong>光芯片是“硬缺口”，光模块是“高弹性”，交换芯片是“最后一块硬骨头”。三者的估值容错完全不同：源杰 64x、旭创 20.6x、盛科亏损。</p>
+    <p class="rp-src">来源：中信证券 2026-10（OFweek 转载）；中际旭创港股交流纪要 2026-07-21（非公告）；盛科通信 2026 三季报；锐捷网络 2026 三季报。</p>
+
+    <h3>2.6 非瓶颈：整机与电源温控，“卖铲子”也在打价格战</h3>
+    <p>整机是典型的规模不经济：富联毛利率 7.09%、浪潮 8.6%、华勤 7.6%、神州数码 3.2%；浪潮 Q3 归母环比 -58.2%、紫光 -56.1%、华勤 -31.7%。收入越大，越依赖营运资金，浪潮资产负债率 85.4%、紫光 84.3%。</p>
+    <p>电源温控订单先行、利润滞后：英维克 Q3 末合同负债 6.65 亿元（+188%）、申菱 9.02 亿元（+104%）；申菱 9 月签 27.82 亿元海外制冷协议、2026Q4-2027Q1 确认。但两家 9M 归母分别 -7.6%、-5.4%，毛利率分别 -1.25pct、-3.59pct。麦格米特 GB300 AI 电源批量订单 2026Q1 起交付，9M 扣非 -10.6%、Q3 扣非 -0.14 亿元；欧陆通 9M 归母 347 万元、-98.4%。</p>
+    <p><strong>判断：</strong>“卖铲子”只在铲子稀缺时赚钱。电源/温控门槛低于光芯片与 HBM，2026 是份额战，2027 才看利润率；订单簿不能替代毛利率。</p>
+    <p class="rp-src">来源：各公司 2026 年三季报；申菱环境公告 2026-09；麦格米特/欧陆通 2026 三季报。</p>
+
+    <h3>2.7 供给扩张：2027 年能落地的增量</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>公司</th><th>扩产内容</th><th>投产 / 达产</th><th>对 2027 供给的影响</th><th>证据强度</th></tr></thead>
+        <tbody>
+          <tr><td>中芯国际</td><td>12 英寸月产能 2026 年净增约 4 万片</td><td>2026 年内</td><td>有限，先进制程增量受设备与许可约束</td><td><span class="rp-tag rp-good">公司指引</span></td></tr>
+          <tr><td>长鑫科技</td><td>12 英寸月产能约 30 万片（含 HBM3）</td><td>2026 年底</td><td>HBM 规模供货看 2027，良率未披露</td><td><span class="rp-tag rp-mid">媒体测算</span></td></tr>
+          <tr><td>长电科技</td><td>临港 78 亿元一期</td><td>2028H2</td><td>2028 才贡献，2027 靠现有产能</td><td><span class="rp-tag rp-good">公告</span></td></tr>
+          <tr><td>通富微电</td><td>2.5D/3D 产线，42.2 亿元定增落地</td><td>2026 加快量产</td><td>2027 放量，AMD 订单为主</td><td><span class="rp-tag rp-good">公告</span></td></tr>
+          <tr><td>甬矽电子</td><td>2.5D 硅转接板 / 硅桥</td><td>送样，未量产</td><td>2027 认证，尚不构成供给</td><td><span class="rp-tag rp-mid">公告/IR</span></td></tr>
+          <tr><td>沪电股份</td><td>33 亿元 + 43 亿元高端 PCB，年内累计约 180 亿元投资</td><td>2026H2 试产</td><td>2027 释放，AI 占比约 65%</td><td><span class="rp-tag rp-good">公告</span></td></tr>
+          <tr><td>胜宏科技</td><td>泰越扩产不超过 15 亿美元</td><td>2027-2028</td><td>2027 释放，高端排单至 2028</td><td><span class="rp-tag rp-mid">媒体</span></td></tr>
+          <tr><td>生益科技</td><td>泰国覆铜板产线</td><td>2026-09 投产</td><td>2027 释放，AI 覆铜板量价齐升</td><td><span class="rp-tag rp-good">公司</span></td></tr>
+          <tr><td>润泽科技</td><td>累计交付 750MW，成熟项目上架率 &gt;90%</td><td>2026 年内</td><td>2027 看能耗指标与电价，不看机柜数</td><td><span class="rp-tag rp-good">公司</span></td></tr>
+          <tr><td>中际旭创 / 新易盛</td><td>1.6T 产能扩张</td><td>2026H2</td><td>2027 放量，取决于光芯片供给</td><td><span class="rp-tag rp-mid">交流纪要</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.8 瓶颈排序与利润捕获</h3>
+    <p><strong>瓶颈排序：先进制程 &gt; HBM &gt; 光芯片 &gt; 交换芯片 &gt; 高端 PCB &gt; 电力（局部）。</strong>整机、电源、温控不是瓶颈，是“以量补价”的生意。利润捕获与瓶颈并不重合：长鑫与中芯拿走最大利润，但前者是周期、后者是估值；光模块/PCB 不是瓶颈，却是 2026 兑现度最高的环节。这决定了阵型必须把“瓶颈”与“兑现”分开表达。</p>
+  </section>
+
+  <section class="rp-section" id="companies">
+    <p class="rp-chapter-no">03 / 公司全景、阵型与证据阶梯</p>
+    <h2>76 家公司，六种命运</h2>
+    <p>本节先给 26 家核心样本的财务与估值横截面，再按“瓶颈硬度 × 利润可验证度 × 估值容错”分六种阵型，最后给出 8 家五红灯快筛、6 张证据卡与 76 家公司池。所有财务数据为 2026 年三季报，估值按 2026-11-27 收盘。</p>
+
+    <h3>3.1 核心样本：利润、现金流与估值</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead>
+          <tr><th>公司（代码）</th><th>环节</th><th class="rp-num">9M 营收</th><th class="rp-num">营收同比</th><th class="rp-num">9M 归母</th><th class="rp-num">归母同比</th><th class="rp-num">毛利率</th><th class="rp-num">现金流/营收</th><th class="rp-num">存货天数</th><th class="rp-num">PE 2026E</th><th class="rp-num">距高点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>长鑫科技</strong> 688825</td><td>DRAM/HBM</td><td class="rp-num">2,690.2</td><td class="rp-num">+738.5%</td><td class="rp-num">1,320.4</td><td class="rp-num">+2,600.8%</td><td class="rp-num">86.9%</td><td class="rp-num">0.9x</td><td class="rp-num">259</td><td class="rp-num">14.0</td><td class="rp-num">-40.2%</td></tr>
+          <tr><td><strong>中芯国际</strong> 688981</td><td>晶圆代工</td><td class="rp-num">606.2</td><td class="rp-num">+22.4%</td><td class="rp-num">73.1</td><td class="rp-num">+91.6%</td><td class="rp-num">25.6%</td><td class="rp-num">47.2%</td><td class="rp-num">174</td><td class="rp-num">153</td><td class="rp-num">-22.3%</td></tr>
+          <tr><td>华虹公司 688347</td><td>晶圆代工</td><td class="rp-num">186.1</td><td class="rp-num">+14.1%</td><td class="rp-num">16.0</td><td class="rp-num">+138.2%</td><td class="rp-num">23.8%</td><td class="rp-num">39.6%</td><td class="rp-num">125</td><td class="rp-num">330</td><td class="rp-num">n.a.</td></tr>
+          <tr><td><strong>寒武纪</strong> 688256</td><td>AI ASIC</td><td class="rp-num">95.3</td><td class="rp-num">+106.8%</td><td class="rp-num">37.1</td><td class="rp-num">+131.5%</td><td class="rp-num">56.5%</td><td class="rp-num">2.4%</td><td class="rp-num">542</td><td class="rp-num">150</td><td class="rp-num">-29.9%</td></tr>
+          <tr><td><strong>海光信息</strong> 688041</td><td>CPU/DCU</td><td class="rp-num">149.5</td><td class="rp-num">+57.6%</td><td class="rp-num">28.5</td><td class="rp-num">+45.1%</td><td class="rp-num">56.6%</td><td class="rp-num">-16.3%</td><td class="rp-num">319</td><td class="rp-num">126</td><td class="rp-num">-49.7%</td></tr>
+          <tr><td><strong>工业富联</strong> 601138</td><td>AI 服务器</td><td class="rp-num">9,414.1</td><td class="rp-num">+55.9%</td><td class="rp-num">403.7</td><td class="rp-num">+79.5%</td><td class="rp-num">7.1%</td><td class="rp-num">0.3%</td><td class="rp-num">52</td><td class="rp-num">16.9</td><td class="rp-num">-44.4%</td></tr>
+          <tr><td>浪潮信息 000977</td><td>服务器</td><td class="rp-num">1,293.3</td><td class="rp-num">+7.2%</td><td class="rp-num">39.3</td><td class="rp-num">+165.3%</td><td class="rp-num">8.6%</td><td class="rp-num">-4.9%</td><td class="rp-num">189</td><td class="rp-num">15.0</td><td class="rp-num">-48.3%</td></tr>
+          <tr><td>中科曙光 603019</td><td>服务器/超节点</td><td class="rp-num">122.4</td><td class="rp-num">+38.8%</td><td class="rp-num">17.2</td><td class="rp-num">+78.5%</td><td class="rp-num">27.3%</td><td class="rp-num">2.2%</td><td class="rp-num">176</td><td class="rp-num">53.7</td><td class="rp-num">n.a.</td></tr>
+          <tr><td>紫光股份 000938</td><td>新华三/网络</td><td class="rp-num">1,021.6</td><td class="rp-num">+32.1%</td><td class="rp-num">27.7</td><td class="rp-num">+97.5%</td><td class="rp-num">12.3%</td><td class="rp-num">-8.4%</td><td class="rp-num">168</td><td class="rp-num">20.5</td><td class="rp-num">n.a.</td></tr>
+          <tr><td>锐捷网络 301165</td><td>交换机</td><td class="rp-num">146.0</td><td class="rp-num">+36.7%</td><td class="rp-num">10.8</td><td class="rp-num">+58.9%</td><td class="rp-num">32.1%</td><td class="rp-num">-22.9%</td><td class="rp-num">164</td><td class="rp-num">61.6</td><td class="rp-num">n.a.</td></tr>
+          <tr><td><strong>中际旭创</strong> 300308</td><td>光模块</td><td class="rp-num">695.5</td><td class="rp-num">+178.1%</td><td class="rp-num">222.4</td><td class="rp-num">+211.8%</td><td class="rp-num">46.4%</td><td class="rp-num">11.5%</td><td class="rp-num">132</td><td class="rp-num">20.6</td><td class="rp-num">-62.6%</td></tr>
+          <tr><td>新易盛 300502</td><td>光模块</td><td class="rp-num">318.5</td><td class="rp-num">+93.0%</td><td class="rp-num">113.7</td><td class="rp-num">+79.7%</td><td class="rp-num">47.7%</td><td class="rp-num">4.6%</td><td class="rp-num">200</td><td class="rp-num">21.3</td><td class="rp-num">-62.8%</td></tr>
+          <tr><td>源杰科技 688498</td><td>光芯片</td><td class="rp-num">16.1</td><td class="rp-num">+319.8%</td><td class="rp-num">10.2</td><td class="rp-num">+866.9%</td><td class="rp-num">81.7%</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td class="rp-num">64</td><td class="rp-num">n.a.</td></tr>
+          <tr><td>沪电股份 002463</td><td>PCB</td><td class="rp-num">232.3</td><td class="rp-num">+71.9%</td><td class="rp-num">56.2</td><td class="rp-num">+106.9%</td><td class="rp-num">40.9%</td><td class="rp-num">11.6%</td><td class="rp-num">112</td><td class="rp-num">23.7</td><td class="rp-num">-42.4%</td></tr>
+          <tr><td>胜宏科技 300476</td><td>PCB</td><td class="rp-num">184.6</td><td class="rp-num">+30.8%</td><td class="rp-num">33.8</td><td class="rp-num">+4.3%</td><td class="rp-num">33.6%</td><td class="rp-num">19.1%</td><td class="rp-num">137</td><td class="rp-num">28.4</td><td class="rp-num">n.a.</td></tr>
+          <tr><td>生益科技 600183</td><td>覆铜板</td><td class="rp-num">332.1</td><td class="rp-num">+61.1%</td><td class="rp-num">67.3</td><td class="rp-num">+175.4%</td><td class="rp-num">35.4%</td><td class="rp-num">18.3%</td><td class="rp-num">95</td><td class="rp-num">19.4</td><td class="rp-num">n.a.</td></tr>
+          <tr><td>兆易创新 603986</td><td>NOR/DRAM</td><td class="rp-num">203.0</td><td class="rp-num">+197.1%</td><td class="rp-num">110.7</td><td class="rp-num">+921.5%</td><td class="rp-num">66.2%</td><td class="rp-num">49.9%</td><td class="rp-num">184</td><td class="rp-num">12.2</td><td class="rp-num">-74.1%</td></tr>
+          <tr><td>佰维存储 688525</td><td>存储模组</td><td class="rp-num">217.2</td><td class="rp-num">+230.3%</td><td class="rp-num">87.7</td><td class="rp-num">+28,728%</td><td class="rp-num">51.4%</td><td class="rp-num">-46.2%</td><td class="rp-num">408</td><td class="rp-num">5.5</td><td class="rp-num">-74.1%</td></tr>
+          <tr><td>江波龙 301308</td><td>存储模组</td><td class="rp-num">387.2</td><td class="rp-num">+131.4%</td><td class="rp-num">143.2</td><td class="rp-num">+1,909.7%</td><td class="rp-num">53.6%</td><td class="rp-num">-5.9%</td><td class="rp-num">301</td><td class="rp-num">4.9</td><td class="rp-num">-71.8%</td></tr>
+          <tr><td>澜起科技 688008</td><td>内存接口</td><td class="rp-num">54.1</td><td class="rp-num">+33.4%</td><td class="rp-num">32.4</td><td class="rp-num">+98.3%</td><td class="rp-num">66.2%</td><td class="rp-num">53.5%</td><td class="rp-num">152</td><td class="rp-num">56.7</td><td class="rp-num">n.a.</td></tr>
+          <tr><td><strong>长电科技</strong> 600584</td><td>封测</td><td class="rp-num">309.5</td><td class="rp-num">+8.0%</td><td class="rp-num">16.2</td><td class="rp-num">+69.6%</td><td class="rp-num">16.0%</td><td class="rp-num">13.9%</td><td class="rp-num">52</td><td class="rp-num">45.2</td><td class="rp-num">-50.7%</td></tr>
+          <tr><td>通富微电 002156</td><td>封测</td><td class="rp-num">248.9</td><td class="rp-num">+23.7%</td><td class="rp-num">30.6</td><td class="rp-num">+255.7%</td><td class="rp-num">15.9%</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td class="rp-num">34.8</td><td class="rp-num">n.a.</td></tr>
+          <tr><td>润泽科技 300442</td><td>AIDC</td><td class="rp-num">56.7</td><td class="rp-num">+42.5%</td><td class="rp-num">18.0</td><td class="rp-num">-61.7%</td><td class="rp-num">46.3%</td><td class="rp-num">79.6%</td><td class="rp-num">4</td><td class="rp-num">34.5</td><td class="rp-num">-50.9%</td></tr>
+          <tr><td>英维克 002837</td><td>温控</td><td class="rp-num">49.5</td><td class="rp-num">+22.9%</td><td class="rp-num">3.7</td><td class="rp-num">-7.6%</td><td class="rp-num">26.1%</td><td class="rp-num">4.3%</td><td class="rp-num">146</td><td class="rp-num">90.6</td><td class="rp-num">-63.8%</td></tr>
+          <tr><td>北方华创 002371</td><td>半导体设备</td><td class="rp-num">314.7</td><td class="rp-num">+15.3%</td><td class="rp-num">53.9</td><td class="rp-num">+5.1%</td><td class="rp-num">39.4%</td><td class="rp-num">0.2%</td><td class="rp-num">448</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">单位：亿元；毛利率、现金流/营收为前三季累计；PE 2026E = 2026-11-27 总市值 ÷（前三季扣非×4/3），亏损或数据缺失记 n.a.；“距高点”为 2026 年内最高收盘价回撤，前复权，长鑫以上市后高点计。来源：各公司三季报、东方财富 F10、东方财富行情。</p>
+
+    <h3>3.2 六种阵型：瓶颈与兑现不是一回事</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>阵型</th><th>代表公司</th><th>共同特征</th><th>关键证据</th><th>操作含义</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rp-tag rp-good">A 利润池 + 低估值</span></td><td>长鑫、旭创、新易盛、沪电、生益、富联</td><td>利润已兑现、PE 低于增速、现金流或存货可控</td><td>长鑫 14x/净利率 49%；旭创 20.6x/现金流 11.5%；沪电 23.7x/毛利率 40.9%</td><td>研究重点；等 2027 capex 指引确认后加仓，不追单日涨停</td></tr>
+          <tr><td><span class="rp-tag rp-mid">B 瓶颈贵</span></td><td>中芯、寒武纪、海光、华虹、长电、通富、源杰</td><td>稀缺/瓶颈，但估值已透支 2027</td><td>中芯 153x、寒武纪 150x、海光 126x、华虹 330x、源杰 64x</td><td>等回调或等订单验证；不因“国产替代”给无限估值</td></tr>
+          <tr><td><span class="rp-tag rp-bad">C 周期低 PE 陷阱</span></td><td>兆易、佰维、江波龙、德明利、香农</td><td>2026 利润来自涨价/库存重估，现金流为负</td><td>佰维 5.5x/现金流 -46.2%/存货 408 天；江波龙 4.9x/-5.9%/301 天；NAND 2027H1 见顶</td><td>不把低 PE 当便宜；只做周期右侧，不做估值修复</td></tr>
+          <tr><td><span class="rp-tag rp-low">D 规模不经济</span></td><td>浪潮、紫光、华勤、神州数码、锐捷</td><td>毛利率 3%–12%，现金流弱，Q3 环比降速</td><td>浪潮 GM 8.6%/负债率 85.4%/Q3 环比 -58.2%；紫光 -56.1%；华勤 -31.7%</td><td>只做 beta，不做 alpha；反弹兑现即减</td></tr>
+          <tr><td><span class="rp-tag rp-mid">E 主题期权</span></td><td>沐曦、摩尔、燧原、盛科、拓维、芯原、景嘉微、龙芯</td><td>亏损或百倍 PS，估值靠叙事</td><td>沐曦 451x；摩尔 12-07 解禁 39.55%；燧原腾讯收入占 83.79%；盛科 PS 约 53x</td><td>事件驱动，不参与估值；解禁前后回避</td></tr>
+          <tr><td><span class="rp-tag rp-bad">F 配套证伪</span></td><td>英维克、申菱、麦格米特、欧陆通、佳力图、曙光数创</td><td>订单增长但利润下滑，毛利率被价格战侵蚀</td><td>英维克 -7.6%；申菱 -5.4%；麦格米特扣非 -10.6%；欧陆通 -98.4%</td><td>等毛利率拐点，不等订单簿</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">阵型分层依据：产业位置、瓶颈利润捕获、产品成熟度、收入确认程度、证据强度；不代表投资评级。估值数据截至 2026-11-27。</p>
+
+    <h3>3.3 六张证据卡：兑现了什么，还欠什么</h3>
+    <div class="rp-card-grid">
+      <article class="rp-stock-card">
+        <div class="rp-stock-head"><h3>长鑫科技 <span class="rp-ticker">688825</span></h3><span class="rp-quote">2.51 万亿元 · PE TTM 14.2x · 距高点 -40.2%</span></div>
+        <p class="rp-lead">国产算力链最大的利润池，也是 2027 年 HBM 供给的胜负手。</p>
+        <ul>
+          <li><strong>已兑现：</strong>9M 营收 2,690 亿元（+738.5%）、归母 1,320 亿元（+2,600.8%）；Q3 单季 1,187 亿元营收、544 亿元归母；毛利率 86.9%，经营现金流/营收 0.9。</li>
+          <li><strong>未兑现：</strong>HBM3 2026 年底量产、12 英寸月产能约 30 万片（媒体），良率、客户与 HBM 收入占比均未披露；规模供货看 2027。</li>
+          <li><strong>风险：</strong>利润主要来自 DRAM 涨价，价格见顶则利润反向；2027-07 首发解禁；上市仅 4 个月，公开信息少。</li>
+          <li><strong>下一验证：</strong>HBM3 良率与客户名单、2026 年报毛利率与现金流、DRAM 现货价格。</li>
+        </ul>
+        <p class="rp-note">来源：公司 2026 三季报；证券市场周刊 2026-11-24；韩媒 2026-06（HBM 差距）。</p>
+      </article>
+
+      <article class="rp-stock-card">
+        <div class="rp-stock-head"><h3>中芯国际 <span class="rp-ticker">688981</span></h3><span class="rp-quote">1.15 万亿元 · PE 2026E 153x · 距高点 -22.3%</span></div>
+        <p class="rp-lead">唯一 7nm 级平台，瓶颈最硬，估值也最贵。</p>
+        <ul>
+          <li><strong>已兑现：</strong>9M 营收 606.2 亿元（+22.4%）、归母 73.1 亿元（+91.6%）；Q3 利用率 97.3%、毛利率 29.9%（环比 +4.6pct）。</li>
+          <li><strong>未兑现：</strong>14nm 及以下只占产能 7.1%；Q3 capex 10.94 亿美元、环比 -41%；77.78 亿美元增资尚未变成产能。</li>
+          <li><strong>风险：</strong>2027 年折旧上升压制毛利率；美国许可收紧；A/H 溢价。</li>
+          <li><strong>下一验证：</strong>2027 capex 指引、14nm 以下扩产批文、Q4 毛利率。</li>
+        </ul>
+        <p class="rp-note">来源：公司 2026Q3 业绩说明会 2026-11-13；三季报；新浪财经 2026-11-13。</p>
+      </article>
+
+      <article class="rp-stock-card">
+        <div class="rp-stock-head"><h3>寒武纪 <span class="rp-ticker">688256</span></h3><span class="rp-quote">7,037 亿元 · PE 2026E 150x · 距高点 -29.9%</span></div>
+        <p class="rp-lead">利润弹性最大的独立 ASIC，但 147 亿元备货是“订单的影子，也是减值的影子”。</p>
+        <ul>
+          <li><strong>已兑现：</strong>9M 营收 95.3 亿元（+106.8%）、归母 37.1 亿元（+131.5%）、净利率 39%；Q3 毛利率 58.7%。</li>
+          <li><strong>未兑现：</strong>思元 690 已量产（媒体），但 2026 年客户集中度未披露；合同负债 1.41 亿元，较上半年末收缩。</li>
+          <li><strong>风险：</strong>存货 116.65 亿元（542 天）+ 预付款 30.44 亿元，经营现金流仅 2.28 亿元；2025 年前五客户占 88.66%。</li>
+          <li><strong>下一验证：</strong>合同负债回升、2026 年报存货减值、第一大客户占比、思元 690 集采。</li>
+        </ul>
+        <p class="rp-note">来源：公司 2026 三季报；证券时报 2026-10-23；媒体口径。</p>
+      </article>
+
+      <article class="rp-stock-card">
+        <div class="rp-stock-head"><h3>中际旭创 <span class="rp-ticker">300308</span></h3><span class="rp-quote">6,080 亿元 · PE 2026E 20.6x · 距高点 -62.6%</span></div>
+        <p class="rp-lead">全链“业绩兑现 + 估值最低”的组合，代价是 63% 的回撤。</p>
+        <ul>
+          <li><strong>已兑现：</strong>9M 营收 695.5 亿元（+178.1%）、归母 222.4 亿元（+211.8%）、毛利率 46.4%、现金流/营收 11.5%；Q3 净利环比 +8.5%。</li>
+          <li><strong>未兑现：</strong>2027 年订单覆盖全年（交流纪要，非公告）；1.6T 2026Q1 出货超 100 万支；2.4T 2027H2 量产。</li>
+          <li><strong>风险：</strong>存货 238.8 亿元（+88%）、预付款 +1,068%；北美 capex 下修；光芯片供给约束。</li>
+          <li><strong>下一验证：</strong>1.6T 季度出货、2027 北美 capex 指引、单季毛利率能否守住 45%。</li>
+        </ul>
+        <p class="rp-note">来源：公司 2026 三季报；港股交流纪要 2026-07-21（非公告）；东方财富 2026-11-20。</p>
+      </article>
+
+      <article class="rp-stock-card">
+        <div class="rp-stock-head"><h3>工业富联 <span class="rp-ticker">601138</span></h3><span class="rp-quote">8,878 亿元 · PE 2026E 16.9x · 距高点 -44.4%</span></div>
+        <p class="rp-lead">全球 AI 服务器 ODM 龙头，收入弹性大、利润率和现金流薄。</p>
+        <ul>
+          <li><strong>已兑现：</strong>9M 营收 9,414 亿元（+55.9%）、归母 403.7 亿元（+79.5%）；云计算占 66.75%，Q3 AI-ASIC 服务器出货同比 +1.5 倍、AI-GPU 机柜 +70%。</li>
+          <li><strong>未兑现：</strong>AI 服务器收入未单列；毛利率 7.09%，未看到定价权改善。</li>
+          <li><strong>风险：</strong>经营现金流/营收 0.3%、负债率 67.1%；北美客户砍单；汇率。</li>
+          <li><strong>下一验证：</strong>毛利率能否到 8%、AI 服务器收入拆分、应收账款周转。</li>
+        </ul>
+        <p class="rp-note">来源：公司 2026 三季报；本稿 server 子研究（2026-11）。</p>
+      </article>
+
+      <article class="rp-stock-card">
+        <div class="rp-stock-head"><h3>长电科技 <span class="rp-ticker">600584</span></h3><span class="rp-quote">941 亿元 · PE 2026E 45.2x · 距高点 -50.7%</span></div>
+        <p class="rp-lead">HBM 先进封装的 A 股期权，量产节奏是全部。</p>
+        <ul>
+          <li><strong>已兑现：</strong>9M 营收 309.5 亿元（+8.0%）、归母 16.2 亿元（+69.6%）；HBM3E 8 层量产；Q3 净利 7.7 亿元、环比 +39.4%。</li>
+          <li><strong>未兑现：</strong>12 层 HBM 2026-06 量产仅媒体口径；高深宽比 TSV 样品试制（公告 2026-11-02）；临港 78 亿元一期 2028H2。</li>
+          <li><strong>风险：</strong>capex 上调至 100 亿元、折旧前置；大客户转单；先进封装收入占比未披露。</li>
+          <li><strong>下一验证：</strong>12 层量产公告、HBM 客户、先进封装毛利率。</li>
+        </ul>
+        <p class="rp-note">来源：公司 2026 三季报；公告 2026-11-02；媒体。</p>
+      </article>
+    </div>
+
+    <h3>3.4 五红灯快筛：十家核心公司的财务底色</h3>
+    <p class="rp-note">五项分别为利润与现金流、应收与存货、利润质量、治理与股东行为、融资与资产负债表；“未见异常 / 需关注 / 红灯”均附事实与来源日期。两项及以上红灯，下调研究优先级或标注“财务证据不足”。</p>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>公司</th><th>利润与现金流</th><th>应收与存货</th><th>利润质量</th><th>治理 / 股东</th><th>融资 / 资产负债表</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr><td><strong>长鑫科技</strong></td><td><span class="rp-tag rp-good">未见异常</span> 现金流/营收 0.9</td><td><span class="rp-tag rp-good">未见异常</span> 存货 259 天</td><td><span class="rp-tag rp-good">未见异常</span> 扣非 1,340 &gt; 归母 1,320</td><td><span class="rp-tag rp-mid">需关注</span> 2027-07 首发解禁</td><td><span class="rp-tag rp-good">未见异常</span> 负债率 36.3%</td><td>通过</td></tr>
+          <tr><td><strong>中芯国际</strong></td><td><span class="rp-tag rp-good">未见异常</span> 现金流/营收 47.2%</td><td><span class="rp-tag rp-good">未见异常</span> 存货 174 天</td><td><span class="rp-tag rp-mid">需关注</span> 非经常性损益 16.8 亿元，占归母 23%</td><td><span class="rp-tag rp-good">未见异常</span></td><td><span class="rp-tag rp-good">未见异常</span> 负债率 34.5%</td><td>通过</td></tr>
+          <tr><td><strong>寒武纪</strong></td><td><span class="rp-tag rp-mid">需关注</span> 现金流/营收 2.4%</td><td><span class="rp-tag rp-mid">需关注</span> 存货 542 天 / 116.65 亿元</td><td><span class="rp-tag rp-good">未见异常</span> 扣非 35.2 / 归母 37.1</td><td><span class="rp-tag rp-bad">红灯</span> 2025 年前五客户 88.66%</td><td><span class="rp-tag rp-good">未见异常</span> 负债率 32.4%</td><td>一项红灯、两项需关注，财务证据不足</td></tr>
+          <tr><td><strong>海光信息</strong></td><td><span class="rp-tag rp-mid">需关注</span> 现金流/营收 -16.3%</td><td><span class="rp-tag rp-mid">需关注</span> 存货 319 天</td><td><span class="rp-tag rp-good">未见异常</span> 扣非 25.8 / 归母 28.5</td><td><span class="rp-tag rp-mid">需关注</span> 与曙光合并终止</td><td><span class="rp-tag rp-good">未见异常</span> 负债率 25.0%</td><td>需关注</td></tr>
+          <tr><td><strong>工业富联</strong></td><td><span class="rp-tag rp-mid">需关注</span> 现金流/营收 0.3%</td><td><span class="rp-tag rp-good">未见异常</span> 存货 52 天</td><td><span class="rp-tag rp-good">未见异常</span> 扣非 394.5 / 归母 403.7</td><td><span class="rp-tag rp-good">未见异常</span></td><td><span class="rp-tag rp-mid">需关注</span> 负债率 67.1%</td><td>需关注</td></tr>
+          <tr><td>浪潮信息</td><td><span class="rp-tag rp-mid">需关注</span> 现金流/营收 -4.9%</td><td><span class="rp-tag rp-mid">需关注</span> 存货 189 天</td><td><span class="rp-tag rp-mid">需关注</span> Q3 归母环比 -58.2%</td><td><span class="rp-tag rp-good">未见异常</span></td><td><span class="rp-tag rp-bad">红灯</span> 负债率 85.4%</td><td>高杠杆、低毛利，财务证据不足</td></tr>
+          <tr><td><strong>中际旭创</strong></td><td><span class="rp-tag rp-good">未见异常</span> 现金流/营收 11.5%</td><td><span class="rp-tag rp-mid">需关注</span> 存货 238.8 亿元（+88%）</td><td><span class="rp-tag rp-good">未见异常</span> 扣非 221.1 / 归母 222.4</td><td><span class="rp-tag rp-good">未见异常</span></td><td><span class="rp-tag rp-good">未见异常</span> 负债率 23.5%</td><td>通过</td></tr>
+          <tr><td>佰维存储</td><td><span class="rp-tag rp-bad">红灯</span> 现金流/营收 -46.2%</td><td><span class="rp-tag rp-bad">红灯</span> 存货 408 天</td><td><span class="rp-tag rp-mid">需关注</span> Q3 归母环比 -62.4%</td><td><span class="rp-tag rp-good">未见异常</span></td><td><span class="rp-tag rp-mid">需关注</span> 负债率 68.3%</td><td>两项红灯，下调优先级</td></tr>
+          <tr><td>润泽科技</td><td><span class="rp-tag rp-good">未见异常</span> 现金流/营收 79.6%</td><td><span class="rp-tag rp-good">未见异常</span> 存货 4 天</td><td><span class="rp-tag rp-mid">需关注</span> 归母 -61.7% 系 2025Q3 高基数，扣非 +24.9%</td><td><span class="rp-tag rp-good">未见异常</span></td><td><span class="rp-tag rp-mid">需关注</span> 负债率 71.1%</td><td>需关注</td></tr>
+          <tr><td>摩尔线程</td><td><span class="rp-tag rp-bad">红灯</span> 现金流/营收 -100.6%</td><td><span class="rp-tag rp-bad">红灯</span> 存货 416 天</td><td><span class="rp-tag rp-bad">红灯</span> 扣非 -1.3 亿元</td><td><span class="rp-tag rp-bad">红灯</span> 12-07 解禁 39.55% / 567 亿元</td><td><span class="rp-tag rp-mid">需关注</span> 负债率 32.4%</td><td>四项红灯，回避</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">来源：各公司 2026 年三季报、东方财富 F10（2026-10-31 前披露）、东方财富解禁数据（RPT_LIFT_STAGE，2026-11-27 查询）。未入表的红灯：通富微电非经常性损益 16.8 亿元、占归母 55%；中微公司归母 41.3 亿元、扣非仅 16.2 亿元；燧原科技 2025 年腾讯占收入 83.79%。</p>
+
+    <h3>3.5 公司池：76 家公司的位置、阶段与阵型</h3>
+    <p class="rp-note">阵型字母对应 3.2：A 利润池 + 低估值、B 瓶颈贵、C 周期低 PE 陷阱、D 规模不经济、E 主题期权、F 配套证伪。“商业化阶段”指收入确认程度，不是技术阶段；“证据缺口 / 下一验证”是该标的下一步最需要补的事实。</p>
+
+    <h4>（一）算力核心：芯片、制造、存储、封测、设备（27 家）</h4>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>公司（代码）</th><th>细分</th><th>角色 / 产品</th><th class="rp-num">9M 归母 / 同比</th><th>商业化阶段</th><th>阵型</th><th>证据缺口 / 下一验证</th></tr></thead>
+        <tbody>
+          <tr><td>寒武纪 688256</td><td>AI ASIC</td><td>思元 590/690，云端训练与推理</td><td class="rp-num">37.1 / +131.5%</td><td>量产出货</td><td><span class="rp-tag rp-mid">B</span></td><td>2026 客户集中度未披露；合同负债 1.41 亿元</td></tr>
+          <tr><td>海光信息 688041</td><td>CPU / DCU</td><td>海光 CPU、深算 DCU</td><td class="rp-num">28.5 / +45.1%</td><td>量产出货</td><td><span class="rp-tag rp-mid">B</span></td><td>CPU/DCU 收入未拆分；存货 319 天</td></tr>
+          <tr><td>沐曦股份 688802</td><td>GPU</td><td>曦云 C 系列</td><td class="rp-num">6.4 / +284.9%</td><td>量产爬坡</td><td><span class="rp-tag rp-mid">E</span></td><td>亏损收窄；12-17 解禁 2.73%</td></tr>
+          <tr><td>摩尔线程 688795</td><td>GPU</td><td>MTT S 系列</td><td class="rp-num">0.4 / 扭亏</td><td>量产爬坡</td><td><span class="rp-tag rp-mid">E</span></td><td>12-07 解禁 39.55%、567 亿元</td></tr>
+          <tr><td>燧原科技 688801</td><td>AI 加速</td><td>邃思 / 云燧</td><td class="rp-num">-7.5 / 减亏</td><td>量产爬坡</td><td><span class="rp-tag rp-mid">E</span></td><td>2025 年腾讯占收入 83.79%</td></tr>
+          <tr><td>芯原股份 688521</td><td>IP / 定制</td><td>NPU IP 授权、一站式定制</td><td class="rp-num">-8.7 / 亏损</td><td>订单</td><td><span class="rp-tag rp-mid">E</span></td><td>连续亏损；AI 定制订单未披露</td></tr>
+          <tr><td>景嘉微 300474</td><td>GPU</td><td>JM 系列</td><td class="rp-num">-1.9 / 亏损</td><td>小批量</td><td><span class="rp-tag rp-mid">E</span></td><td>信创 GPU 订单未披露</td></tr>
+          <tr><td>龙芯中科 688047</td><td>CPU</td><td>龙架构</td><td class="rp-num">-4.1 / 亏损</td><td>小批量</td><td><span class="rp-tag rp-mid">E</span></td><td>生态与亏损</td></tr>
+          <tr><td>复旦微电 688385</td><td>FPGA</td><td>FPGA、安全芯片</td><td class="rp-num">10.6 / +221.1%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>AI 暴露未披露</td></tr>
+          <tr><td>国科微 300672</td><td>视频 / 存储主控</td><td>编码芯片、SSD 主控</td><td class="rp-num">4.3 / +102.7%</td><td>量产</td><td><span class="rp-tag rp-bad">C</span></td><td>存储主控周期</td></tr>
+          <tr><td><strong>中芯国际</strong> 688981</td><td>晶圆代工</td><td>7nm 级 / 成熟制程</td><td class="rp-num">73.1 / +91.6%</td><td>满产</td><td><span class="rp-tag rp-mid">B</span></td><td>7nm 扩产受设备与许可约束</td></tr>
+          <tr><td>华虹公司 688347</td><td>晶圆代工</td><td>特色工艺</td><td class="rp-num">16.0 / +138.2%</td><td>满产</td><td><span class="rp-tag rp-mid">B</span></td><td>330x；涨价延续性</td></tr>
+          <tr><td><strong>长鑫科技</strong> 688825</td><td>DRAM / HBM</td><td>DDR5、HBM3</td><td class="rp-num">1,320.4 / +2,600.8%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>HBM 良率与客户未披露</td></tr>
+          <tr><td>兆易创新 603986</td><td>NOR / DRAM</td><td>NOR、利基 DRAM</td><td class="rp-num">110.7 / +921.5%</td><td>量产</td><td><span class="rp-tag rp-bad">C</span></td><td>利基 DRAM 2027 见顶</td></tr>
+          <tr><td>佰维存储 688525</td><td>存储模组</td><td>企业级 SSD、内存模组</td><td class="rp-num">87.7 / +28,728%</td><td>量产</td><td><span class="rp-tag rp-bad">C</span></td><td>现金流 -46.2%、存货 408 天</td></tr>
+          <tr><td>江波龙 301308</td><td>存储模组</td><td>SSD、内存模组、CXL</td><td class="rp-num">143.2 / +1,909.7%</td><td>量产</td><td><span class="rp-tag rp-bad">C</span></td><td>现金流 -5.9%；不产 HBM 颗粒</td></tr>
+          <tr><td>德明利 001309</td><td>存储模组</td><td>企业级 SSD、自研主控</td><td class="rp-num">87.5 / +324 倍</td><td>量产</td><td><span class="rp-tag rp-bad">C</span></td><td>Q3 毛利率降至 32.9%</td></tr>
+          <tr><td>香农芯创 300475</td><td>存储分销</td><td>HBM / 存储分销</td><td class="rp-num">53.4 / +1,386%</td><td>分销</td><td><span class="rp-tag rp-bad">C</span></td><td>毛利率 9.95%；HBM 占比 40% 为媒体测算</td></tr>
+          <tr><td>澜起科技 688008</td><td>内存接口</td><td>DDR5 RCD、MRCD/MDB、PCIe Retimer</td><td class="rp-num">32.4 / +98.3%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>DDR5 渗透率；56.7x</td></tr>
+          <tr><td><strong>长电科技</strong> 600584</td><td>封测</td><td>HBM3E 8 层、2.5D</td><td class="rp-num">16.2 / +69.6%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>12 层 HBM 量产未获公告证实</td></tr>
+          <tr><td>通富微电 002156</td><td>封测</td><td>AMD 2.5D/3D</td><td class="rp-num">30.6 / +255.7%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>非经常性损益 16.8 亿元、占归母 55%</td></tr>
+          <tr><td>华天科技 002185</td><td>封测</td><td>存储 / 先进封装</td><td class="rp-num">11.0 / +102.8%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>先进封装收入占比未披露</td></tr>
+          <tr><td>甬矽电子 688362</td><td>封测</td><td>2.5D 硅转接板 / 硅桥</td><td class="rp-num">0.3 / -51.8%</td><td>送样</td><td><span class="rp-tag rp-mid">E</span></td><td>2.5D 仅送样、未量产</td></tr>
+          <tr><td>深科技 000021</td><td>存储封测</td><td>存储封测 / 制造</td><td class="rp-num">8.5 / +12.1%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>存储周期</td></tr>
+          <tr><td>兴森科技 002436</td><td>PCB / 基板</td><td>封装基板、PCB</td><td class="rp-num">4.4 / +233.7%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>基板产能爬坡</td></tr>
+          <tr><td>北方华创 002371</td><td>半导体设备</td><td>刻蚀、薄膜、炉管</td><td class="rp-num">53.9 / +5.1%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>增速降至 15.3%、存货 448 天</td></tr>
+          <tr><td>中微公司 688012</td><td>半导体设备</td><td>刻蚀、MOCVD</td><td class="rp-num">41.3 / +241.3%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>扣非仅 16.2 亿元，非经常性损益大</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">来源：各公司 2026 年三季报、东方财富 F10。归母为前三季累计，单位亿元；“同比”为归母净利润同比。</p>
+
+    <h4>（二）网络与互连：服务器、交换、光模块、PCB（30 家）</h4>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>公司（代码）</th><th>细分</th><th>角色 / 产品</th><th class="rp-num">9M 归母 / 同比</th><th>商业化阶段</th><th>阵型</th><th>证据缺口 / 下一验证</th></tr></thead>
+        <tbody>
+          <tr><td><strong>工业富联</strong> 601138</td><td>AI 服务器</td><td>云计算 / ODM</td><td class="rp-num">403.7 / +79.5%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>毛利率 7.1%、现金流/营收 0.3%</td></tr>
+          <tr><td>浪潮信息 000977</td><td>服务器</td><td>AI / 通用服务器</td><td class="rp-num">39.3 / +165.3%</td><td>量产</td><td><span class="rp-tag rp-low">D</span></td><td>负债率 85.4%、Q3 环比 -58.2%</td></tr>
+          <tr><td>华勤技术 603296</td><td>ODM</td><td>服务器、手机</td><td class="rp-num">43.2 / +39.5%</td><td>量产</td><td><span class="rp-tag rp-low">D</span></td><td>扣非 28.6 亿元；Q3 环比 -31.7%</td></tr>
+          <tr><td>中科曙光 603019</td><td>服务器 / 超节点</td><td>高性能计算、超节点</td><td class="rp-num">17.2 / +78.5%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>投资收益占利润总额 36.6%</td></tr>
+          <tr><td>紫光股份 000938</td><td>网络 / 云</td><td>新华三交换机、服务器</td><td class="rp-num">27.7 / +97.5%</td><td>量产</td><td><span class="rp-tag rp-low">D</span></td><td>Q3 环比 -56.1%</td></tr>
+          <tr><td>神州数码 000034</td><td>分销 / 云</td><td>昇腾 / 鲲鹏整机、云服务</td><td class="rp-num">7.8 / +16.4%</td><td>分销</td><td><span class="rp-tag rp-low">D</span></td><td>毛利率 3.2%</td></tr>
+          <tr><td>拓维信息 002261</td><td>昇腾整机</td><td>兆瀚服务器</td><td class="rp-num">1.0 / -5.2%</td><td>量产</td><td><span class="rp-tag rp-mid">E</span></td><td>PE 2026E 1,980x；扣非 0.1 亿元</td></tr>
+          <tr><td>中兴通讯 000063</td><td>通信设备</td><td>服务器、交换机、5G</td><td class="rp-num">40.6 / -23.7%</td><td>量产</td><td><span class="rp-tag rp-low">D</span></td><td>运营商 capex 2026 年 -9%</td></tr>
+          <tr><td>烽火通信 600498</td><td>光通信</td><td>光传输、光纤</td><td class="rp-num">3.2 / -38.6%</td><td>量产</td><td><span class="rp-tag rp-low">D</span></td><td>归母 -38.6%</td></tr>
+          <tr><td>锐捷网络 301165</td><td>交换机</td><td>数据中心交换机</td><td class="rp-num">10.8 / +58.9%</td><td>量产</td><td><span class="rp-tag rp-low">D</span></td><td>现金流 / 营收 -22.9%</td></tr>
+          <tr><td>盛科通信 688702</td><td>交换芯片</td><td>25.6T / 51.2T</td><td class="rp-num">-0.2 / 转亏</td><td>量产 / 研发</td><td><span class="rp-tag rp-mid">E</span></td><td>51.2T 仅研发验证；PS 约 53x</td></tr>
+          <tr><td>菲菱科思 301191</td><td>交换机 ODM</td><td>园区 / 数据中心交换机</td><td class="rp-num">0.5 / n.a.</td><td>量产</td><td><span class="rp-tag rp-mid">E</span></td><td>客户集中；净利体量小</td></tr>
+          <tr><td>星网锐捷 002396</td><td>网络</td><td>交换机、云终端</td><td class="rp-num">6.4 / +85.3%</td><td>量产</td><td><span class="rp-tag rp-low">D</span></td><td>毛利率偏低</td></tr>
+          <tr><td>高新发展 000628</td><td>算力 / 建筑</td><td>华鲲振宇（鲲鹏 / 昇腾）</td><td class="rp-num">1.4 / +42.8%</td><td>量产</td><td><span class="rp-tag rp-mid">E</span></td><td>营收 -25.4%；并表口径待核</td></tr>
+          <tr><td><strong>中际旭创</strong> 300308</td><td>光模块</td><td>800G / 1.6T</td><td class="rp-num">222.4 / +211.8%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>2027 订单为交流纪要、非公告</td></tr>
+          <tr><td>新易盛 300502</td><td>光模块</td><td>800G / 1.6T</td><td class="rp-num">113.7 / +79.7%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>Q3 营收 / 净利环比 -13% / -19%</td></tr>
+          <tr><td>光迅科技 002281</td><td>光模块 / 器件</td><td>800G / 1.6T、CPO</td><td class="rp-num">12.8 / +78.7%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>毛利率 25.5%</td></tr>
+          <tr><td>天孚通信 300394</td><td>光器件</td><td>光引擎、无源器件</td><td class="rp-num">20.8 / +42.2%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>增速降至 42.2%</td></tr>
+          <tr><td>源杰科技 688498</td><td>光芯片</td><td>200G EML、CW 激光器</td><td class="rp-num">10.2 / +866.9%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>产能锁定至 2027；64x</td></tr>
+          <tr><td>仕佳光子 688313</td><td>光芯片 / 器件</td><td>AWG、DFB</td><td class="rp-num">5.9 / +95.4%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>AI 收入占比未披露</td></tr>
+          <tr><td>太辰光 300570</td><td>光器件</td><td>MPO、光连接</td><td class="rp-num">3.0 / +13.3%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>增速仅 13.3%</td></tr>
+          <tr><td>长芯博创 300548</td><td>光器件</td><td>光芯片 / 器件</td><td class="rp-num">5.9 / +137.3%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>光芯片自给率</td></tr>
+          <tr><td>德科立 688205</td><td>光模块</td><td>相干 / 数通</td><td class="rp-num">0.7 / +65.9%</td><td>量产</td><td><span class="rp-tag rp-mid">B</span></td><td>体量小，客户集中</td></tr>
+          <tr><td><strong>沪电股份</strong> 002463</td><td>PCB</td><td>AI 服务器 / 交换机 PCB</td><td class="rp-num">56.2 / +106.9%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>AI 占比 65% 为调研口径</td></tr>
+          <tr><td>胜宏科技 300476</td><td>PCB</td><td>AI 加速卡 PCB</td><td class="rp-num">33.8 / +4.3%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>归母 +4.3%、扣非 +13.7%</td></tr>
+          <tr><td>生益科技 600183</td><td>覆铜板</td><td>高速 CCL</td><td class="rp-num">67.3 / +175.4%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>CCL 价格与铜价</td></tr>
+          <tr><td>生益电子 688183</td><td>PCB</td><td>服务器 / 交换机板</td><td class="rp-num">19.1 / +71.5%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>数据中心收入 &gt;40%</td></tr>
+          <tr><td>深南电路 002916</td><td>PCB / 基板</td><td>通信、服务器 PCB</td><td class="rp-num">41.3 / +77.5%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>AI 占比未披露</td></tr>
+          <tr><td>景旺电子 603228</td><td>PCB</td><td>服务器、汽车 PCB</td><td class="rp-num">16.2 / +70.4%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>服务器 PCB 占比未披露</td></tr>
+          <tr><td>广合科技 001389</td><td>PCB</td><td>服务器 PCB</td><td class="rp-num">14.9 / +105.6%</td><td>量产</td><td><span class="rp-tag rp-good">A</span></td><td>客户集中度</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">来源：各公司 2026 年三季报、东方财富 F10；“AI 占比”来自公司公告、调研纪要或媒体，已逐条标注口径。归母单位亿元。</p>
+
+    <h4>（三）基础设施：IDC、电源、温控（19 家）</h4>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>公司（代码）</th><th>细分</th><th>角色 / 产品</th><th class="rp-num">9M 归母 / 同比</th><th>商业化阶段</th><th>阵型</th><th>证据缺口 / 下一验证</th></tr></thead>
+        <tbody>
+          <tr><td>润泽科技 300442</td><td>AIDC</td><td>自建智算中心</td><td class="rp-num">18.0 / -61.7%</td><td>运营</td><td><span class="rp-tag rp-good">A</span></td><td>归母下滑系 2025Q3 高基数；上架率与电价</td></tr>
+          <tr><td>光环新网 300383</td><td>IDC</td><td>一线城市 IDC</td><td class="rp-num">0.6 / -57.5%</td><td>运营</td><td><span class="rp-tag rp-low">D</span></td><td>净利下滑、IDC 价格</td></tr>
+          <tr><td>数据港 603881</td><td>IDC</td><td>批发型 IDC</td><td class="rp-num">1.2 / n.a.</td><td>运营</td><td><span class="rp-tag rp-low">D</span></td><td>客户集中</td></tr>
+          <tr><td>奥飞数据 300738</td><td>IDC</td><td>智算中心</td><td class="rp-num">2.3 / +54.5%</td><td>运营</td><td><span class="rp-tag rp-low">D</span></td><td>智算上架率</td></tr>
+          <tr><td>并行科技 920493</td><td>算力服务</td><td>超算 / 智算租赁</td><td class="rp-num">0.8 / +837.3%</td><td>服务</td><td><span class="rp-tag rp-mid">E</span></td><td>市值 57.8 亿元；租赁价格</td></tr>
+          <tr><td>首都在线 300846</td><td>云</td><td>GPU 云</td><td class="rp-num">0.1 / +108.8%</td><td>服务</td><td><span class="rp-tag rp-mid">E</span></td><td>净利仅 0.09 亿元</td></tr>
+          <tr><td>优刻得 688158</td><td>云</td><td>公有云 / 智算</td><td class="rp-num">0.3 / +129.8%</td><td>服务</td><td><span class="rp-tag rp-mid">E</span></td><td>净利仅 0.25 亿元</td></tr>
+          <tr><td>云赛智联 600602</td><td>云 / IDC</td><td>上海国资云</td><td class="rp-num">1.7 / +14.7%</td><td>服务</td><td><span class="rp-tag rp-low">D</span></td><td>增速 14.7%</td></tr>
+          <tr><td>英维克 002837</td><td>温控</td><td>液冷 / 风冷</td><td class="rp-num">3.7 / -7.6%</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>毛利率 -1.25pct；合同负债 6.65 亿元</td></tr>
+          <tr><td>申菱环境 301018</td><td>温控</td><td>数据中心空调 / 液冷</td><td class="rp-num">1.4 / -5.4%</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>27.82 亿元协议 2026Q4-2027Q1 确认</td></tr>
+          <tr><td>科华数据 002335</td><td>电源 / IDC</td><td>UPS、储能</td><td class="rp-num">4.8 / +40.2%</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>数据中心与储能拆分未披露</td></tr>
+          <tr><td>麦格米特 002851</td><td>电源</td><td>AI 服务器电源</td><td class="rp-num">4.6 / +117.3%</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>扣非 -10.6%；Q3 扣非 -0.14 亿元</td></tr>
+          <tr><td>欧陆通 300870</td><td>电源</td><td>服务器电源</td><td class="rp-num">0.03 / -98.4%</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>Q3 毛利率 15.4%</td></tr>
+          <tr><td>高澜股份 300499</td><td>液冷</td><td>液冷板、CDU</td><td class="rp-num">0.6 / n.a.</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>液冷收入占比未披露</td></tr>
+          <tr><td>同飞股份 300990</td><td>温控</td><td>液冷、工业温控</td><td class="rp-num">2.1 / n.a.</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>液冷订单未披露</td></tr>
+          <tr><td>科士达 002518</td><td>电源</td><td>UPS、数据中心</td><td class="rp-num">5.0 / n.a.</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>数据中心电源占比</td></tr>
+          <tr><td>中恒电气 002364</td><td>电源</td><td>HVDC、数据中心</td><td class="rp-num">0.8 / n.a.</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>HVDC 订单</td></tr>
+          <tr><td>佳力图 603912</td><td>温控</td><td>机房空调</td><td class="rp-num">-1.0 / 亏损</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>亏损</td></tr>
+          <tr><td>曙光数创 920808</td><td>液冷</td><td>浸没 / 冷板</td><td class="rp-num">-1.2 / 亏损</td><td>量产</td><td><span class="rp-tag rp-bad">F</span></td><td>亏损；北交所流动性</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">来源：各公司 2026 年三季报、东方财富 F10。润泽 2025Q3 含 REIT 处置收益，2026 前三季归母同比 -61.7%，扣非 +24.9%。</p>
+  </section>
+
+  <section class="rp-section" id="market">
+    <p class="rp-chapter-no">04 / 市场叙事与拥挤度</p>
+    <h2>政策底、情绪底，与 2027 的分歧</h2>
+
+    <h3>4.1 2026 时间线：从泡沫破裂到政策脉冲</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>日期</th><th>事件</th><th>市场反应 / 数据</th><th>性质</th></tr></thead>
+        <tbody>
+          <tr><td>2026-06-25</td><td>创业板见顶 4,371.99；电子板块年初至 6 月底 +87%</td><td>创业板自高点最大回撤 44.1%；科创50 自 6-30 高点回撤 39.0%</td><td><span class="rp-tag rp-bad">估值透支</span></td></tr>
+          <tr><td>2026-07 至 10</td><td>科技股连续 4 个月调整；两融余额从 3 万亿降至 2.2 万亿</td><td>公募 Q3 电子持仓 43.4%→35.8%、通信 16.9%→14.8%；中际旭创被减持 702.96 亿元</td><td><span class="rp-tag rp-mid">去拥挤</span></td></tr>
+          <tr><td>2026-09-07</td><td>摩尔线程解禁 5.48%</td><td>当日 20% 跌停，市值蒸发 488 亿元</td><td><span class="rp-tag rp-bad">筹码冲击</span></td></tr>
+          <tr><td>2026-11-12 / 11-16</td><td>市场流传英伟达 CEO 变动（媒体，未经官方确认）；BIS 新规 11-16 发布、11-19 落地</td><td>11-16 AI 链单日普跌 6%</td><td><span class="rp-tag rp-mid">未证实传播</span></td></tr>
+          <tr><td>2026-11-26</td><td>广东《算力发展“十五五”规划》印发；工信部等《新一代通信网建设实施方案》；商务部等 8 部门 AI 服务出海</td><td>2028 年广东智算 1,000 EFlops、2030 年 2,500 EFlops；鼓励优先使用国产算力芯片</td><td><span class="rp-tag rp-good">官方事实</span></td></tr>
+          <tr><td>2026-11-27</td><td>国常会研究资本市场投融资综合改革，285 字稳市表述，首提“加力发挥国家队稳市作用”、优化中央汇金类“平准基金”</td><td>80 只样本 80/80 上涨、76 只涨停、中位数 +13.48%、成交 2,976 亿元；科创50 +15.07%</td><td><span class="rp-tag rp-good">政策底</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">来源：证券市场周刊 2026-11-24；财联社 2026-10-28；BT 财经 2026-09-07；券商中国 2026-11-27；人民网 2026-11-27；东方财富行情（2026-11-27）。</p>
+
+    <h3>4.2 指数与广度：一天修复不了四个月</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>指数</th><th class="rp-num">2026-11-27 收盘</th><th class="rp-num">当日</th><th class="rp-num">2026 年初至今</th><th class="rp-num">距 2026 高点</th><th>解读</th></tr></thead>
+        <tbody>
+          <tr><td>上证指数</td><td class="rp-num">3,606.49</td><td class="rp-num rp-up">+3.73%</td><td class="rp-num rp-down">-9.1%</td><td class="rp-num rp-down">-15.0%</td><td>权重稳，科技含量低</td></tr>
+          <tr><td>深证成指</td><td class="rp-num">10,814.02</td><td class="rp-num rp-up">+7.24%</td><td class="rp-num rp-down">-20.1%</td><td class="rp-num rp-down">-33.9%</td><td>成长权重高，弹性大</td></tr>
+          <tr><td>创业板指</td><td class="rp-num">2,443.96</td><td class="rp-num rp-up">+11.61%</td><td class="rp-num rp-down">-23.7%</td><td class="rp-num rp-down">-44.1%</td><td>泡沫破裂最彻底</td></tr>
+          <tr><td>科创50</td><td class="rp-num">1,346.25</td><td class="rp-num rp-up">+15.07%</td><td class="rp-num rp-up">+0.2%</td><td class="rp-num rp-down">-39.0%</td><td>年内打平，全靠 11-27 一天</td></tr>
+          <tr><td>沪深300</td><td class="rp-num">4,063.06</td><td class="rp-num rp-up">+4.17%</td><td class="rp-num rp-down">-12.2%</td><td class="rp-num rp-down">-19.7%</td><td>大盘蓝筹同样回撤</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>11-27 的广度是极端的：我们跟踪的 80 只算力链样本全部上涨、76 只涨停或涨幅≥9.8%，中位数 +13.48%，合计成交 2,976 亿元。这种广度通常出现在“压制因素集中解除”的第一天，而不是趋势中段；它证明空头拥挤，不证明业绩加速。</p>
+
+    <h3>4.3 估值：同一链条，三套定价体系</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>公司</th><th class="rp-num">市值（亿元）</th><th class="rp-num">PE TTM</th><th class="rp-num">PE 2026E</th><th class="rp-num">2026 年初至今</th><th class="rp-num">距 2026 高点</th><th>定价逻辑</th></tr></thead>
+        <tbody>
+          <tr><td>长鑫科技</td><td class="rp-num">25,070</td><td class="rp-num">14.2</td><td class="rp-num">14.0</td><td class="rp-num">n.a.</td><td class="rp-num">-40.2%</td><td>DRAM 周期 + HBM 期权</td></tr>
+          <tr><td>中芯国际</td><td class="rp-num">11,510</td><td class="rp-num">134.8</td><td class="rp-num">153</td><td class="rp-num rp-up">+9.4%</td><td class="rp-num">-22.3%</td><td>先进制程稀缺性</td></tr>
+          <tr><td>寒武纪</td><td class="rp-num">7,037</td><td class="rp-num">168.8</td><td class="rp-num">150</td><td class="rp-num rp-up">+23.1%</td><td class="rp-num">-29.9%</td><td>国产 ASIC 弹性</td></tr>
+          <tr><td>海光信息</td><td class="rp-num">4,331</td><td class="rp-num">126.3</td><td class="rp-num">126</td><td class="rp-num rp-down">-16.9%</td><td class="rp-num">-49.7%</td><td>CPU+DCU 平台</td></tr>
+          <tr><td>华虹公司</td><td class="rp-num">4,096</td><td class="rp-num">313.4</td><td class="rp-num">330</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td>特色工艺 + 涨价</td></tr>
+          <tr><td>工业富联</td><td class="rp-num">8,878</td><td class="rp-num">16.7</td><td class="rp-num">16.9</td><td class="rp-num rp-down">-26.7%</td><td class="rp-num">-44.4%</td><td>AI 服务器规模</td></tr>
+          <tr><td>浪潮信息</td><td class="rp-num">687</td><td class="rp-num">14.1</td><td class="rp-num">15.0</td><td class="rp-num rp-down">-29.7%</td><td class="rp-num">-48.3%</td><td>服务器 beta</td></tr>
+          <tr><td>中科曙光</td><td class="rp-num">1,112</td><td class="rp-num">37.9</td><td class="rp-num">53.7</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td>超节点 + 投资收益</td></tr>
+          <tr><td>紫光股份</td><td class="rp-num">674</td><td class="rp-num">22.1</td><td class="rp-num">20.5</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td>新华三网络</td></tr>
+          <tr><td>锐捷网络</td><td class="rp-num">869</td><td class="rp-num">79.2</td><td class="rp-num">61.6</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td>800G 交换机</td></tr>
+          <tr><td>中际旭创</td><td class="rp-num">6,080</td><td class="rp-num">23.5</td><td class="rp-num">20.6</td><td class="rp-num rp-down">-15.1%</td><td class="rp-num">-62.6%</td><td>海外 AI capex</td></tr>
+          <tr><td>新易盛</td><td class="rp-num">3,164</td><td class="rp-num">21.7</td><td class="rp-num">21.3</td><td class="rp-num rp-down">-26.1%</td><td class="rp-num">-62.8%</td><td>海外 AI capex</td></tr>
+          <tr><td>沪电股份</td><td class="rp-num">1,726</td><td class="rp-num">25.7</td><td class="rp-num">23.7</td><td class="rp-num rp-up">+22.9%</td><td class="rp-num">-42.4%</td><td>AI PCB</td></tr>
+          <tr><td>生益科技</td><td class="rp-num">1,653</td><td class="rp-num">21.7</td><td class="rp-num">19.4</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td>高速 CCL</td></tr>
+          <tr><td>兆易创新</td><td class="rp-num">1,530</td><td class="rp-num">13.2</td><td class="rp-num">12.2</td><td class="rp-num rp-up">+1.8%</td><td class="rp-num">-74.1%</td><td>存储周期</td></tr>
+          <tr><td>佰维存储</td><td class="rp-num">623</td><td class="rp-num">6.5</td><td class="rp-num">5.5</td><td class="rp-num rp-up">+14.7%</td><td class="rp-num">-74.1%</td><td>存储模组周期</td></tr>
+          <tr><td>江波龙</td><td class="rp-num">934</td><td class="rp-num">6.2</td><td class="rp-num">4.9</td><td class="rp-num rp-down">-15.9%</td><td class="rp-num">-71.8%</td><td>存储模组周期</td></tr>
+          <tr><td>长电科技</td><td class="rp-num">941</td><td class="rp-num">42.2</td><td class="rp-num">45.2</td><td class="rp-num rp-up">+43.5%</td><td class="rp-num">-50.7%</td><td>HBM 封装期权</td></tr>
+          <tr><td>润泽科技</td><td class="rp-num">827</td><td class="rp-num">38.5</td><td class="rp-num">34.5</td><td class="rp-num rp-down">-3.3%</td><td class="rp-num">-50.9%</td><td>AIDC 上架率</td></tr>
+          <tr><td>英维克</td><td class="rp-num">430</td><td class="rp-num">87.6</td><td class="rp-num">90.6</td><td class="rp-num rp-down">-59.0%</td><td class="rp-num">-63.8%</td><td>液冷订单</td></tr>
+          <tr><td>沐曦股份</td><td class="rp-num">1,558</td><td class="rp-num">799</td><td class="rp-num">451</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td>GPU 主题</td></tr>
+          <tr><td>摩尔线程</td><td class="rp-num">1,434</td><td class="rp-num">-598</td><td class="rp-num">亏损</td><td class="rp-num">n.a.</td><td class="rp-num">n.a.</td><td>GPU 主题 + 解禁</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">市值与 PE TTM 来自东方财富行情（2026-11-27 收盘）；PE 2026E 为本稿按前三季扣非×4/3 年化测算，非一致预期；长鑫 2026 年 7 月上市，无年初至今口径。</p>
+
+    <h3>4.4 资金与筹码：减仓未结束，解禁在门口</h3>
+    <div class="rp-grid rp-three">
+      <div class="rp-kpi"><p class="rp-label">两融余额</p><p class="rp-value rp-down">2.2 万亿</p><p class="rp-note">从 2026 年中的 3 万亿下降约 27%，杠杆资金已大幅退出。</p></div>
+      <div class="rp-kpi"><p class="rp-label">公募电子持仓</p><p class="rp-value">35.8%</p><p class="rp-note">Q3 从 43.4% 降至 35.8%；通信 16.9%→14.8%。科技超配仍处 2013 年以来 98% 分位。</p></div>
+      <div class="rp-kpi"><p class="rp-label">12-07 摩尔解禁</p><p class="rp-value rp-down">567 亿元</p><p class="rp-note">1.859 亿股、占总股本 39.55%，为首发原股东 + 战略配售。</p></div>
+    </div>
+    <p>筹码结构是当前最容易被忽视的变量。11-27 的涨停潮由政策和空头回补驱动，但 12-07 摩尔线程 39.55% 解禁（按 11-27 收盘市值 567 亿元）、12-17 沐曦 2.73% 解禁、2027-03 燧原分批解禁，会在未来四个月持续压制 GPU 板块的风险偏好。公募科技持仓虽已从高位回落，但仍处 2013 年以来 98% 分位——“减仓”是进行时，不是完成时。</p>
+
+    <h3>4.5 市场在交易什么：政策底 &gt; 国产替代 &gt; 超跌，不是业绩</h3>
+    <p>11-27 的上涨可以拆成三层：<strong>第一层是政策</strong>，国常会 285 字稳市表述、中央汇金类“平准基金”定位，直接修复的是风险偏好；<strong>第二层是国产替代</strong>，广东规划明确“鼓励优先使用国产算力芯片”，BIS 新规把海外算力“断供”从传闻变成规则；<strong>第三层是超跌</strong>，创业板自高点 -44%、两融降 27%，空头拥挤度极高。三层因素都不包含“2026 年业绩超预期”——业绩在 10 月 31 日前已经披露完毕。</p>
+    <p>因此，11-27 之后市场需要新的证据才能继续上行：12 月解禁落地后的承接力、2027 年 1 月年报预告、2027 年 2 月北美 CSP 的 capex 指引、以及长鑫 HBM3 与长电 12 层 HBM 的量产确认。没有这些，反弹的上限是“修复到 10 月平台”，不是“创新高”。</p>
+
+    <div class="rp-warn"><p><strong>拥挤度判断：</strong>短期（1–2 周）涨停潮后必然分化，追高的风险收益比差；中期（3–6 个月）估值已从 93x 压到 30x，向下的空间小于 7 月，但向上的斜率取决于 2027 capex，而不是政策。把 11-27 当“反转第一天”与当“一日游”，都缺乏证据；本稿把它定义为“政策底 + 情绪底”，趋势确认要等 12 月解禁与 2027 指引。</p></div>
+  </section>
+
+  <section class="rp-section" id="catalysts">
+    <p class="rp-chapter-no">05 / 催化剂与验证登记</p>
+    <h2>已确认的日程、条件性事件与未证实传播</h2>
+
+    <h3>5.1 已确认日程</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>日期</th><th>事件</th><th>规模 / 口径</th><th>影响</th><th>证据</th></tr></thead>
+        <tbody>
+          <tr><td>2026-12-07</td><td>摩尔线程首发原股东 + 战略配售解禁</td><td>1.859 亿股、39.55%、567 亿元</td><td>GPU 板块风险偏好二次探底</td><td><span class="rp-tag rp-good">交易所数据</span></td></tr>
+          <tr><td>2026-12-17</td><td>沐曦股份解禁</td><td>0.109 亿股、2.73%、42.5 亿元</td><td>影响小于摩尔</td><td><span class="rp-tag rp-good">交易所数据</span></td></tr>
+          <tr><td>2026-12</td><td>美联储议息会议</td><td>市场预期可能再加息 25bp</td><td>压制全球成长股估值</td><td><span class="rp-tag rp-mid">媒体预期</span></td></tr>
+          <tr><td>2026 年底</td><td>长鑫 HBM3 量产</td><td>12 英寸月产能约 30 万片（媒体）</td><td>2027 HBM 供给的第一个验证点</td><td><span class="rp-tag rp-mid">公司/媒体</span></td></tr>
+          <tr><td>2027-01-31 前</td><td>2026 年报业绩预告</td><td>深市主板/创业板有条件强制</td><td>检验 Q4 是否延续 Q3 增速</td><td><span class="rp-tag rp-good">交易所规则</span></td></tr>
+          <tr><td>2027-03-11</td><td>燧原科技解禁</td><td>上市后 6 个月，分批</td><td>GPU 主题筹码</td><td><span class="rp-tag rp-good">交易所数据</span></td></tr>
+          <tr><td>2027-04</td><td>2026 年报 + 2027Q1</td><td>全年财务数据</td><td>验证全年毛利率与现金流</td><td><span class="rp-tag rp-good">法定披露</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.2 条件性事件：发生才改变判断</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>事件</th><th>预计窗口</th><th>先行指标</th><th>观察阈值</th><th>若发生，受益 / 受损</th></tr></thead>
+        <tbody>
+          <tr><td>昇腾 950DT 规模供货</td><td>2026Q4–2027Q1</td><td>华为发布会、云厂集采公告</td><td>季度出货 &gt;15 万颗</td><td>受益：整机/交换/光模块；受损：寒武纪/海光替代叙事</td></tr>
+          <tr><td>长电 12 层 HBM 量产</td><td>2026H2–2027H1</td><td>公司公告、客户认证</td><td>获 2 家以上客户量产订单</td><td>受益：长电；受损：通富/甬矽</td></tr>
+          <tr><td>盛科 51.2T 交换芯片流片</td><td>2027</td><td>公司公告、客户送样</td><td>2027 年内流片</td><td>受益：盛科；受损：海外交换芯片替代逻辑</td></tr>
+          <tr><td>1.6T 光模块放量</td><td>2026H2–2027</td><td>旭创/新易盛季度出货</td><td>2027 年占比 &gt;30%</td><td>受益：旭创/新易盛/源杰；受损：800G 价格战</td></tr>
+          <tr><td>广东规划 2027 落地</td><td>2027–2028</td><td>广东智算中心招标</td><td>2027 年新增 &gt;300 EFlops</td><td>受益：中芯/长鑫/整机；受损：无</td></tr>
+          <tr><td>移动 2027 算力投资</td><td>2027-03 财报</td><td>资本开支指引</td><td>&gt;1,000 亿元</td><td>受益：国产芯片/整机；受损：若低于 800 亿元</td></tr>
+          <tr><td>北美 CSP 2027 capex 指引</td><td>2027-01/02 财报</td><td>Meta/Google/Amazon/Microsoft</td><td>合计增速 &gt;15%</td><td>受益：光模块/PCB；受损：若 &lt;5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.3 未证实传播：不作为决策依据</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>说法</th><th>来源 / 日期</th><th>核验状态</th><th>本稿处理</th></tr></thead>
+        <tbody>
+          <tr><td>央企/地方国资新建智算中心核心硬件国产化率 ≥75%</td><td>界面新闻 2026-09-04，称七部门行动方案</td><td>原文未获取到</td><td>按“媒体解释”引用，不作为测算基础</td></tr>
+          <tr><td>长电 12 层 HBM 2026-06 量产、良率 97%</td><td>媒体 2026-06</td><td>公司未公告确认</td><td>只写“媒体口径”，验证看公告</td></tr>
+          <tr><td>字节 2026 capex 讨论至 700 亿美元</td><td>TrendForce 2026-05-11 等</td><td>公司未确认</td><td>只写“另有传”，基准用 2,000 亿元</td></tr>
+          <tr><td>英伟达 CEO 变动</td><td>媒体 2026-11-12</td><td>无官方公告，已证伪</td><td>仅作为 11-16 下跌的背景，不采信内容</td></tr>
+          <tr><td>香农芯创 HBM 收入占比约 40%</td><td>媒体测算</td><td>公司未披露</td><td>标注“媒体测算”</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.4 2027 三种情景</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>情景</th><th class="rp-num">主观概率</th><th>触发条件</th><th>受益环节</th><th>科创50 区间</th></tr></thead>
+        <tbody>
+          <tr><td><strong>乐观：capex 再加速</strong></td><td class="rp-num">30%</td><td>国内 AI capex +30%、北美 +20%；国产化率 75% 落地；昇腾 950DT 规模供货；HBM 良率达标</td><td>长鑫、中芯、寒武纪、长电、源杰</td><td class="rp-num rp-up">+25%~+40%</td></tr>
+          <tr><td><strong>基准：高位分化</strong></td><td class="rp-num">50%</td><td>国内 +10%~15%、北美 +5%~10%；HBM 2027H2 规模；存储价格 2027H1 见顶</td><td>光模块、PCB、长鑫、富联</td><td class="rp-num">-10%~+15%</td></tr>
+          <tr><td><strong>悲观：capex 下修</strong></td><td class="rp-num">20%</td><td>北美 capex 持平/下修；NAND/DRAM 价格见顶；美国管制再升级</td><td>只有现金流与低估值能防守</td><td class="rp-num rp-down">-25%~-15%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-note">概率为本稿主观判断，不是一致预期；区间为方向性推演，不构成指数预测。情景的关键变量不是“国产替代率”，而是“2027 年全球 AI capex 增速”——前者影响结构，后者影响总量。</p>
+
+    <h3>5.5 验证登记：什么时候承认看错</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>判断</th><th>验证日期</th><th>先行指标</th><th>阈值</th><th>失效条件</th></tr></thead>
+        <tbody>
+          <tr><td>“利润在存储与制造”</td><td>2027-04</td><td>长鑫/中芯 2026 年报毛利率</td><td>长鑫毛利率 &gt;80%、中芯 &gt;25%</td><td>长鑫毛利率跌破 60%、中芯跌破 20%</td></tr>
+          <tr><td>“HBM 是 2027 瓶颈”</td><td>2027-06</td><td>长鑫 HBM3 良率、客户认证</td><td>良率 &gt;70%、2 家以上客户</td><td>量产再延后两个季度</td></tr>
+          <tr><td>“光模块 2027 订单覆盖全年”</td><td>2027-02</td><td>北美 CSP capex 指引</td><td>合计增速 &gt;15%</td><td>合计增速 &lt;5%</td></tr>
+          <tr><td>“整机规模不经济”</td><td>2027-04</td><td>富联/浪潮毛利率</td><td>富联 &gt;8%、浪潮 &gt;9%</td><td>毛利率再降 1pct</td></tr>
+          <tr><td>“存储模组 2027H1 见顶”</td><td>2027-04</td><td>NAND 合约价、佰维/江波龙毛利率</td><td>合约价转跌、毛利率环比 -5pct</td><td>合约价 2027H2 再涨 10%</td></tr>
+          <tr><td>“11-27 是政策底不是业绩底”</td><td>2027-01</td><td>年报预告、12 月解禁承接</td><td>预告增速 &gt;50%、解禁后 20 日不破前低</td><td>预告大面积低于 30%、解禁后创新低</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rp-section" id="exit">
+    <p class="rp-chapter-no">06 / 退出与监控</p>
+    <h2>先写失效条件，再谈目标价</h2>
+
+    <h3>6.1 基本面失效</h3>
+    <ul>
+      <li><strong>毛利率连续两个季度环比下降</strong>，且下降幅度超过 2pct：说明涨价/产品结构红利结束。重点监控长鑫、中芯、旭创、沪电、生益。</li>
+      <li><strong>存货周转天数上升且经营现金流转负</strong>：说明利润是“备货/重估”而非回款。当前已触发：佰维（408 天 / -46.2%）、寒武纪（542 天 / 2.4%）、海光（319 天 / -16.3%）。</li>
+      <li><strong>2027 年一致预期下修超过 10%</strong>：以 2027-04 年报后为基准，若卖方对长鑫/中芯/旭创的 2027 净利下修超过 10%，下调研究优先级。</li>
+      <li><strong>订单可见度缩短</strong>：合同负债连续两个季度下降（寒武纪当前 1.41 亿元，已较上半年末收缩），或客户集中度上升。</li>
+    </ul>
+
+    <h3>6.2 叙事失效</h3>
+    <ul>
+      <li><strong>政策不再加码</strong>：广东规划之后，若 2027 年没有新的国家级算力规划或国产化率文件落地，国产替代叙事失去边际增量。</li>
+      <li><strong>美国管制放松</strong>：若英伟达高端卡重新大规模进入中国，国产替代的“被迫需求”逻辑弱化——这对寒武纪/海光/沐曦是利空，对光模块/PCB 中性。</li>
+      <li><strong>“国产化率 75%”被证伪</strong>：如果 2027 年央企集采中国产芯片占比仍低于 50%，说明政策执行弱于叙事。</li>
+    </ul>
+
+    <h3>6.3 价格与资金失效</h3>
+    <ul>
+      <li><strong>成交额萎缩</strong>：80 只样本单日成交额从 2,976 亿元降至 1,500 亿元以下，说明政策脉冲结束、增量资金撤退。</li>
+      <li><strong>解禁后创新低</strong>：摩尔线程 12-07 解禁后 20 个交易日跌破前低，将拖累整个 GPU 板块的风险偏好。</li>
+      <li><strong>两融再度下降</strong>：两融余额跌破 2 万亿，说明杠杆资金继续去化，反弹缺乏持续性。</li>
+      <li><strong>公募继续减仓</strong>：电子持仓从 35.8% 降至 30% 以下，科技超配从 98% 分位快速回落——短期利空，中期是筹码出清。</li>
+    </ul>
+
+    <h3>6.4 治理、融资与筹码</h3>
+    <ul>
+      <li><strong>大股东/董监高减持</strong>：长鑫 2027-07 首发解禁前后、摩尔 12-07 解禁后，若出现集中减持公告，直接下调优先级。</li>
+      <li><strong>定增/可转债摊薄</strong>：长电 capex 上调至 100 亿元、通富 42.2 亿元定增已落地，关注后续融资节奏。</li>
+      <li><strong>关联交易/客户集中</strong>：燧原腾讯收入占 83.79%、寒武纪 2025 年前五客户 88.66%，客户集中度上升是治理红灯。</li>
+    </ul>
+
+    <h3>6.5 核心候选的退出条件</h3>
+    <div class="rp-table-wrap">
+      <table class="rp-matrix">
+        <thead><tr><th>公司</th><th>基本面失效</th><th>资金结构失效</th><th>监控频率</th></tr></thead>
+        <tbody>
+          <tr><td>长鑫科技</td><td>DRAM 现货价连续两季下跌；HBM3 良率 &lt;50%；毛利率跌破 60%</td><td>2027-07 解禁前大股东减持；单日成交额萎缩 50%</td><td>月度（价格）/ 季度（财报）</td></tr>
+          <tr><td>中芯国际</td><td>利用率跌破 90%；2027 capex &lt;40 亿美元；毛利率跌破 20%</td><td>A/H 溢价扩大后 H 股折价回归；南向资金连续净卖出</td><td>季度</td></tr>
+          <tr><td>寒武纪</td><td>存货减值；合同负债继续下降；第一大客户流失</td><td>2026 年报前机构持仓降至 5% 以下；融资余额大幅下降</td><td>季度 / 事件</td></tr>
+          <tr><td>中际旭创</td><td>北美 capex 下修 &gt;10%；单季毛利率 &lt;40%；1.6T 出货不及预期</td><td>解禁/减持；成交额跌破 100 亿元</td><td>月度（出货）/ 季度（财报）</td></tr>
+          <tr><td>工业富联</td><td>AI 服务器增速 &lt;30%；毛利率 &lt;6.5%；应收周转 &gt;90 天</td><td>外资连续净卖出；分红率下降</td><td>季度</td></tr>
+          <tr><td>长电科技</td><td>12 层 HBM 再延两个季度；先进封装毛利率 &lt;15%</td><td>大客户转单；定增摊薄</td><td>季度 / 公告</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.6 监控日历</h3>
+    <div class="rp-grid rp-three">
+      <div class="rp-callout"><p><strong>每周</strong></p><p>DRAM/NAND 现货价；80 只样本成交额与涨停家数；两融余额；摩尔/沐曦解禁后走势。</p></div>
+      <div class="rp-callout"><p><strong>每月</strong></p><p>台积电/中芯月度营收（如有）；北美 CSP 资本开支新闻；光模块 1.6T 出货；HBM 客户认证。</p></div>
+      <div class="rp-callout"><p><strong>每季</strong></p><p>财报毛利率、存货天数、经营现金流；合同负债；2027 一致预期；解禁与减持公告。</p></div>
+    </div>
+  </section>
+
+  <section class="rp-section" id="sources">
+    <p class="rp-chapter-no">07 / 来源与免责</p>
+    <h2>来源清单</h2>
+    <ol class="rp-source-list">
+      <li>各公司 2026 年第三季度报告（2026-10-25 至 10-31 披露），上海/深圳/北京证券交易所。</li>
+      <li>东方财富 F10 财务数据（RPT_F10_FINANCE_MAINFINADATA），查询日 2026-11-29；东方财富行情，2026-11-27 收盘。</li>
+      <li>东方财富解禁数据（RPT_LIFT_STAGE），查询日 2026-11-29：摩尔线程 12-07 解禁 1.859 亿股 / 39.55% / 567 亿元；沐曦 12-17 解禁 0.109 亿股 / 2.73% / 42.5 亿元。</li>
+      <li>中芯国际 2026Q3 业绩说明会，2026-11-13；新浪财经《中芯国际 Q3 产能利用率 97.3%》，2026-11-13。</li>
+      <li>证券时报《寒武纪前三季净利 37.15 亿元》，2026-10-23；《海光信息前三季营收 149.55 亿元》，2026-10-28。</li>
+      <li>证券市场周刊《AI 算力指数最大回撤 43.43%》，2026-11-24；同文：板块 PE 92.92x→30.08x。</li>
+      <li>财联社《公募 Q3 减仓电子》，2026-10-28；BT 财经《摩尔线程解禁跌停》，2026-09-07。</li>
+      <li>券商中国《国常会研究资本市场投融资综合改革》，2026-11-27；人民网《广东算力发展“十五五”规划》，2026-11-27。</li>
+      <li>OFweek《BIS 远程访问新规》，2026-11-25；方达律师事务所解读，2026-11-25。</li>
+      <li>IDC（经 OFweek 转载）《2026H1 中国 AI 加速卡出货 200.8 万颗》，2026-10-16；集微咨询，2026-10。</li>
+      <li>财联社《阿里 FY27Q2 capex 504.77 亿元》，2026-11-19；证券时报《腾讯 Q3 capex 814.33 亿元》，2026-11-18。</li>
+      <li>观点网《三大运营商 2026 年资本开支 2,596 亿元》，2026-11-14；C114《移动 2027 年算力投资超千亿》，2026-03-31。</li>
+      <li>TrendForce《2026Q4 NAND 合约涨幅下修》，2026-11-19；花旗《2027H2 NAND 供给过剩 5%》，2026-11。</li>
+      <li>中信证券《2026 年 200G EML 缺口约 20%》，2026-10（OFweek 转载）。</li>
+      <li>中际旭创港股交流纪要，2026-07-21（非公告）；东方财富《光模块回撤与存货》，2026-11-20。</li>
+      <li>长电科技《高深宽比 TSV 样品试制》公告，2026-11-02；长电科技 2026 三季报。</li>
+      <li>长鑫科技招股书与 2026 三季报；证券市场周刊《长鑫科技前三季净利 1,320 亿元》，2026-11-24。</li>
+      <li>芯智讯《昇腾 950PR/950DT 路线图》，2026-03-20；路透/钜亨《950DT 供货状态》，2026-04-03。</li>
+      <li>经济观察网《2025 年算力中心用电 1,700 亿 kWh》，2026-11-23；蓝鲸财经《液冷渗透率》，2026-04-15。</li>
+      <li>界面新闻《央企智算中心国产化率 75%》，2026-09-04（原文未获取到，按媒体解释处理）。</li>
+      <li>申菱环境《27.82 亿元海外制冷协议》公告，2026-09；英维克/麦格米特/欧陆通 2026 三季报。</li>
+      <li>OpenRouter 周 Token 数据，2026-11-16 至 11-22；国联民生《移动+电信超节点集采超 550 亿元》，2026-11。</li>
+    </ol>
+
+    <div class="rp-warn">
+      <p><strong>方法与口径：</strong>本稿为产业链研究，不是个股评级。PE 2026E 用前三季扣非×4/3 年化，未采用卖方一致预期；毛利率、现金流/营收、存货天数均为 2026 年前三季累计；市值与股价为 2026-11-27 收盘。媒体测算、交流纪要、未证实传播已逐条标注，不构成事实认定。</p>
+    </div>
+    <p class="rp-small">免责声明：本文基于公开信息整理，供研究参考，不构成任何投资建议或收益承诺。数据可能存在口径差异、滞后或错误；读者应独立核验并自行承担投资决策风险。作者可能持有文中提及的证券，并可能在不另行通知的情况下交易。</p>
+  </section>
+
+  <footer class="rp-foot">
+    <p>钱多多财富工作台 · 产业链调研 · 2026-11-29 · 数据截至 2026-11-27 收盘</p>
+    <p class="rp-small">本文为研究记录，不构成投资建议。</p>
+  </footer>
+</main>
+<script src="../scripts/report-nav.js" defer></script>
+</body>
+</html>
