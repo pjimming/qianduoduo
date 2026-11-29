@@ -148,16 +148,12 @@
 }
 .rpa-distributions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   margin-block: 1.1rem;
   scroll-margin-top: 4.5rem;
-  align-items: start;
 }
 .rpa-dist-panel {
-  display: grid;
-  grid-template-rows: auto auto auto 1fr;
-  align-self: stretch;
   min-width: 0;
   margin: 0;
   padding: .85rem;
@@ -165,7 +161,7 @@
   border-radius: 12px;
 }
 .rpa-dist-panel figcaption { color: var(--navy); font-size: 15px; font-weight: 700; }
-.rpa-dist-panel > .rp-note { margin-block: .2rem .6rem; min-height: 2lh; }
+.rpa-dist-panel > .rp-note { margin-block: .2rem .6rem; }
 .rpa-dist-plot {
   display: grid;
   grid-template-columns: minmax(2.45rem, max-content) minmax(0, 1fr);
