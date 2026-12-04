@@ -169,6 +169,85 @@ test('portfolio reads do not rewrite persisted trade allocations', (t) => {
   assert.deepEqual(selectAllocations.all(), before);
 });
 
+test('trade reconciliation compares redemption receipts with settlement, preserving real mismatches', async (t) => {
+  const cases = [
+    { name: 'profit receipt', type: 'redeem', settlement: 10009.82, receipt: 10009.82, mismatch: false },
+    { name: 'loss receipt', type: 'redeem', settlement: 9980, receipt: 9980, mismatch: false },
+    { name: 'receipt equals cost but differs from settlement', type: 'redeem', settlement: 10009.82, receipt: 10000, mismatch: true },
+    { name: 'incorrect receipt', type: 'redeem', settlement: 10009.82, receipt: 10020, mismatch: true },
+    { name: 'zero settlement is not treated as missing', type: 'redeem', settlement: 0, receipt: 10000, mismatch: true },
+    { name: 'zero receipt still detects settlement mismatch', type: 'redeem', settlement: 10009.82, receipt: 0, mismatch: true },
+    { name: 'corrected draft separates cost and proceeds', type: 'redeem', settlement: 10009.82, receipt: 10000, parsedSettlement: 10009.82, mismatch: false },
+    { name: 'corrected draft still checks settlement', type: 'redeem', settlement: 10009.82, receipt: 10000, parsedSettlement: 10020, mismatch: true },
+    { name: 'corrected draft still checks principal', type: 'redeem', settlement: 10009.82, receipt: 9990, parsedSettlement: 10009.82, mismatch: true, costMismatch: true },
+    { name: 'null draft settlement retains raw receipt comparison', type: 'redeem', settlement: 10009.82, receipt: 10009.82, parsedSettlement: null, mismatch: false },
+    { name: 'missing settlement keeps cost comparison', type: 'redeem', settlement: null, receipt: 10000, mismatch: false },
+    { name: 'buy still compares purchase amount', type: 'buy', settlement: 10009.82, receipt: 10009.82, mismatch: true },
+    { name: 'switch still compares source principal', type: 'switch', settlement: 10009.82, receipt: 10000, mismatch: false },
+  ];
+  for (const entry of cases) {
+    await t.test(entry.name, (t) => {
+      const { store } = openTemp(t);
+      if (entry.type !== 'buy') buy(store);
+      const item = store.addInbox({
+        stored_name: 'receipt.jpg', mime: 'image/jpeg', sha256: entry.name,
+        parsed: { trade_type: entry.type, amount: entry.receipt, settlement_amount: entry.parsedSettlement },
+      });
+      const trade = buy(store, {
+        trade_date: '2026-10-10', confirm_date: '2026-10-10',
+        trade_type: entry.type, settlement_amount: entry.settlement,
+        screenshot_id: item.id,
+        ...(entry.type === 'switch' ? { target_product_code: '13328D', target_product_name: '180天产品' } : {}),
+      });
+      const issue = store.getOverview('2026-10-19').reconciliation.items.find(
+        (item) => item.trade_id === trade.id && item.code === 'amount-mismatch',
+      );
+      assert.equal(Boolean(issue), entry.mismatch);
+      if (entry.type === 'redeem' && entry.mismatch && !entry.costMismatch) {
+        assert.ok(issue.text.includes(`到账金额 ¥${entry.settlement.toFixed(2)}`));
+      }
+      assert.equal(store.getTrade(trade.id).amount, 10000);
+      assert.equal(store.getTrade(trade.id).settlement_amount, entry.settlement);
+    });
+  }
+});
+
+for (const correctedDraft of [false, true]) test(`correct ${correctedDraft ? 'corrected draft' : 'raw receipt'} reconciliation removes the old inbox warning without changing financial facts`, (t) => {
+  const { repository, store } = openTemp(t);
+  buy(store);
+  const item = store.addInbox({
+    stored_name: 'redemption.jpg', mime: 'image/jpeg', sha256: 'redemption-receipt',
+    parsed: correctedDraft
+      ? { trade_type: 'redeem', amount: 10000, settlement_amount: 10009.82 }
+      : { trade_type: 'redeem', amount: 10009.82 },
+  });
+  const trade = buy(store, {
+    trade_date: '2026-10-10', confirm_date: '2026-10-10', trade_type: 'redeem',
+    settlement_amount: 10009.82, screenshot_id: item.id,
+  });
+  const dashboard = (items) => ({
+    meta: { today: '2026-10-19', reporting_date: '2026-10-19', has_reporting_record: true },
+    capital: { initialized: false },
+    workspace: { trades: { reconciliation: { items } } },
+    automation: {},
+  });
+  const key = `trade-reconciliation:${trade.id}:amount-mismatch`;
+  repository.inboxCenter.sync(dashboard([
+    { trade_id: trade.id, code: 'amount-mismatch', level: 'warn', text: '旧版将到账金额与本金比较' },
+  ]));
+  assert.ok(repository.db.prepare('SELECT id FROM inbox_items WHERE dedupe_key=?').get(key));
+  const facts = () => ['trade_transactions', 'trade_allocations', 'daily_records'].map(
+    (table) => repository.db.prepare(`SELECT * FROM ${table} ORDER BY id`).all(),
+  );
+  const before = facts();
+  for (let repeat = 0; repeat < 2; repeat += 1) {
+    repository.inboxCenter.sync(dashboard(store.getOverview('2026-10-19').reconciliation.items));
+    assert.equal(repository.db.prepare('SELECT id FROM inbox_items WHERE dedupe_key=?').get(key), undefined);
+    assert.deepEqual(facts(), before);
+  }
+  assert.equal(store.getOverview('2026-10-19').summary.realized_pnl, 9.82);
+});
+
 test('switch redeems source lot and creates target lot', (t) => {
   const { store } = openTemp(t);
   buy(store, { amount: 10000 });

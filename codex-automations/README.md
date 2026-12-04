@@ -11,7 +11,7 @@
 
 自动化 cycle 在独立 worker 中运行，主进程持有硬超时、防重入、终止和中断恢复边界。手动运行、交易写后评估和后台定时巡检共用同一 runner。
 
-本机任务 `a` 已暂停；旧策略样本外观察 `r2-4` 已按用户要求暂停，`r2` 仅刷新产品快照，`r2-2`/`r2-3` 保留当前 v9 与账本巡检。模型和推理档位见下表。
+本机任务 `a` 已暂停；旧策略样本外观察 `r2-4` 已按用户要求暂停，`r2` 已关闭（PAUSED），`r2-2`/`r2-3` 保留当前 v9 与账本巡检。模型和推理档位见下表。
 
 ## 1. 任务清单
 
@@ -20,7 +20,7 @@
 | ID（本机） | 名称 | 时间 | RRULE | 模型 | Reasoning | 执行环境 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `a` | 钱多多A股收盘每日简报 | 每天 18:00 | `RRULE:FREQ=DAILY;BYHOUR=18;BYMINUTE=0;BYSECOND=0` | `gpt-6.1-sol` | `medium` | `local` | `PAUSED` |
-| `r2` | R2产品快照每周更新 | 每周一 08:30 | `RRULE:FREQ=WEEKLY;BYHOUR=8;BYMINUTE=30;BYDAY=MO` | `gpt-6-luna` | `medium` | `local` | `ACTIVE` |
+| `r2` | R2产品快照每周更新 | 每周一 08:30 | `RRULE:FREQ=WEEKLY;BYHOUR=8;BYMINUTE=30;BYDAY=MO` | `gpt-6-luna` | `medium` | `local` | `PAUSED` |
 | `r2-2` | 钱多多R2工作日巡检（含AI队列与消息中心） | 周一至周五 21:00，法定节假日跳过 | `RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=21;BYMINUTE=0;BYSECOND=0` | `gpt-6.1-sol` | `high` | `local` | `ACTIVE` |
 | `r2-3` | 钱多多R2周五结构巡检 | 每周五 18:30 | `RRULE:FREQ=WEEKLY;BYDAY=FR;BYHOUR=18;BYMINUTE=30;BYSECOND=0` | `gpt-6.1-terra` | `medium` | `local` | `ACTIVE` |
 | `r2-4` | 钱多多R2样本外观察 | 每周一 08:45 | `RRULE:FREQ=WEEKLY;BYHOUR=8;BYMINUTE=45;BYDAY=MO` | `gpt-6-luna` | `high` | `local` | `PAUSED` |
@@ -55,7 +55,7 @@
 
 ### `r2-4` — 钱多多R2样本外观察（已暂停）
 
-旧策略样本外观察已按用户要求停用：`r2-4` 为 `PAUSED`，周快照不再自动采集 TD-YIELD-002 样本或触发参数复核；日常/周五巡检不创建或重开单窗口高分、667828A 排名及4/8样本里程碑提醒。历史规格、cohort、台账和报告保留，仅在用户明确恢复后重新启用。当前 v9 策略、收益对账、公开初筛与产品快照更新继续运行。
+旧策略样本外观察已按用户要求停用：`r2-4` 为 `PAUSED`，周快照不再自动采集 TD-YIELD-002 样本或触发参数复核；日常/周五巡检不创建或重开单窗口高分、667828A 排名及4/8样本里程碑提醒。历史规格、cohort、台账和报告保留，仅在用户明确恢复后重新启用。当前 v9 策略、收益对账与后端公开初筛继续运行；Codex 周产品快照任务 `r2` 已关闭（PAUSED）。
 
 提示词：[r2-out-of-sample.md](r2-out-of-sample.md)
 
@@ -234,3 +234,5 @@ v9 统一执行层巡检：通过原有运行日闸门后读取 GET /api/r2-stra
 工作日巡检 `r2-2` 对 v9 持仓近7日收益待核项执行 `node scripts/r2-weekly-nav-check.cjs`。按招行渠道和份额去重，报告公开净值的实际7个自然日区间、复算总收益率、当前退出阈值及待核原因。补查值供巡检核对，平台原判定继续显示。公开净值复算不写入个人收益、对账事实、消息中心或交易提案。
 
 当前建议以 GET /api/r2-strategy/workspace 为准。使用 contract.bucket_caps_pct 读取中期、长期上限，使用 result.allocation.bucket_limits 读取实际策略占用和超限，字段缺失标记待更新。现金需求以 cash_needs 的付款日为准，旧区间末日标注估算。过期、契约不匹配、缺结果或接口异常时标注待核。当前配置与持仓动作仅使用 v9 工作区，CSV 与样本外结果标明各自的证据和冻结版本。r2-2、r2-3 原运行日闸门和财务事实巡检继续适用。
+
+R2 周快照任务 `r2` 已于 2026-11-30 按用户要求关闭（PAUSED），不再自动抓取周 CSV；历史快照保留。后端公开初筛继续在工作日北京时间 09:30 自动更新，供当前 v9 策略使用。
