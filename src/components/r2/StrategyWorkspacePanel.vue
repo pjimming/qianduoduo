@@ -162,7 +162,8 @@ const observationLabels: Record<string, string> = {
 const observationLabel = (code?: string | null) => code ? observationLabels[code] || '收益证据待核' : '尚无有效收益证据'
 const observationPct = (value?: number) => value == null ? '待核' : `${value.toFixed(2)}%`
 const observationReturnPct = (value?: number) => value == null ? '待核' : `${value.toFixed(6)}%`
-const exitCheckLabels: Record<string, string> = { met: '满足', not_met: '未满足', pending: '待核' }
+// API checks describe exit conditions; meeting an exit condition fails the holding criterion.
+const holdingCheckLabels: Record<string, string> = { met: '未达标', not_met: '达标', pending: '待核' }
 const publicNavReasons: Record<string, string> = {
   same_cmb_share_unverified: '同份额未确认',
   nav_stale_or_unavailable: '近期净值未披露或已过期',
@@ -186,12 +187,15 @@ function exitTags(row: StrategyHoldingRow, nav?: HoldingWeeklyNav) {
   const { checks, recent } = conditions
   const reference = nav?.status === 'calculated'
   const recentPct = recent?.return_pct ?? (reference ? nav.return_pct : undefined)
+  const recentCheck = reference
+    ? nav.below_threshold === true ? 'met' : nav.below_threshold === false ? 'not_met' : 'pending'
+    : checks.recent_return
   return [
     { name: '7日收益', value: recentPct == null ? '' : observationReturnPct(recentPct),
-      state: reference ? 'reference' : checks.recent_return,
-      label: reference ? '参考' : exitCheckLabels[checks.recent_return] },
-    { name: '1月年化', state: checks.monthly_yield, label: exitCheckLabels[checks.monthly_yield] },
-    { name: '6/3/1月递减', state: checks.declining_windows, label: exitCheckLabels[checks.declining_windows] },
+      state: reference && recentCheck !== 'met' ? 'reference' : recentCheck,
+      label: `${holdingCheckLabels[recentCheck]}${reference ? '（参考）' : ''}` },
+    { name: '1月年化', state: checks.monthly_yield, label: holdingCheckLabels[checks.monthly_yield] },
+    { name: '6/3/1月趋势', state: checks.declining_windows, label: holdingCheckLabels[checks.declining_windows] },
   ]
 }
 
@@ -308,7 +312,7 @@ async function run(kind: 'compute' | 'proposals') {
       <div class="strategy-actions"><button type="button" class="button button-primary button-small" :disabled="busy || !current || !result.may_generate_buy_proposals" @click="run('proposals')">生成买入提案</button><RouterLink :to="{ name: 'r2-evaluation', query: { section: 'proposals' } }">审阅提案</RouterLink></div>
     </template>
     <template v-else-if="result">
-      <p v-if="workspace.contract?.exit_policy">三项退出条件须同时满足，等于阈值或年化持平时不触发。</p>
+      <p v-if="workspace.contract?.exit_policy">指标按续持标准显示。三项均未达标且证据齐全时，才满足退出条件；等于阈值或年化持平时不触发。</p>
       <div v-if="holdingProducts.length" class="strategy-table-wrap">
           <table class="strategy-holdings-table">
             <thead>
@@ -343,14 +347,14 @@ async function run(kind: 'compute' | 'proposals') {
                   <span v-else :class="{ 'strategy-observation-watch': row.observation?.state === 'watch' }">{{ holdingConclusion(row, exits) }}</span>
                   <small v-if="row.observation?.state === 'watch'">{{ row.observation.reasons.map(observationLabel).join('；') }}。仅观察。</small>
                   <template v-if="row.exit_conditions">
-                    <ul class="strategy-exit-tags" role="list" aria-label="三项退出条件">
+                    <ul class="strategy-exit-tags" role="list" aria-label="三项续持指标">
                       <li v-for="tag in exitTags(row, nav)" :key="tag.name"
                         class="strategy-exit-tag" :class="`is-${tag.state}`">
                         {{ tag.name }} <strong v-if="tag.value">{{ tag.value }}</strong> <span>{{ tag.label }}</span>
                       </li>
                     </ul>
                     <details class="strategy-observation">
-                      <summary>查看条件与阈值</summary>
+                      <summary>查看退出条件与阈值</summary>
                       <small>7日总收益率 &lt; {{ row.exit_conditions.recent_return_threshold_pct }}%</small>
                       <small v-if="row.exit_conditions.recent">
                         {{ row.exit_conditions.recent.start_date }} 至 {{ row.exit_conditions.recent.end_date }}
@@ -446,7 +450,7 @@ dt { color: var(--ink-soft); font-size: 12px; } dd { margin: 5px 0 0; font-size:
   font-size: 12px;
   line-height: 1.5;
 }
-.strategy-exit-tag.is-met { background: var(--surface-warning); color: var(--warning-ink); }
+.strategy-exit-tag.is-met { background: var(--surface-danger); color: var(--danger-ink); }
 .strategy-exit-tag.is-reference { background: var(--surface-info); color: var(--info-ink); }
 .strategy-exit-tag strong { font-size: 13px; font-weight: 650; }
 .strategy-exit-tag span { font-weight: 650; }

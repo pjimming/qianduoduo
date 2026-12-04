@@ -391,6 +391,7 @@ async function main() {
 
     // 9. 11 个合成持仓批次覆盖退出、待核、锁定和持有，验证可处理入口。
     let strategyStale = false
+    let referenceReturnPct = 0.0380187244
     await page.route('**/api/r2-strategy/workspace', async route => {
       const response = await route.fetch(); const payload = await response.json()
       payload.stale = strategyStale
@@ -418,6 +419,14 @@ async function main() {
       Object.assign(payload.result.monitoring.rows[4], { exit_conditions: {
         ...met, status: 'not_met', checks: { ...met.checks, monthly_yield: 'not_met' },
       } })
+      Object.assign(payload.result.monitoring.rows[5], { state: 'hold', exit_conditions: {
+        ...met, status: 'not_met', checks: { recent_return: 'not_met', monthly_yield: 'not_met', declining_windows: 'not_met' },
+        performance: { '6m': '2.10', '3m': '2.30', '1m': '2.50' },
+        recent: { ...met.recent, return_pct: 0.086364 },
+      } })
+      Object.assign(payload.result.monitoring.rows[6], { exit_conditions: {
+        ...met, status: 'pending', checks: { recent_return: 'pending', monthly_yield: 'pending', declining_windows: 'pending' }, recent: null,
+      } })
       Object.assign(payload.result.monitoring.rows[7], { exit_conditions: {
         ...met, status: 'pending', checks: { ...met.checks, recent_return: 'pending' }, recent: null,
       } })
@@ -428,7 +437,7 @@ async function main() {
     await page.route('**/api/r2-strategy/holding-weekly-nav', async route => {
       const workspace = await (await route.fetch({ url: base + '/api/r2-strategy/workspace' })).json()
       await route.fulfill({ json: { date: workspace.business_date, status: 'checked', products: [
-        { code: 'E2E7', channel: 'TEST', status: 'calculated', return_pct: 0.0380187244, below_threshold: true,
+        { code: 'E2E7', channel: 'TEST', status: 'calculated', return_pct: referenceReturnPct, below_threshold: referenceReturnPct < 0.04410959,
           start_date: '2026-10-30', end_date: '2026-11-06', source_url: 'https://cfweb.paas.cmbchina.com/' },
       ] } })
     })
@@ -440,17 +449,29 @@ async function main() {
     const merged = holdingRows.filter({ has: page.getByRole('rowheader', { name: 'E2E0 测试持仓产品名称', exact: true }) })
     await merged.getByText('¥3,500.00', { exact: true }).waitFor()
     await merged.getByText('准备退出', { exact: true }).waitFor()
-    const exitTags = merged.getByRole('list', { name: '三项退出条件' })
-    assert(await exitTags.getByRole('listitem').count() === 3, '默认显示三项退出条件标签')
-    await exitTags.getByText('7日收益 0.010000% 满足', { exact: true }).waitFor()
-    await merged.getByText('查看条件与阈值', { exact: true }).click()
+    const holdingTags = merged.getByRole('list', { name: '三项续持指标' })
+    assert(await holdingTags.getByRole('listitem').count() === 3, '默认显示三项续持指标标签')
+    await holdingTags.getByText('7日收益 0.010000% 未达标', { exact: true }).waitFor()
+    await holdingTags.getByText('1月年化 未达标', { exact: true }).waitFor()
+    await holdingTags.getByText('6/3/1月趋势 未达标', { exact: true }).waitFor()
+    const exitNotMet = holdingRows.filter({ has: page.getByRole('rowheader', { name: 'E2E5', exact: true }) })
+    await exitNotMet.getByText('7日收益 0.086364% 达标', { exact: true }).waitFor()
+    await exitNotMet.getByText('1月年化 达标', { exact: true }).waitFor()
+    await exitNotMet.getByText('6/3/1月趋势 达标', { exact: true }).waitFor()
+    await exitNotMet.getByText('达到续持门槛', { exact: true }).waitFor()
+    assert(await exitNotMet.getByRole('button', { name: '生成退出提案' }).count() === 0, '续持达标的持仓不能提供退出提案按钮')
+    const pending = holdingRows.filter({ has: page.getByRole('rowheader', { name: 'E2E6', exact: true }) })
+    for (const name of ['7日收益', '1月年化', '6/3/1月趋势']) {
+      await pending.getByText(`${name} 待核`, { exact: true }).waitFor()
+    }
+    await merged.getByText('查看退出条件与阈值', { exact: true }).click()
     await merged.getByText('6月 / 3月 / 1月年化 3.00% / 2.50% / 2.10%', { exact: true }).waitFor()
     await merged.getByText('7日总收益率 < 0.04410959%', { exact: true }).waitFor()
     await merged.getByText('1月年化 < 2.3%', { exact: true }).waitFor()
     const reference = holdingRows.filter({ has: page.getByRole('rowheader', { name: 'E2E7', exact: true }) })
-    await reference.getByText('7日收益 0.038019% 参考', { exact: true }).waitFor()
+    await reference.getByText('7日收益 0.038019% 未达标（参考）', { exact: true }).waitFor()
     await reference.getByText('退出条件待核', { exact: true }).waitFor()
-    await reference.getByText('查看条件与阈值', { exact: true }).click()
+    await reference.getByText('查看退出条件与阈值', { exact: true }).click()
     await reference.getByRole('link', { name: '招行公开净值' }).waitFor()
     await reference.getByText('2026-10-30 至 2026-11-06 · 低于阈值', { exact: false }).waitFor()
     assert(await reference.getByRole('button', { name: '生成退出提案' }).count() === 0, '公开复算只展示参考值')
@@ -519,6 +540,14 @@ async function main() {
     await page.route('**/api/r2-strategy/proposals', async route => route.fulfill({json:{created:[],blockers:['fees_unverified']}}))
     await merged.getByRole('button',{name:'生成退出提案',exact:true}).click()
     await page.getByText('退出提案暂不可生成：费用待核', {exact:true}).waitFor()
+
+    for (const value of [0.086364, 0.04410959]) {
+      referenceReturnPct = value
+      await page.reload({ waitUntil: 'networkidle' })
+      await reference.getByText(`7日收益 ${value.toFixed(6)}% 达标（参考）`, { exact: true }).waitFor()
+      await reference.getByText('退出条件待核', { exact: true }).waitFor()
+      assert(await reference.getByRole('button', { name: '生成退出提案' }).count() === 0, '参考达标状态不得改变策略退出结论')
+    }
 
     // 10. 持仓账本按批次显示同一产品的不同赎回状态，旧快照不展示标记。
     await page.route('**/api/dashboard/sections**', async route => {
