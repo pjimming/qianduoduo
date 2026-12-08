@@ -1,4 +1,5 @@
 import { dateMs } from './useFormatters'
+import { chartDatePositions } from './useChartDates'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -93,13 +94,15 @@ export function chartGeometry<T extends { date: string }>(
   const minTime = Math.min(...times)
   const maxTime = Math.max(...times)
   const timeSpan = maxTime - minTime
+  const positions = chartDatePositions(records)
+  const positionSpan = (positions.at(-1) ?? 0) - (positions[0] ?? 0)
   const plotWidth = width - margins.left - margins.right
   const plotHeight = height - margins.top - margins.bottom
   const xForIndex = (index: number): number => {
     if (records.length === 1 || timeSpan === 0) {
       return margins.left + plotWidth / 2
     }
-    return margins.left + ((times[index] - minTime) / timeSpan) * plotWidth
+    return margins.left + ((positions[index] - positions[0]) / positionSpan) * plotWidth
   }
   return {
     plotWidth,

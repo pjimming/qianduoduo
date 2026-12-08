@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import type { LedgerRecord, RangeValue } from '@/types/dashboard'
-import { dateMs, rangeRecords } from './useFormatters'
+import { rangeRecords } from './useFormatters'
+import { chartDatePositions } from './useChartDates'
 
 interface RecordWindow {
   start: number
@@ -50,11 +51,11 @@ export function useChartViewport(records: () => LedgerRecord[]) {
       : Math.min(series.length, Math.max(count + 1, scaled))
     if (nextCount === count) return
 
-    // Find the window that keeps the date under the pointer closest to its
-    // original position, even when records are unevenly spaced.
+    // Use the same compressed weekend spacing as the rendered chart.
+    const positions = chartDatePositions(series)
     const timeAtAnchor = (first: number, size: number): number => {
-      const startTime = dateMs(series[first].date)
-      const endTime = dateMs(series[first + size - 1].date)
+      const startTime = positions[first]
+      const endTime = positions[first + size - 1]
       return startTime + (endTime - startTime) * anchor
     }
     const anchorTime = timeAtAnchor(start, count)
