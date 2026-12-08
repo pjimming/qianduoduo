@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
+import { auditReferenceTrades } from './dividend-low-vol-weekly-j-audit.mjs'
 
 const data = JSON.parse(execFileSync(process.execPath, ['scripts/backtest-dividend-low-vol.mjs', 'D:/dfcf', '--weekly-j'], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }))
 const pct = n => (100 * n).toFixed(2) + '%'
@@ -38,7 +39,22 @@ section += table(['515450 策略', '累计收益', '年化收益', '最大回撤
   ['全仓买入持有', pct(listing.hold.total), pct(listing.hold.cagr), pct(listing.hold.drawdown), pct(listing.hold.exposure)],
 ])
 section += `<p><strong>完整区间的结论仍是降低回撤、牺牲收益：</strong>全仓 J 年化 ${pct(listing.full.cagr)}，低于全仓持有的 ${pct(listing.hold.cagr)}；平均仓位 ${pct(listing.full.exposure)}。将全仓 J 改为信号后下一交易日开盘成交，完整区间年化为 ${pct(listing.fullNextOpen.cagr)}；同收盘成交但单边成本提高至 20 bp 时为 ${pct(listing.fullCost20.cagr)}。现金等待期计入年化区间，没有只按持仓天数年化；其余假设沿用上文，历史回测不代表未来收益。</p>`
-section += `<details class="etf-details"><summary>展开周线 J 逐笔交易与期末状态</summary><p>半仓策略的机动仓和全仓 J 的信号、成交日、价格及期末持仓状态相同，交易金额不同：前者期初投入 50% 并保留长期底仓，后者期初投入 100% 且无底仓。逐笔价格为不复权实际收盘价；J 来自复权周线。期末持仓不模拟卖出。</p>`
+const audit = auditReferenceTrades(data)
+const aligned = audit.row
+const previous512890 = longFull.find(r => r.code === '512890')
+section += `<h3 id="weekly-j-512890-aligned">512890 交易记录核对｜2020-01-10 起、单边 0.03%</h3>
+<p>2026-12-08 按用户补充的回测条件核对：起点为 <strong>2020-01-10</strong>，每笔成交按成交额扣 <strong>0.03%（3 bp）</strong>，不另加滑点；终点继续采用本报告的 <strong>2026-11-25</strong>。收到的 11 笔历史回测记录，其全部买卖日期、不复权成交价及逐笔净收益均与 <strong>512890 华泰柏瑞</strong> 本地／公开行情及本模型匹配。它与前一节单独补测的 515450 南方是不同 ETF，不应混用收益数字。</p>
+<p>这里的差距可具体拆开：①标的不同，515450 上市以来全仓 J 年化 ${pct(listing.full.cagr)} 不代表 512890；②此前 512890 长段从 2021-08-02 才从现金开始，少了 2020-09-30、2021-01-22、2021-07-30 买入的 3 笔交易，因此为 8 笔、累计 ${pct(previous512890.full.total)}、年化 ${pct(previous512890.full.cagr)}；③此前单边 8 bp 包含 5 bp 滑点，此处按用户确认仅扣 3 bp。对齐为同一 11 笔后，8 bp 累计 ${pct(aligned.full.total)}，3 bp 累计 ${pct(aligned.fullCost3.total)}，费用差带来的累计差为 ${((aligned.fullCost3.total - aligned.full.total) * 100).toFixed(2)} 个百分点，并非主要差距来源。</p>
+<p><strong>逐笔信号无需更改。</strong>表内净收益为：卖价÷买价×(1−0.0003)÷(1＋0.0003)−1。11 笔全仓复投依次连乘后，累计收益为 <strong>${pct(audit.compounded)}</strong>；它对应整个 ${aligned.fullCost3.start}—${aligned.fullCost3.end} 区间的年化 <strong>${pct(aligned.fullCost3.cagr)}</strong>。年化包含空仓等待期，不用各笔收益简单相加，也不只按持仓天数年化。</p>`
+section += table(['512890 同起止与费用', '累计收益', '年化收益', '最大回撤', '平均仓位'], [
+  ['全仓周线 J · 3 bp', pct(aligned.fullCost3.total), pct(aligned.fullCost3.cagr), pct(aligned.fullCost3.drawdown), pct(aligned.fullCost3.exposure)],
+  ['半仓持有＋半仓 J · 3 bp', pct(aligned.mainCost3.total), pct(aligned.mainCost3.cagr), pct(aligned.mainCost3.drawdown), pct(aligned.mainCost3.exposure)],
+  ['全仓买入持有 · 3 bp', pct(aligned.holdCost3.total), pct(aligned.holdCost3.cagr), pct(aligned.holdCost3.drawdown), pct(aligned.holdCost3.exposure)],
+])
+section += `<details class="etf-details"><summary>展开用户 11 笔回测记录的逐笔核对（全部匹配）</summary>`
+section += table(['买入日', '卖出日', '买入价／元', '卖出价／元', '用户净收益', '3bp复算净收益', '买入J', '卖出J'], audit.records.map(r => [r.buyDate, r.sellDate, r.buyPrice.toFixed(3), r.sellPrice.toFixed(3), r.reported.toFixed(2) + '%', pct(r.net), r.buyJ.toFixed(4), r.sellJ.toFixed(4)]))
+section += `</details><p>上述对齐用于解释回测差异，未调整阈值或事后筛选交易。收盘信号按同收盘成交仍为理想化假设；本节主结果为了复现用户记录采用 3 bp，与前文含滑点的 8 bp 主表分别标注。未据此将 512890 的结果外推至所有红利低波 ETF。</p>`
+section += `<details class="etf-details"><summary>展开周线 J 逐笔交易与期末状态（8 bp 主口径）</summary><p>半仓策略的机动仓和全仓 J 的信号、成交日、价格及期末持仓状态相同，交易金额不同：前者期初投入 50% 并保留长期底仓，后者期初投入 100% 且无底仓。逐笔价格为不复权实际收盘价；J 来自复权周线。期末持仓不模拟卖出。</p>`
 for (const r of data.rows) {
   section += `<h4>${r.code}｜起点 ${r.main.start}｜${r.main.rounds.length} 笔闭合交易，期末${r.main.openPosition ? '策略仓持有' : '策略仓现金'}</h4>`
   section += table(['信号／成交日', '方向', '收盘价／元', '周线 J'], r.main.trades.map(t => [t.date, t.side, t.price.toFixed(3), t.j.toFixed(4)]))

@@ -859,7 +859,22 @@
 <p>前述长段从 2021-08-02 开始，是沿用原报告的统一比较起点，不代表 515450 在此时才上市。<a href="https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-03-21/515450_20250321_B6G5.pdf">2025-03-21 基金产品资料概要第 1 页</a>列明：基金成立于 2020-01-17，上市交易日为 <strong>2020-02-26</strong>。本地东方财富日线首日与上市日一致，已与公开 OHLC 核对。现补充 <strong>2020-02-26—2026-11-25</strong> 的全部可交易历史；三种策略在同一起点从零开始，不把后续信号或上市前指数行情代入。</p>
 <p>上市初期先积累 9 根周线后才按既定公式计算有效 J 值；全仓 J 初始全部现金，半仓策略初始只买底仓。按本次 KDJ 初始化与复权口径，首个实际 J≤0 买入日为 <strong>2021-07-30</strong>，此前全仓 J 一直空仓。完整样本全仓 J 共 7 笔闭合交易，期末为现金。起点发生变化后，策略的持仓路径可能不同于 2021-08-02 重新从现金开始的样本，不能直接拼接两段收益。</p><div class="rp-table-wrap"><table><thead><tr><th scope="col">515450 策略</th><th scope="col">累计收益</th><th scope="col">年化收益</th><th scope="col">最大回撤</th><th scope="col">平均仓位</th></tr></thead><tbody><tr><th scope="row">全仓周线 J</th><td>92.10%</td><td>10.16%</td><td>-7.85%</td><td>20.02%</td></tr>
 <tr><th scope="row">半仓持有＋半仓 J</th><td>105.30%</td><td>11.25%</td><td>-8.34%</td><td>61.77%</td></tr>
-<tr><th scope="row">全仓买入持有</th><td>118.49%</td><td>12.28%</td><td>-14.52%</td><td>100.00%</td></tr></tbody></table></div><p><strong>完整区间的结论仍是降低回撤、牺牲收益：</strong>全仓 J 年化 10.16%，低于全仓持有的 12.28%；平均仓位 20.02%。将全仓 J 改为信号后下一交易日开盘成交，完整区间年化为 9.87%；同收盘成交但单边成本提高至 20 bp 时为 9.89%。现金等待期计入年化区间，没有只按持仓天数年化；其余假设沿用上文，历史回测不代表未来收益。</p><details class="etf-details"><summary>展开周线 J 逐笔交易与期末状态</summary><p>半仓策略的机动仓和全仓 J 的信号、成交日、价格及期末持仓状态相同，交易金额不同：前者期初投入 50% 并保留长期底仓，后者期初投入 100% 且无底仓。逐笔价格为不复权实际收盘价；J 来自复权周线。期末持仓不模拟卖出。</p><h4>512890｜起点 2021-08-02｜8 笔闭合交易，期末策略仓现金</h4><div class="rp-table-wrap"><table><thead><tr><th scope="col">信号／成交日</th><th scope="col">方向</th><th scope="col">收盘价／元</th><th scope="col">周线 J</th></tr></thead><tbody><tr><th scope="row">2021-11-05</th><td>买入</td><td>0.742</td><td>-10.0556</td></tr>
+<tr><th scope="row">全仓买入持有</th><td>118.49%</td><td>12.28%</td><td>-14.52%</td><td>100.00%</td></tr></tbody></table></div><p><strong>完整区间的结论仍是降低回撤、牺牲收益：</strong>全仓 J 年化 10.16%，低于全仓持有的 12.28%；平均仓位 20.02%。将全仓 J 改为信号后下一交易日开盘成交，完整区间年化为 9.87%；同收盘成交但单边成本提高至 20 bp 时为 9.89%。现金等待期计入年化区间，没有只按持仓天数年化；其余假设沿用上文，历史回测不代表未来收益。</p><h3 id="weekly-j-512890-aligned">512890 交易记录核对｜2020-01-10 起、单边 0.03%</h3>
+<p>2026-12-08 按用户补充的回测条件核对：起点为 <strong>2020-01-10</strong>，每笔成交按成交额扣 <strong>0.03%（3 bp）</strong>，不另加滑点；终点继续采用本报告的 <strong>2026-11-25</strong>。收到的 11 笔历史回测记录，其全部买卖日期、不复权成交价及逐笔净收益均与 <strong>512890 华泰柏瑞</strong> 本地／公开行情及本模型匹配。它与前一节单独补测的 515450 南方是不同 ETF，不应混用收益数字。</p>
+<p>这里的差距可具体拆开：①标的不同，515450 上市以来全仓 J 年化 10.16% 不代表 512890；②此前 512890 长段从 2021-08-02 才从现金开始，少了 2020-09-30、2021-01-22、2021-07-30 买入的 3 笔交易，因此为 8 笔、累计 94.98%、年化 13.39%；③此前单边 8 bp 包含 5 bp 滑点，此处按用户确认仅扣 3 bp。对齐为同一 11 笔后，8 bp 累计 180.30%，3 bp 累计 183.40%，费用差带来的累计差为 3.10 个百分点，并非主要差距来源。</p>
+<p><strong>逐笔信号无需更改。</strong>表内净收益为：卖价÷买价×(1−0.0003)÷(1＋0.0003)−1。11 笔全仓复投依次连乘后，累计收益为 <strong>183.40%</strong>；它对应整个 2020-01-10—2026-11-25 区间的年化 <strong>16.36%</strong>。年化包含空仓等待期，不用各笔收益简单相加，也不只按持仓天数年化。</p><div class="rp-table-wrap"><table><thead><tr><th scope="col">512890 同起止与费用</th><th scope="col">累计收益</th><th scope="col">年化收益</th><th scope="col">最大回撤</th><th scope="col">平均仓位</th></tr></thead><tbody><tr><th scope="row">全仓周线 J · 3 bp</th><td>183.40%</td><td>16.36%</td><td>-9.92%</td><td>31.71%</td></tr>
+<tr><th scope="row">半仓持有＋半仓 J · 3 bp</th><td>144.71%</td><td>13.90%</td><td>-10.16%</td><td>62.79%</td></tr>
+<tr><th scope="row">全仓买入持有 · 3 bp</th><td>106.01%</td><td>11.09%</td><td>-16.53%</td><td>100.00%</td></tr></tbody></table></div><details class="etf-details"><summary>展开用户 11 笔回测记录的逐笔核对（全部匹配）</summary><div class="rp-table-wrap"><table><thead><tr><th scope="col">买入日</th><th scope="col">卖出日</th><th scope="col">买入价／元</th><th scope="col">卖出价／元</th><th scope="col">用户净收益</th><th scope="col">3bp复算净收益</th><th scope="col">买入J</th><th scope="col">卖出J</th></tr></thead><tbody><tr><th scope="row">2020-09-30</th><td>2020-11-20</td><td>1.287</td><td>1.416</td><td>9.96%</td><td>9.96%</td><td>-7.6743</td><td>101.6703</td></tr>
+<tr><th scope="row">2021-01-22</th><td>2021-03-12</td><td>1.316</td><td>1.420</td><td>7.84%</td><td>7.84%</td><td>-0.3843</td><td>110.1312</td></tr>
+<tr><th scope="row">2021-07-30</th><td>2021-09-10</td><td>1.421</td><td>1.729</td><td>21.60%</td><td>21.60%</td><td>-2.8895</td><td>107.9085</td></tr>
+<tr><th scope="row">2021-11-05</th><td>2022-01-07</td><td>0.742</td><td>0.825</td><td>11.12%</td><td>11.12%</td><td>-10.0556</td><td>107.7856</td></tr>
+<tr><th scope="row">2022-08-05</th><td>2022-09-09</td><td>0.799</td><td>0.894</td><td>11.82%</td><td>11.82%</td><td>-1.2806</td><td>111.7784</td></tr>
+<tr><th scope="row">2022-10-28</th><td>2023-03-03</td><td>0.792</td><td>0.895</td><td>12.94%</td><td>12.94%</td><td>-5.0188</td><td>107.1359</td></tr>
+<tr><th scope="row">2023-06-21</th><td>2023-08-04</td><td>0.906</td><td>0.962</td><td>6.12%</td><td>6.12%</td><td>-0.2326</td><td>102.6291</td></tr>
+<tr><th scope="row">2024-07-26</th><td>2025-03-28</td><td>1.016</td><td>1.112</td><td>9.38%</td><td>9.38%</td><td>-4.1888</td><td>103.1301</td></tr>
+<tr><th scope="row">2025-09-26</th><td>2025-11-07</td><td>1.149</td><td>1.217</td><td>5.85%</td><td>5.85%</td><td>-0.5979</td><td>103.7140</td></tr>
+<tr><th scope="row">2025-12-31</th><td>2026-03-13</td><td>1.176</td><td>1.205</td><td>2.40%</td><td>2.40%</td><td>-1.0373</td><td>101.4010</td></tr>
+<tr><th scope="row">2026-06-26</th><td>2026-07-31</td><td>1.081</td><td>1.204</td><td>11.31%</td><td>11.31%</td><td>-3.3866</td><td>106.8817</td></tr></tbody></table></div></details><p>上述对齐用于解释回测差异，未调整阈值或事后筛选交易。收盘信号按同收盘成交仍为理想化假设；本节主结果为了复现用户记录采用 3 bp，与前文含滑点的 8 bp 主表分别标注。未据此将 512890 的结果外推至所有红利低波 ETF。</p><details class="etf-details"><summary>展开周线 J 逐笔交易与期末状态（8 bp 主口径）</summary><p>半仓策略的机动仓和全仓 J 的信号、成交日、价格及期末持仓状态相同，交易金额不同：前者期初投入 50% 并保留长期底仓，后者期初投入 100% 且无底仓。逐笔价格为不复权实际收盘价；J 来自复权周线。期末持仓不模拟卖出。</p><h4>512890｜起点 2021-08-02｜8 笔闭合交易，期末策略仓现金</h4><div class="rp-table-wrap"><table><thead><tr><th scope="col">信号／成交日</th><th scope="col">方向</th><th scope="col">收盘价／元</th><th scope="col">周线 J</th></tr></thead><tbody><tr><th scope="row">2021-11-05</th><td>买入</td><td>0.742</td><td>-10.0556</td></tr>
 <tr><th scope="row">2022-01-07</th><td>卖出</td><td>0.825</td><td>107.7856</td></tr>
 <tr><th scope="row">2022-08-05</th><td>买入</td><td>0.799</td><td>-1.2806</td></tr>
 <tr><th scope="row">2022-09-09</th><td>卖出</td><td>0.894</td><td>111.7784</td></tr>
@@ -945,7 +960,28 @@
 <tr><th scope="row">2025-09-19</th><td>买入</td><td>1.389</td><td>-1.7965</td></tr>
 <tr><th scope="row">2025-10-31</th><td>卖出</td><td>1.447</td><td>100.9817</td></tr>
 <tr><th scope="row">2026-06-26</th><td>买入</td><td>1.320</td><td>-0.8422</td></tr>
-<tr><th scope="row">2026-07-31</th><td>卖出</td><td>1.458</td><td>103.1642</td></tr></tbody></table></div></details><p class="rp-src">数据读取及核验日 2026-12-08：512890、515450、563020 读取 D:/dfcf 本地东方财富日线并与公开行情逐日核对 OHLC；515300、515100、159307 使用东方财富公开不复权日线，分红拆分取天天基金公开记录。<a href="https://quote.eastmoney.com/sh512890.html">东方财富场内行情</a> · <a href="https://fundf10.eastmoney.com/fhsp_563020.html?fund=563020">分红记录</a> · <a href="https://support.futunn.com/topic149?from_platform=1&amp;lang=zh-cn">KDJ 指标说明</a>。年化按实际经过天数/365.25 计算，最大回撤按逐日账户权益（含现金）计算。复现并回填本节：<code>node scripts/render-dividend-low-vol-weekly-j.mjs</code>；只计算：<code>node scripts/backtest-dividend-low-vol.mjs D:/dfcf --weekly-j</code>。规则为用户指定，不进行事后参数寻优；历史回测不代表未来收益。</p></section>
+<tr><th scope="row">2026-07-31</th><td>卖出</td><td>1.458</td><td>103.1642</td></tr></tbody></table></div><h4>512890｜起点 2020-01-10｜11 笔闭合交易，期末策略仓现金</h4><div class="rp-table-wrap"><table><thead><tr><th scope="col">信号／成交日</th><th scope="col">方向</th><th scope="col">收盘价／元</th><th scope="col">周线 J</th></tr></thead><tbody><tr><th scope="row">2020-09-30</th><td>买入</td><td>1.287</td><td>-7.6743</td></tr>
+<tr><th scope="row">2020-11-20</th><td>卖出</td><td>1.416</td><td>101.6703</td></tr>
+<tr><th scope="row">2021-01-22</th><td>买入</td><td>1.316</td><td>-0.3843</td></tr>
+<tr><th scope="row">2021-03-12</th><td>卖出</td><td>1.420</td><td>110.1312</td></tr>
+<tr><th scope="row">2021-07-30</th><td>买入</td><td>1.421</td><td>-2.8895</td></tr>
+<tr><th scope="row">2021-09-10</th><td>卖出</td><td>1.729</td><td>107.9085</td></tr>
+<tr><th scope="row">2021-11-05</th><td>买入</td><td>0.742</td><td>-10.0556</td></tr>
+<tr><th scope="row">2022-01-07</th><td>卖出</td><td>0.825</td><td>107.7856</td></tr>
+<tr><th scope="row">2022-08-05</th><td>买入</td><td>0.799</td><td>-1.2806</td></tr>
+<tr><th scope="row">2022-09-09</th><td>卖出</td><td>0.894</td><td>111.7784</td></tr>
+<tr><th scope="row">2022-10-28</th><td>买入</td><td>0.792</td><td>-5.0188</td></tr>
+<tr><th scope="row">2023-03-03</th><td>卖出</td><td>0.895</td><td>107.1359</td></tr>
+<tr><th scope="row">2023-06-21</th><td>买入</td><td>0.906</td><td>-0.2326</td></tr>
+<tr><th scope="row">2023-08-04</th><td>卖出</td><td>0.962</td><td>102.6291</td></tr>
+<tr><th scope="row">2024-07-26</th><td>买入</td><td>1.016</td><td>-4.1888</td></tr>
+<tr><th scope="row">2025-03-28</th><td>卖出</td><td>1.112</td><td>103.1301</td></tr>
+<tr><th scope="row">2025-09-26</th><td>买入</td><td>1.149</td><td>-0.5979</td></tr>
+<tr><th scope="row">2025-11-07</th><td>卖出</td><td>1.217</td><td>103.7140</td></tr>
+<tr><th scope="row">2025-12-31</th><td>买入</td><td>1.176</td><td>-1.0373</td></tr>
+<tr><th scope="row">2026-03-13</th><td>卖出</td><td>1.205</td><td>101.4010</td></tr>
+<tr><th scope="row">2026-06-26</th><td>买入</td><td>1.081</td><td>-3.3866</td></tr>
+<tr><th scope="row">2026-07-31</th><td>卖出</td><td>1.204</td><td>106.8817</td></tr></tbody></table></div></details><p class="rp-src">数据读取及核验日 2026-12-08：512890、515450、563020 读取 D:/dfcf 本地东方财富日线并与公开行情逐日核对 OHLC；515300、515100、159307 使用东方财富公开不复权日线，分红拆分取天天基金公开记录。<a href="https://quote.eastmoney.com/sh512890.html">东方财富场内行情</a> · <a href="https://fundf10.eastmoney.com/fhsp_563020.html?fund=563020">分红记录</a> · <a href="https://support.futunn.com/topic149?from_platform=1&amp;lang=zh-cn">KDJ 指标说明</a>。年化按实际经过天数/365.25 计算，最大回撤按逐日账户权益（含现金）计算。复现并回填本节：<code>node scripts/render-dividend-low-vol-weekly-j.mjs</code>；只计算：<code>node scripts/backtest-dividend-low-vol.mjs D:/dfcf --weekly-j</code>。规则为用户指定，不进行事后参数寻优；历史回测不代表未来收益。</p></section>
 <!-- weekly-j:end -->
     <details class="etf-details" id="exit">
       <summary>展开数据来源与复现方法</summary>

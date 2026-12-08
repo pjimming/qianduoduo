@@ -78,7 +78,7 @@ export function simulateWeeklyJ(prices, calendar, start, end, { mode = 'close', 
 
 export function runWeeklyJ({ series, calendar, end }) {
   const rows = []
-  for (const [sampleStart, codes] of [['2021-08-02', ['512890', '515450', '515300', '515100']], ['2025-01-02', ['512890', '563020', '515450', '515300', '515100', '159307']], ['listing', ['515450']]]) {
+  for (const [sampleStart, codes] of [['2021-08-02', ['512890', '515450', '515300', '515100']], ['2025-01-02', ['512890', '563020', '515450', '515300', '515100', '159307']], ['listing', ['515450']], ['2020-01-10', ['512890']]]) {
     for (const code of codes) {
       const prices = series[code].prices
       const start = sampleStart === 'listing' ? prices[0].date : sampleStart
@@ -88,6 +88,7 @@ export function runWeeklyJ({ series, calendar, end }) {
         code, source: series[code].source, sample: sampleStart,
         main: run({}), hold: run({ strategy: false }), nextOpen: run({ mode: 'open' }), cost20: run({ feeBp: 20 }),
         full: run({ tacticalWeight: 1 }), fullNextOpen: run({ tacticalWeight: 1, mode: 'open' }), fullCost20: run({ tacticalWeight: 1, feeBp: 20 }),
+        ...(code === '512890' ? { fullCost3: run({ tacticalWeight: 1, feeBp: 3 }), mainCost3: run({ feeBp: 3 }), holdCost3: run({ strategy: false, feeBp: 3 }) } : {}),
       })
     }
   }
