@@ -28,15 +28,16 @@ export function weeklySignals(prices, calendar) {
   return signals
 }
 
-export function simulateWeeklyJ(prices, calendar, start, end, { mode = 'close', feeBp = 8, strategy = true } = {}) {
+export function simulateWeeklyJ(prices, calendar, start, end, { mode = 'close', feeBp = 8, strategy = true, tacticalWeight = 0.5 } = {}) {
+  assert(tacticalWeight > 0 && tacticalWeight <= 1, 'tacticalWeight must be in (0, 1]')
   const signals = weeklySignals(prices, calendar)
   const byDate = new Map(prices.map(b => [b.date, b]))
   const dates = calendar.filter(d => d >= start && d <= end)
   assert(byDate.has(start) && byDate.has(end))
   const rate = feeBp / 10000
   const initial = byDate.get(start)
-  let core = (strategy ? 0.5 : 1) / (initial.close * (1 + rate))
-  let units = 0, cash = strategy ? 0.5 : 0, peak = 1, drawdown = 0, exposure = 0
+  let core = (strategy ? 1 - tacticalWeight : 1) / (initial.close * (1 + rate))
+  let units = 0, cash = strategy ? tacticalWeight : 0, peak = 1, drawdown = 0, exposure = 0
   let previous, pending, lastBuy
   const trades = [], rounds = [], daily = []
   for (const date of dates) {
@@ -77,11 +78,17 @@ export function simulateWeeklyJ(prices, calendar, start, end, { mode = 'close', 
 
 export function runWeeklyJ({ series, calendar, end }) {
   const rows = []
-  for (const [start, codes] of [['2021-08-02', ['512890', '515450', '515300', '515100']], ['2025-01-02', ['512890', '563020', '515450', '515300', '515100', '159307']]]) {
+  for (const [sampleStart, codes] of [['2021-08-02', ['512890', '515450', '515300', '515100']], ['2025-01-02', ['512890', '563020', '515450', '515300', '515100', '159307']], ['listing', ['515450']]]) {
     for (const code of codes) {
       const prices = series[code].prices
+      const start = sampleStart === 'listing' ? prices[0].date : sampleStart
+      if (sampleStart === 'listing') assert.equal(start, '2020-02-26', '515450 listing sample must include the verified first trading day')
       const run = options => simulateWeeklyJ(prices, calendar, start, end, options)
-      rows.push({ code, source: series[code].source, main: run({}), hold: run({ strategy: false }), nextOpen: run({ mode: 'open' }), cost20: run({ feeBp: 20 }) })
+      rows.push({
+        code, source: series[code].source, sample: sampleStart,
+        main: run({}), hold: run({ strategy: false }), nextOpen: run({ mode: 'open' }), cost20: run({ feeBp: 20 }),
+        full: run({ tacticalWeight: 1 }), fullNextOpen: run({ tacticalWeight: 1, mode: 'open' }), fullCost20: run({ tacticalWeight: 1, feeBp: 20 }),
+      })
     }
   }
   return { cutoff: end, rows }

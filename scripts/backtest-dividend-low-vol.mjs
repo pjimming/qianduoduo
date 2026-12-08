@@ -73,8 +73,8 @@ function readLocalPrices(buffer, code) {
 
 async function corporateActions(code) {
   const url = `https://fundf10.eastmoney.com/fhsp_${code}.html`
-  // The unparameterized 563020 page can serve 515450's dividend table under the right title.
-  const html = await get(code === '563020' ? `${url}?fund=${code}` : url)
+  // Unparameterized pages can serve another fund's action table under the right title.
+  const html = await get(`${url}?fund=${code}`)
   const tables = [...html.matchAll(/<table[^>]*class=['"][^'"]*\b(?:cfxq|fhxq)\b[^'"]*['"][^>]*>[\s\S]*?<\/table>/g)]
   const dividendTable = tables.find(([table]) => table.includes('除息日'))?.[0]
   const splitTable = tables.find(([table]) => table.includes('拆分折算日'))?.[0]
@@ -103,7 +103,7 @@ async function corporateActions(code) {
     assert.equal(actions.length, 10, '563020: unexpected corporate-action count through the report cutoff')
     assert(actions.some(action => action.date === '2026-09-11' && action.dividend === 0.012), '563020: missing verified 2026-09 distribution')
   }
-  if (fundamentalOnly && code === '512890') assert.deepEqual(actions, [{ date: '2021-10-22', split: 2 }])
+  if (code === '512890') assert.deepEqual(actions, [{ date: '2021-10-22', split: 2 }], '512890: unexpected actions through the verified report cutoff')
   return actions
 }
 

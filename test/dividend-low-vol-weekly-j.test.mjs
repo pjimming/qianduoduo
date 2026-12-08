@@ -45,3 +45,25 @@ test('combined account buys low J, sells high J, leaves core intact and defers o
   assert(Math.abs(hold.total + 1 - bars.at(-1).close / bars[0].close) < 1e-12)
   assert(run({ feeBp: 20 }).total < result.total)
 })
+
+test('full J account waits in cash, invests all proceeds and exactly explains the half account', () => {
+  for (const feeBp of [0, 8, 20]) {
+    const run = options => simulateWeeklyJ(bars, calendar, calendar[0], calendar.at(-1), { feeBp, ...options })
+    const full = run({ tacticalWeight: 1 })
+    const half = run({})
+    const hold = run({ strategy: false })
+    const firstBuy = full.trades[0]
+    assert(full.daily.filter(b => b.date < firstBuy.date).every(b => b.equity === 1))
+    assert.deepEqual(full.trades, half.trades)
+    assert.equal(full.rounds.length, 1)
+    assert(!full.openPosition)
+    const expected = full.trades[1].price / firstBuy.price * (1 - feeBp / 10000) / (1 + feeBp / 10000)
+    assert(Math.abs(full.total + 1 - expected) < 1e-12)
+    for (let i = 0; i < calendar.length; i++) {
+      assert(Math.abs(half.daily[i].equity - (full.daily[i].equity + hold.daily[i].equity) / 2) < 1e-12)
+    }
+    const splitBars = bars.map(b => b.date > firstBuy.date ? { ...b, open: b.open / 2, close: b.close / 2 } : b)
+    const split = simulateWeeklyJ(splitBars, calendar, calendar[0], calendar.at(-1), { feeBp, tacticalWeight: 1 })
+    assert.deepEqual(split.daily, full.daily)
+  }
+})

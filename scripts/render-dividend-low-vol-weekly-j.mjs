@@ -17,7 +17,28 @@ for (const start of ['2021-08-02', '2025-01-02']) {
   section += `<h4>${start === '2021-08-02' ? '长段' : '近段'}｜${start}—2026-11-25</h4>`
   section += table(['ETF', '组合累计', '持有累计', '组合年化', '持有年化', '年化差/百分点', '组合最大回撤', '持有最大回撤', '组合平均仓位', '下一开盘年化', '20bp年化'], rows.map(r => [r.code, pct(r.main.total), pct(r.hold.total), pct(r.main.cagr), pct(r.hold.cagr), ((r.main.cagr - r.hold.cagr) * 100).toFixed(2), pct(r.main.drawdown), pct(r.hold.drawdown), pct(r.main.exposure), pct(r.nextOpen.cagr), pct(r.cost20.cagr)]))
 }
-section += `<details class="etf-details"><summary>展开逐笔交易与期末状态（仅列发生交易的半仓）</summary><p>逐笔价格为不复权实际收盘价；J 来自复权周线。底仓仅期初买入，以下不重复列出。期末持仓不模拟卖出。</p>`
+const longFull = data.rows.filter(r => r.full.start === '2021-08-02')
+const recentFull = data.rows.filter(r => r.full.start === '2025-01-02')
+const mainFull = longFull.find(r => r.code === '512890')
+section += `<h3 id="weekly-j-full-title">全仓周线 J 极值｜与半仓策略、全仓持有比较</h3>
+<p>2026-12-08 追加。<strong>初始 100% 现金，无长期底仓</strong>；空仓且完整周线 J≤0 时，动用全部可用现金买入；持仓且完整周线 J≥100 时，全部卖出，卖出所得含盈亏保留现金等待下一次信号。每次均全仓进出，不借款、不做空，现金收益为 0。KDJ 参数、预热、信号确认、收盘成交、分红再投及成本假设与上方半仓回测相同；期末未卖出的持仓仍按市值计入。</p>
+<p><strong>结论：</strong>长段 ${longFull.length} 只中 ${longFull.filter(r => r.full.cagr > r.hold.cagr).length} 只年化超过全仓持有。512890 全仓 J 年化 ${pct(mainFull.full.cagr)}，半仓策略 ${pct(mainFull.main.cagr)}，全仓持有 ${pct(mainFull.hold.cagr)}；其他三只全仓 J 年化均落后持有。全仓 J 的四只长段最大回撤均低于持有，但平均仓位仅 ${pct(Math.min(...longFull.map(r => r.full.exposure)))}—${pct(Math.max(...longFull.map(r => r.full.exposure)))}，主要风险暴露显著不同。近段 ${recentFull.filter(r => r.full.cagr > r.hold.cagr).length}/${recentFull.length} 超过持有，样本与长段重叠。全仓择时放大了半仓机动部分的影响，并没有让收益优势跨产品稳定成立。</p>
+<p>收盘价主结果仍包含信号确认与同收盘成交的理想化假设；下一开盘列使用信号之后首个交易日的开盘成交。两列以及 20 bp 压力测试均为全仓 J 账户整体年化。底仓策略指上方的「半仓长期持有＋半仓 J 择时」，持有对照指期初收盘全仓买入持有。</p>`
+for (const rows of [longFull, recentFull]) {
+  section += `<h4>全仓 J ${rows[0].full.start === '2021-08-02' ? '长段' : '近段'}｜${rows[0].full.start}—2026-11-25</h4>`
+  section += table(['ETF', '全仓J累计', '全仓J年化', '半仓策略年化', '持有年化', '全仓J最大回撤', '持有最大回撤', '全仓J平均仓位', '下一开盘年化', '20bp年化'], rows.map(r => [r.code, pct(r.full.total), pct(r.full.cagr), pct(r.main.cagr), pct(r.hold.cagr), pct(r.full.drawdown), pct(r.hold.drawdown), pct(r.full.exposure), pct(r.fullNextOpen.cagr), pct(r.fullCost20.cagr)]))
+}
+const listing = data.rows.find(r => r.sample === 'listing' && r.code === '515450')
+section += `<h3 id="weekly-j-515450-listing">515450 上市以来｜2020 年起的完整场内样本</h3>
+<p>前述长段从 2021-08-02 开始，是沿用原报告的统一比较起点，不代表 515450 在此时才上市。<a href="https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-03-21/515450_20250321_B6G5.pdf">2025-03-21 基金产品资料概要第 1 页</a>列明：基金成立于 2020-01-17，上市交易日为 <strong>2020-02-26</strong>。本地东方财富日线首日与上市日一致，已与公开 OHLC 核对。现补充 <strong>${listing.full.start}—${listing.full.end}</strong> 的全部可交易历史；三种策略在同一起点从零开始，不把后续信号或上市前指数行情代入。</p>
+<p>上市初期先积累 9 根周线后才按既定公式计算有效 J 值；全仓 J 初始全部现金，半仓策略初始只买底仓。按本次 KDJ 初始化与复权口径，首个实际 J≤0 买入日为 <strong>${listing.full.trades[0].date}</strong>，此前全仓 J 一直空仓。完整样本全仓 J 共 ${listing.full.rounds.length} 笔闭合交易，期末${listing.full.openPosition ? '仍持有' : '为现金'}。起点发生变化后，策略的持仓路径可能不同于 2021-08-02 重新从现金开始的样本，不能直接拼接两段收益。</p>`
+section += table(['515450 策略', '累计收益', '年化收益', '最大回撤', '平均仓位'], [
+  ['全仓周线 J', pct(listing.full.total), pct(listing.full.cagr), pct(listing.full.drawdown), pct(listing.full.exposure)],
+  ['半仓持有＋半仓 J', pct(listing.main.total), pct(listing.main.cagr), pct(listing.main.drawdown), pct(listing.main.exposure)],
+  ['全仓买入持有', pct(listing.hold.total), pct(listing.hold.cagr), pct(listing.hold.drawdown), pct(listing.hold.exposure)],
+])
+section += `<p><strong>完整区间的结论仍是降低回撤、牺牲收益：</strong>全仓 J 年化 ${pct(listing.full.cagr)}，低于全仓持有的 ${pct(listing.hold.cagr)}；平均仓位 ${pct(listing.full.exposure)}。将全仓 J 改为信号后下一交易日开盘成交，完整区间年化为 ${pct(listing.fullNextOpen.cagr)}；同收盘成交但单边成本提高至 20 bp 时为 ${pct(listing.fullCost20.cagr)}。现金等待期计入年化区间，没有只按持仓天数年化；其余假设沿用上文，历史回测不代表未来收益。</p>`
+section += `<details class="etf-details"><summary>展开周线 J 逐笔交易与期末状态</summary><p>半仓策略的机动仓和全仓 J 的信号、成交日、价格及期末持仓状态相同，交易金额不同：前者期初投入 50% 并保留长期底仓，后者期初投入 100% 且无底仓。逐笔价格为不复权实际收盘价；J 来自复权周线。期末持仓不模拟卖出。</p>`
 for (const r of data.rows) {
   section += `<h4>${r.code}｜起点 ${r.main.start}｜${r.main.rounds.length} 笔闭合交易，期末${r.main.openPosition ? '策略仓持有' : '策略仓现金'}</h4>`
   section += table(['信号／成交日', '方向', '收盘价／元', '周线 J'], r.main.trades.map(t => [t.date, t.side, t.price.toFixed(3), t.j.toFixed(4)]))
