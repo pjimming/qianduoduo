@@ -190,6 +190,11 @@ const series = Object.fromEntries(await Promise.all(codes.map(async code => {
 })))
 
 const calendar = series['510300'].prices.map(bar => bar.date)
+if (process.argv.includes('--weekly-j')) {
+  const { runWeeklyJ } = await import('./dividend-low-vol-weekly-j.mjs')
+  console.log(JSON.stringify(runWeeklyJ({ series, calendar, end })))
+  process.exit(0)
+}
 const byDate = Object.fromEntries(codes.map(code => [code, new Map(series[code].prices.map((bar, index) => [bar.date, index]))]))
 for (const code of codes) {
   const missing = calendar.filter(date => date >= series[code].prices[0].date && !byDate[code].has(date))
