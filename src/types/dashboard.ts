@@ -816,6 +816,15 @@ export type HoldingReviewSwitchWaitStatus = 'verified' | 'estimated'
 export interface HoldingPerformance {
   start_date: string
   end_date: string
+  disclosed_by_code?: Record<string, {
+    status: 'ready' | 'pending'
+    data_date: string
+    return_1m: number | null
+    return_3m: number | null
+    return_6m: number | null
+    return_1y: number | null
+    return_since_inception: number | null
+  }>
   weekly_by_code: Record<string, {
     status: 'ready' | 'short-holding' | 'cross-boundary' | 'waiting' | 'missing'
     annualized_pct: number | null

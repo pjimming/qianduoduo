@@ -19,6 +19,7 @@ const {
   buildReturnAttribution,
 } = require('../../../lib/return-attribution');
 const { buildHoldingPerformance } = require('./holding-performance');
+const { readDisclosedPerformance } = require('./disclosed-performance');
 const { buildCapitalFunding } = require('../../../lib/capital-funding');
 
 const DASHBOARD_SECTIONS = Object.freeze([
@@ -375,6 +376,9 @@ function createDashboardQueryService(repository, options = {}) {
       productValuations,
       incomeDisclosurePolicy,
       today,
+    );
+    workspace.holding_performance.disclosed_by_code = readDisclosedPerformance(
+      repository, screening, tradeOverview.holdings, today,
     );
     workspace.holding_reviews_summary = {
       total: holdingReviews.length,

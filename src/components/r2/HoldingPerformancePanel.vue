@@ -44,11 +44,12 @@ const rows = computed(() => {
     review,
     amount,
     weekly: props.performance?.weekly_by_code[review.product_code],
+    disclosed: props.performance?.disclosed_by_code?.[review.product_code],
   }))
 })
 
-function annualized(row: { review: HoldingReview; weekly?: WeeklyEstimate }, period: Period) {
-  return (period === 'weekly' ? row.weekly?.annualized_pct : row.review.current[period]) ?? null
+function annualized(row: { weekly?: WeeklyEstimate; disclosed?: NonNullable<HoldingPerformance['disclosed_by_code']>[string] }, period: Period) {
+  return (period === 'weekly' ? row.weekly?.annualized_pct : row.disclosed?.[period]) ?? null
 }
 
 const sortedRows = computed(() =>
@@ -76,14 +77,14 @@ function sortBy(period: Period) {
         各产品按最近 7 笔账本收益估算年化，不足 7 笔按已有记录计算。
       </p>
       <p class="performance-note">
-        其余周期为产品披露的历史年化，成立以来的起点因产品而异。
+        其余周期使用最新采集的持仓公开披露年化，工作日自动更新；过期或未核验的数据不参与排名。
       </p>
     </div>
 
     <div v-if="!rows.length" class="rw-empty">有已确认的持仓后，这里会显示产品收益排行。</div>
     <template v-else>
       <p id="holding-performance-help" class="performance-note performance-help">
-        点击年化收益列表头排序。“—”表示未披露。
+        点击年化收益列表头排序。“—”表示公开来源未披露或证据待核；成立以来年化暂未提供。
       </p>
       <div
         class="rw-table-wrap performance-table-wrap"
@@ -139,7 +140,10 @@ function sortBy(period: Period) {
                   {{ row.weekly.record_count }} 笔 · 截至 {{ row.weekly.end_date }}
                 </small>
               </td>
-              <td class="is-number">{{ row.review.current.data_date || '—' }}</td>
+              <td class="is-number">
+                {{ row.disclosed?.data_date || '—' }}
+                <small v-if="row.disclosed?.status !== 'ready'" class="performance-disclosure-status">待更新核验</small>
+              </td>
               <td class="is-number">¥{{ formatMoney(row.amount, 2) }}</td>
             </tr>
           </tbody>
@@ -160,7 +164,8 @@ function sortBy(period: Period) {
   font-size: 13px;
 }
 
-.performance-sample {
+.performance-sample,
+.performance-disclosure-status {
   display: block;
   font-size: 12px;
   white-space: normal;

@@ -2367,7 +2367,7 @@ async function main() {
         lot.product_code,
         (key === 'weekly'
           ? weeklyPerformance.weekly_by_code[lot.product_code]?.annualized_pct
-          : lot.current[key]) ?? null,
+          : weeklyPerformance.disclosed_by_code?.[lot.product_code]?.[key]) ?? null,
       ]))
       for (const descending of [true, false]) {
         assert(await header.getAttribute('aria-sort') === (descending ? 'descending' : 'ascending'), `${label} 排序状态错误`)
@@ -2386,6 +2386,13 @@ async function main() {
     const principal = lots.filter((lot) => lot.product_code === '120056A').reduce((sum, lot) => sum + lot.amount, 0)
     const principalText = new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(principal)
     const productRow = ranking.getByRole('row').filter({ hasText: '120056A' })
+    const disclosed = weeklyPerformance.disclosed_by_code?.['120056A']
+    const disclosureCell = productRow.getByRole('cell').nth(7)
+    assert((await disclosureCell.textContent()).includes(disclosed?.data_date || '—'), '排行未显示公开证据披露日期')
+    if (disclosed?.status !== 'ready') {
+      assert((await disclosureCell.textContent()).includes('待更新核验'), '排行未提示公开证据待核')
+      assert((await productRow.getByRole('cell').nth(2).textContent()).trim() === '—', '排行仍用旧快照填补未核验数据')
+    }
     assert((await productRow.textContent()).includes(`¥${principalText}`), '排行未合计同产品本金')
 
     const sample = weeklyPerformance.weekly_by_code['120056A']
