@@ -3,7 +3,7 @@ import { briefFixtureService, marketBriefSmoke } from './e2e-market-briefs.mjs'
  * 端到端冒烟：用本机 Chrome/Edge 验证
  * - 报告库 → 正文检索 → 报告直达（无 iframe）
  * - 报告目录、键盘切换、返回报告库后的样式清理
- * - 首页账本能正常加载
+ * - 首页简报和理财账本能正常加载
  *
  * 运行前会执行 npm run build（见 package.json 的 pretest:e2e）。
  */
@@ -837,6 +837,12 @@ async function main() {
     })
 
     await page.goto(`${base}/`, { waitUntil: 'networkidle' })
+    assert(
+      new URL(page.url()).pathname === '/investment/briefs',
+      '根路径应重定向到每日简报',
+    )
+    await page.waitForSelector('#market-brief-date')
+    await page.locator('#nav-group-wealth a[href="/ledger/overview"]').click()
     await page.waitForSelector('.stats-grid')
     assert(
       !(await page.locator('.stats-grid').innerText()).includes('银行对照'),
@@ -844,7 +850,12 @@ async function main() {
     )
     assert(
       new URL(page.url()).pathname === '/ledger/overview',
-      '根路径应重定向到收益概览',
+      '从理财菜单应能进入收益概览',
+    )
+    const groupTitles = page.locator('.nav-group-head strong')
+    assert(
+      (await groupTitles.allTextContents()).join(',') === '投资,理财',
+      '侧边栏应按投资、理财的顺序显示',
     )
     assert(
       (await page.locator('#nav-group-wealth .sidebar-link').count()) === 7,
@@ -3635,7 +3646,7 @@ async function main() {
     await errorPage.route('**/api/dashboard/sections**', (route) =>
       route.abort(),
     )
-    await errorPage.goto(`${base}/`, { waitUntil: 'domcontentloaded' })
+    await errorPage.goto(`${base}/ledger/overview`, { waitUntil: 'domcontentloaded' })
     await errorPage.waitForSelector('.dashboard-error-state')
     assert(
       (await errorPage.getByRole('button', { name: '重新加载' }).count()) === 1,

@@ -92,6 +92,96 @@ watch(
     <nav class="sidebar-nav" aria-label="主导航">
       <section
         class="nav-group"
+        :class="{ 'is-collapsed': !groupOpen.investment }"
+      >
+        <button
+          class="nav-group-toggle"
+          :class="{ 'is-active': activeGroup === 'investment' }"
+          type="button"
+          :aria-expanded="groupOpen.investment"
+          aria-controls="nav-group-investment"
+          @click="toggleGroup('investment')"
+        >
+          <span class="nav-group-icon">
+            <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3.5 15.5 8 11l3 2.5 5-6"></path>
+              <path d="M12.5 7.5H16v3.5"></path>
+            </svg>
+          </span>
+          <span class="nav-group-copy">
+            <span class="nav-group-head">
+              <strong>投资</strong>
+              <span class="nav-group-en">INVEST</span>
+            </span>
+            <small>产业链与公司研究</small>
+          </span>
+          <span class="nav-group-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div
+          v-show="groupOpen.investment"
+          id="nav-group-investment"
+          class="nav-group-items"
+        >
+          <RouterLink
+            class="sidebar-link"
+            to="/investment/briefs"
+            active-class="is-active"
+            @click="closeMenu"
+          >
+            <span class="sidebar-icon">
+              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 3.5h12v13H4z"></path>
+                <path d="M6.5 7h7M6.5 10h7M6.5 13h4.5"></path>
+                <path d="M4 6h12"></path>
+              </svg>
+            </span>
+            <span class="sidebar-link-copy">
+              <strong>每日简报</strong>
+              <small>早盘 · 午盘 · 收盘</small>
+            </span>
+          </RouterLink>
+          <RouterLink
+            class="sidebar-link"
+            to="/investment/tech-map"
+            active-class="is-active"
+            @click="closeMenu"
+          >
+            <span class="sidebar-icon">
+              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="4.5" r="1.6"></circle>
+                <circle cx="4.8" cy="14.8" r="1.6"></circle>
+                <circle cx="15.2" cy="14.8" r="1.6"></circle>
+                <path d="M9.1 5.9 5.7 13.4M10.9 5.9l3.4 7.5M6.4 14.8h7.2"></path>
+              </svg>
+            </span>
+            <span class="sidebar-link-copy">
+              <strong>科技全景图</strong>
+              <small>A股产业链分层地图</small>
+            </span>
+          </RouterLink>
+          <RouterLink
+            class="sidebar-link"
+            to="/investment/research"
+            active-class="is-active"
+            @click="closeMenu"
+          >
+            <span class="sidebar-icon">
+              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5 3.5h7l3 3v10H5z"></path>
+                <path d="M12 3.5v3h3"></path>
+                <path d="M7.5 10h5M7.5 12.5h3.8"></path>
+              </svg>
+            </span>
+            <span class="sidebar-link-copy">
+              <strong>调研报告</strong>
+              <small>个股 · 产业链 · 板块</small>
+            </span>
+          </RouterLink>
+        </div>
+      </section>
+
+      <section
+        class="nav-group"
         :class="{ 'is-collapsed': !groupOpen.wealth }"
       >
         <button
@@ -247,96 +337,6 @@ watch(
             <span class="sidebar-link-copy">
               <strong>决策与评估</strong>
               <small>理由 · 结果 · 自动评估</small>
-            </span>
-          </RouterLink>
-        </div>
-      </section>
-
-      <section
-        class="nav-group"
-        :class="{ 'is-collapsed': !groupOpen.investment }"
-      >
-        <button
-          class="nav-group-toggle"
-          :class="{ 'is-active': activeGroup === 'investment' }"
-          type="button"
-          :aria-expanded="groupOpen.investment"
-          aria-controls="nav-group-investment"
-          @click="toggleGroup('investment')"
-        >
-          <span class="nav-group-icon">
-            <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M3.5 15.5 8 11l3 2.5 5-6"></path>
-              <path d="M12.5 7.5H16v3.5"></path>
-            </svg>
-          </span>
-          <span class="nav-group-copy">
-            <span class="nav-group-head">
-              <strong>投资</strong>
-              <span class="nav-group-en">INVEST</span>
-            </span>
-            <small>产业链与公司研究</small>
-          </span>
-          <span class="nav-group-chevron" aria-hidden="true">⌄</span>
-        </button>
-        <div
-          v-show="groupOpen.investment"
-          id="nav-group-investment"
-          class="nav-group-items"
-        >
-          <RouterLink
-            class="sidebar-link"
-            to="/investment/briefs"
-            active-class="is-active"
-            @click="closeMenu"
-          >
-            <span class="sidebar-icon">
-              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M4 3.5h12v13H4z"></path>
-                <path d="M6.5 7h7M6.5 10h7M6.5 13h4.5"></path>
-                <path d="M4 6h12"></path>
-              </svg>
-            </span>
-            <span class="sidebar-link-copy">
-              <strong>每日简报</strong>
-              <small>早盘 · 午盘 · 收盘</small>
-            </span>
-          </RouterLink>
-          <RouterLink
-            class="sidebar-link"
-            to="/investment/tech-map"
-            active-class="is-active"
-            @click="closeMenu"
-          >
-            <span class="sidebar-icon">
-              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
-                <circle cx="10" cy="4.5" r="1.6"></circle>
-                <circle cx="4.8" cy="14.8" r="1.6"></circle>
-                <circle cx="15.2" cy="14.8" r="1.6"></circle>
-                <path d="M9.1 5.9 5.7 13.4M10.9 5.9l3.4 7.5M6.4 14.8h7.2"></path>
-              </svg>
-            </span>
-            <span class="sidebar-link-copy">
-              <strong>科技全景图</strong>
-              <small>A股产业链分层地图</small>
-            </span>
-          </RouterLink>
-          <RouterLink
-            class="sidebar-link"
-            to="/investment/research"
-            active-class="is-active"
-            @click="closeMenu"
-          >
-            <span class="sidebar-icon">
-              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M5 3.5h7l3 3v10H5z"></path>
-                <path d="M12 3.5v3h3"></path>
-                <path d="M7.5 10h5M7.5 12.5h3.8"></path>
-              </svg>
-            </span>
-            <span class="sidebar-link-copy">
-              <strong>调研报告</strong>
-              <small>个股 · 产业链 · 板块</small>
             </span>
           </RouterLink>
         </div>

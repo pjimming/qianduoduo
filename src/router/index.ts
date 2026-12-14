@@ -242,7 +242,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: { name: 'r2-overview' },
+      redirect: { name: 'investment-briefs' },
     },
     {
       path: '/ledger/screening',
