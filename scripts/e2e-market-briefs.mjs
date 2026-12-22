@@ -18,7 +18,10 @@ export async function marketBriefSmoke(page, base, assertFontFloor) {
   assert.equal(new URL(page.url()).searchParams.get('date'), dates[0])
   assert.equal(await page.locator('#market-brief-date option').count(), 2)
   assert.equal(await page.locator('.briefs-periods button').count(), 3)
-  assert.equal(await page.locator('#nav-group-investment .sidebar-link').count(), 3)
+  assert.deepEqual(
+    await page.locator('#nav-group-investment .sidebar-link').evaluateAll(links => links.map(a => a.pathname)),
+    ['/investment/briefs', '/investment/stock-strength', '/investment/tech-map', '/investment/research'],
+  )
   assert.ok((await page.locator('.briefs-source').innerText()).includes('投资科学'))
   assert.equal(await page.locator('.brief-markdown table').count(), await page.locator('.brief-table-scroll table').count())
   assert.equal(await page.locator('.brief-markdown script,.brief-markdown img,.brief-markdown iframe').count(), 0)

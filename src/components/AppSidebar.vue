@@ -142,6 +142,22 @@ watch(
           </RouterLink>
           <RouterLink
             class="sidebar-link"
+            to="/investment/stock-strength"
+            active-class="is-active"
+            @click="closeMenu"
+          >
+            <span class="sidebar-icon">
+              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3 16.5h14M5 13V9m5 4V6m5 7V3"></path>
+              </svg>
+            </span>
+            <span class="sidebar-link-copy">
+              <strong>主线与强势股</strong>
+              <small>板块排行 · 个股变化</small>
+            </span>
+          </RouterLink>
+          <RouterLink
+            class="sidebar-link"
             to="/investment/tech-map"
             active-class="is-active"
             @click="closeMenu"

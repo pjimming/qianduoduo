@@ -19,6 +19,7 @@
 
 | ID（本机） | 名称 | 时间 | RRULE | 模型 | Reasoning | 执行环境 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ebd2c545-a9f7-44dc-8694-88b8b1d0df01` | 钱多多 A 股主线板块与强势股筛选 | 交易日 16:00 | 工作日定时，脚本核验交易日 | `gpt-6.3-astra` | `high` | 本机项目 cron | ACTIVE |
 | `a` | 钱多多A股收盘每日简报 | 每天 18:00 | `RRULE:FREQ=DAILY;BYHOUR=18;BYMINUTE=0;BYSECOND=0` | `gpt-6.1-sol` | `medium` | `local` | `PAUSED` |
 | `r2` | R2产品快照每周更新 | 每周一 08:30 | `RRULE:FREQ=WEEKLY;BYHOUR=8;BYMINUTE=30;BYDAY=MO` | `gpt-6-luna` | `medium` | `local` | `PAUSED` |
 | `r2-2` | 钱多多R2工作日巡检（含AI队列与消息中心） | 周一至周五 21:00，法定节假日跳过 | `RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=21;BYMINUTE=0;BYSECOND=0` | `gpt-6.1-sol` | `high` | `local` | `ACTIVE` |
@@ -40,6 +41,10 @@
 | `r2-4` | `r2` 周快照任务已生成最新 universe CSV；本地工作区含冻结观察规格和 cohort |
 
 ## 2. 每个任务做什么
+
+### 主线板块与强势股筛选
+
+只保留一条本机项目定时任务，按[收盘筛选](market-daily-brief.md#收盘筛选)与[行情来源](market-brief-api-catalog.md#收盘筛选行情来源)执行。Node 直接下载东方财富盘后行情包，Python 标准库解压，核验当天行情后筛选。同花顺 A 股人气日榜前 100 名用于观察市场偏好，不限制个股范围。东方财富行业和概念按 5 日、20 日涨幅各取前 5，每个入榜板块再按这两个周期各取前 20 只，不足时按实际数量列出。无需 Computer Use 或工作台 HTTP 服务。成分表由本机行情终端同步。从 2026-12-22 起，每个交易日收盘筛选成功后，脚本将「收盘简报」与当日榜单一起保存，显示在「投资 → 主线与强势股」顶部。同一任务对照上期撰写变化解读，以 scripts/stock-strength-brief.mjs 更新当天简报并核对，只发送一条简短通知。简报先说后续主线倾向，用关键对照解释变化的含义和判断依据，再简述上期复盘与一个可验证的改判条件。排名与完整名单留在榜单，简报及通知不列名次变化或逐股点评。使用 Codex 的定时任务工具管理，不另建下载或简报任务。
 
 ### `a` — 钱多多A股收盘每日简报（已暂停）
 

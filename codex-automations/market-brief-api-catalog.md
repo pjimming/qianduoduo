@@ -1,5 +1,18 @@
 # 每日市场分析接口目录
 
+## 收盘筛选行情来源
+
+供 `scripts/stock-strength.mjs` 收盘筛选和「主线与强势股」页收盘简报使用，与投资科学简报接口分开。自 2026-12-22 起，简报取自校验通过的当日快照及 delta.since 指向的同规则上期快照。按股票代码求交集核对当日涨跌，按板块代码和各周期排名比较进退。字段 `closingBrief` 包含同日 `date`、`headline` 和 `sections`，随当日快照先保存数据对比。同轮 Codex 撰写解读后通过 scripts/stock-strength-brief.mjs 备份原件、原子替换当日简报，榜单字段保持不变。复盘日期单独取深交所 recentSessions 返回的倒数第二日，落在 closingBrief.review.date。watch 保存逐条可核对的下一交易日条件，review.items 保留前一交易日原条件 point、status、evidence 和需修正时的 revision。review.judgment 取原简报第一段，conclusion 记录复盘结论。无可比条件时 items 为空并写 note，旧版简报可缺少 review 和 watch。closingBrief.overlap 保存 since、added、kept、removed、priorUp、currentUp 和 analysis。退出项的 stillListed 表示是否仍在当期强势股总榜。简版 headline 直接表达后续主线倾向，sections 只含一段解释变化含义与依据的今日判断，overlap.analysis 说明重合股支持或削弱判断的证据，watch 只留一个可核验的改判条件。新写入的重合股成员仅保留代码、名称及退出项的 stillListed。逐股排名变化只作分析依据，旧版明细可读取。新快照 outsideRanks 记录上期入榜股在原板块同周期未入前 20 时的可核实名次或缺失原因，依据同一批行情、同一排序计算，不参与入选。旧快照缺少该字段时仅说明可证实的范围。matched 表示有旧板块类型按当前成分表匹配。首期或分类缺失时用 note 说明，仅在可核对时列 current。历史简报允许缺少 overlap。结果由原有 `GET /api/stock-strength/YYYY-MM-DD` 返回，不另调外部接口。
+
+- 深交所 `https://www.szse.cn/api/report/exchange/onepersistenthour/monthList?month=YYYY-MM` 查 `jyrq` 与 `jybz`。未核实日期不能判为交易日。
+- 东方财富终端的 `CDownloadDataEngine` 从 `http://dfcftdownload.caifutong.com.cn/day64/{bk,sh,sz}/YYYYMMDD.dat` 获取公开日线包。`bk` 为板块，`sh` 为上海，`sz` 包含深圳和北京。此为客户端实际使用的 HTTP 地址，未提供稳定性保证。`scripts/eastmoney-market.mjs` 仅访问这三个固定路径，不携带账户信息，不跟随重定向。`scripts/eastmoney-day64.py` 用标准库限量解压 LZMA，核对包内日期、市场、记录数、价格与量额，遇未知格式停止。
+- 按深交所近 30 个交易日构造窗口。当日包每次重新请求。历史优先从 `run/stock-strength/market/` 读取，再读 `D:/dfcf/data/ClosedDownload/day64/`，缺失或损坏则下载对应日期。钱多多按日期原子更新独立缓存，不改写东方财富行情库。`D:/dfcf/data/hs_bk_crc_data_new.dat` 提供当天行业和概念成分。板块日线及沪、深、京各市场个股日线覆盖率均须达到 95%。
+- 东方财富成分表使用类型 2、3（行业和概念）。板块按收盘价与 5、20 个交易日前收盘价计算涨幅，未满相应窗口时不参与该榜。
+- 同花顺 `https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=day&list_type=normal` 返回 A 股人气日榜。接口没有单独的榜单日期，按 HTTP Date 核验当日收盘后响应时间并记录采集时刻。检查前 100 名连续、代码唯一，仅保存名次、名称、代码及概念标签。同一标签每只股票只计一次。不可用实时榜回填历史日期。
+- 腾讯 `https://qt.gtimg.cn/q=` 分批请求成分股，核对交易日、收盘价与公开日线覆盖。字段 63、70 为 5 日、20 日涨幅，独立排名。任一必需来源异常均停止发布，不使用过期快照代替。
+
+## 每日简报来源
+
 关联 R2 巡检输出口径（2026-11-26）：`r2-2` 正文第一行和卡片标题必须直接说明有 N 项待办需处理或暂无待办、无需处理；有待办先列具体动作与入口，正常等待、低置信度评估及未到期观察/稍后提醒不计待办；无法核实时明确待办状态未核实。此调整不恢复任务 `a`，不改变市场简报接口或内容。
 
 当前入口使用投资科学公开数据；原独立采集接口目录已退役，可从 Git 历史查询。不得保存或透传登录凭证，不将源站分析视为工作台自行核验的结论。

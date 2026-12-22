@@ -68,6 +68,8 @@ const { createReviewsService } = require('./modules/reviews/service');
 const { createResearchService } = require('./modules/research/service');
 const { createMarketBriefService } = require('./modules/market-briefs/service');
 const { createMarketBriefRoutes } = require('./modules/market-briefs/routes');
+const { createStockStrengthRoutes } = require('./modules/stock-strength/routes');
+const { createStockStrengthService } = require('./modules/stock-strength/service');
 
 const { createScreeningRoutes } = require('./modules/r2-screening/routes');
 const { createStrategyService } = require('./modules/r2-strategy/service');
@@ -171,6 +173,7 @@ function createRequestHandler(repository, options = {}) {
     [
       ...createOperationsRoutes(operations),
       ...createMarketBriefRoutes(marketBriefs),
+      ...createStockStrengthRoutes(options.stockStrength || createStockStrengthService()),
       ...createScreeningRoutes(options.screening),
       ...createStrategyRoutes(strategy, executionProposals),
       ...createDataTrustRoutes(dataTrust),
@@ -238,11 +241,12 @@ function createRequestHandler(repository, options = {}) {
   };
 }
 
-function createServer({ repository, dashboardQuery, automationRunner, screening, marketBriefs }) {
+function createServer({ repository, dashboardQuery, automationRunner, screening, marketBriefs, stockStrength }) {
   if (!repository) throw new Error('createServer 需要 repository');
   return http.createServer(
     createRequestHandler(repository, {
       marketBriefs,
+      stockStrength,
       screening,
       dashboardQuery,
       automationRunner,

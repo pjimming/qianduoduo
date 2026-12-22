@@ -347,6 +347,15 @@ const router = createRouter({
       },
     },
     {
+      path: '/investment/stock-strength',
+      name: 'investment-stock-strength',
+      component: () => import('@/views/StockStrengthView.vue'),
+      meta: {
+        module: 'investment',
+        title: '投资 · 主线板块与强势股 · 钱多多',
+      },
+    },
+    {
       path: '/investment/research/:slug',
       name: 'investment-report',
       component: () => import('@/views/InvestmentReportView.vue'),
