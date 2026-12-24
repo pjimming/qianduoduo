@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股个股研报行业分布｜快速扫描｜2026-12-25</title>
+<meta name="description" content="统计东方财富公开可获取的 A 股个股研报：半导体以 176 篇居首，头部行业覆盖广度与密度存在明显差异。">
+<!-- rpnav-published: 2026-12-25 00:50 -->
+<!-- rpnav-title: A股个股研报行业分布：半导体篇数与覆盖广度双第一 -->
+<!-- rpnav-tag: 卖方研究 -->
+<!-- rpnav-summary: 2,881 篇公开 A 股个股研报覆盖 122 个行业；半导体、通用设备、汽车零部件居前，数量并不等同于基本面景气或投资评级。 -->
+<!-- rpnav-keywords: A股 研报 行业分布 半导体 通用设备 汽车零部件 电池 自动化设备 -->
+<!-- rpnav-priority: 高 -->
+<!-- rpnav-priority-detail: 优先跟踪半导体、通用设备与汽车零部件的广泛覆盖，以及电池、自动化设备、光伏设备的高密度覆盖；研究顺序不代表预期收益。 -->
+<link rel="stylesheet" href="report-template.css" data-report-template="v1">
+<style>
+  :root { --paper: #f3f6f7; --accent: #0f7b6c; }
+  .chart-list { display: grid; gap: 10px; margin-top: 20px; }
+  .chart-row { display: grid; grid-template-columns: 142px minmax(180px, 1fr) 98px; gap: 12px; align-items: center; min-height: 28px; }
+  .chart-label { font-size: 13px; font-weight: 650; white-space: nowrap; }
+  .chart-label span { display: inline-block; width: 30px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .chart-track { height: 14px; overflow: hidden; border-radius: 4px; background: var(--blue-soft); }
+  .chart-bar { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--navy2), var(--teal)); }
+  .chart-value { text-align: right; color: var(--navy); font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .chart-value small { color: var(--muted); font-size: 12px; font-weight: 450; }
+  .method-box { padding: 16px 18px; border-left: 4px solid var(--teal); background: var(--teal-soft); border-radius: 0 8px 8px 0; }
+  .method-box p { margin: 4px 0; }
+  .table-note { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+  .rp-table-wrap table { min-width: 980px; }
+  .rp-table-wrap th { white-space: nowrap; }
+  .compact-table table { min-width: 640px; }
+  .source-list li { margin: 7px 0; }
+  @media (max-width: 720px) {
+    .chart-row { grid-template-columns: 105px minmax(100px, 1fr) 76px; gap: 8px; }
+    .chart-label { font-size: 12px; }
+    .chart-value { font-size: 12px; }
+    .chart-value small { display: block; }
+  }
+</style>
+</head>
+<body class="rp-doc">
+<main class="rp-wrap">
+  <a class="rp-home-link" href="../research/index.html" data-report-page-home>← 返回报告库</a>
+  <header class="rp-hero">
+    <p class="rp-eyebrow">A股研报统计 · 快速扫描 · 2026-12-25</p>
+    <h1>A股个股研报行业分布<span class="rp-h1-sub">半导体篇数与覆盖广度双第一，<em>数量不等于景气</em></span></h1>
+    <p class="rp-sub">公开清单共 2,881 篇个股研报；有行业归属的 2,874 篇中，半导体以 176 篇、89 家覆盖公司居首。前十行业占 31.87%，头部集中但并不极端，重复覆盖与财报季效应必须单独识别。</p>
+    <div class="rp-meta">
+      <span class="rp-chip">调研日期 2026-12-25</span>
+      <span class="rp-chip">接口查询区间 2026-09-25—2026-12-25</span>
+      <span class="rp-chip">实际记录日期 2026-09-26—2026-12-24</span>
+      <span class="rp-chip">实际方法：Serenity 产业链瓶颈分析 + 公司全景与阵型 + 市场叙事与资金结构 + 退出条件</span>
+      <span class="rp-chip">量化实现：公开清单全量分页抓取 + 行业分布 + 覆盖广度/密度交叉验证</span>
+    </div>
+  </header>
+
+  <div data-report-toc></div>
+
+  <section class="rp-section" id="conclusion">
+    <p class="rp-chapter-no">01 / 一页结论</p>
+    <h2>半导体显著领先，先进制造与 TMT 占据头部榜单</h2>
+    <div class="rp-takeaway"><p><strong>第一研究顺序是半导体，其次是通用设备与汽车零部件。</strong>半导体不仅篇数最多，还同时覆盖 89 家公司和 21 家机构，广泛性优于其他行业。电池、自动化设备、光伏设备的单公司研报密度较高，说明篇数更多来自对重点公司的持续跟踪；这不是行业景气或股价上涨证据。</p></div>
+    <div class="rp-grid rp-four">
+      <div class="rp-kpi"><p class="rp-label">公开个股研报</p><p class="rp-value">2,881</p><p class="rp-note">沪深北 A 股；2,881 个唯一研报 ID。</p></div>
+      <div class="rp-kpi"><p class="rp-label">纳入行业排名</p><p class="rp-value">2,874</p><p class="rp-note">7 篇缺失行业字段，均为北交所新股申购报告。</p></div>
+      <div class="rp-kpi"><p class="rp-label">行业 / 公司</p><p class="rp-value">122 / 1,394</p><p class="rp-note">公司数按股票代码去重，行业按来源字段。</p></div>
+      <div class="rp-kpi"><p class="rp-label">前十行业集中度</p><p class="rp-value">31.87%</p><p class="rp-note">前五行 19.80%，前二十行 49.69%。</p></div>
+    </div>
+    <div class="rp-grid rp-three" style="margin-top:16px">
+      <div class="rp-kpi"><p class="rp-label">第一名：半导体</p><p class="rp-value">176 篇</p><p class="rp-note">占有行业归属研报的 6.12%；89 家公司、21 家机构。</p></div>
+      <div class="rp-kpi"><p class="rp-label">第二至第四名</p><p class="rp-value" style="font-size:22px">通用设备 / 汽车零部件 / 电池</p><p class="rp-note">分别 107、105、103 篇，差距较小。</p></div>
+      <div class="rp-kpi"><p class="rp-label">买入与增持</p><p class="rp-value">87.61%</p><p class="rp-note">合计 2,524 篇；评级分布存在机构与发布选择偏差。</p></div>
+    </div>
+    <p class="rp-src">来源：东方财富研报中心公开接口，抓取时间 2026-12-25 00:43:40（Asia/Shanghai）；本报告据研报元数据计算。[1][2]</p>
+  </section>
+
+  <section class="rp-section" id="method">
+    <p class="rp-chapter-no">02 / 数据口径与质量核验</p>
+    <h2>“所有”指该公开源可分页获取的全部 A 股个股研报</h2>
+    <div class="method-box">
+      <p><strong>纳入：</strong>来源页面“个股研报”中市场字段为 SHANGHAI、SHENZHEN、BEIJING 的记录，不限制机构、评级、行业或股票。</p>
+      <p><strong>不纳入：</strong>行业研报、宏观、策略、晨会等非个股报告；未被平台收录或公开接口不可见的报告。未下载全文 PDF，因为行业排序仅需清单元数据。</p>
+      <p><strong>行业口径：</strong>直接使用接口 <code>indvInduName</code> 字段，不自行合并“Ⅱ”等行业名称，也不把概念股多重映射到多个行业。</p>
+      <p><strong>统计单位：</strong>一个唯一 <code>infoCode</code> 计一篇；同一公司被多家机构覆盖、同一机构多次更新均分别计篇。</p>
+    </div>
+    <div class="rp-table-wrap" style="margin-top:18px">
+      <table class="compact-table">
+        <thead><tr><th>核验项</th><th>结果</th><th>判断</th></tr></thead>
+        <tbody>
+          <tr><td>接口声明总数 / 实际抓取</td><td class="rp-num">2,881 / 2,881</td><td><span class="rp-tag rp-good">完整一致</span></td></tr>
+          <tr><td>分页完整性</td><td class="rp-num">29 页；28×100 + 81</td><td><span class="rp-tag rp-good">无页缺失</span></td></tr>
+          <tr><td>研报 ID 去重</td><td class="rp-num">2,881 个唯一 ID</td><td><span class="rp-tag rp-good">0 重复</span></td></tr>
+          <tr><td>自然键复核</td><td class="rp-num">标题+股票+机构+日期</td><td><span class="rp-tag rp-good">0 重复</span></td></tr>
+          <tr><td>市场范围</td><td class="rp-num">沪 1,455 / 深 1,256 / 北 170</td><td><span class="rp-tag rp-good">仅沪深北</span></td></tr>
+          <tr><td>行业字段缺失</td><td class="rp-num">7 篇（0.24%）</td><td><span class="rp-tag rp-mid">排除排名</span></td></tr>
+          <tr><td>半导体独立复核</td><td class="rp-num">行业代码 1036：176 篇</td><td><span class="rp-tag rp-good">与主表一致</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rp-src">来源：公开接口全量分页结果；半导体行业代码单独查询复核。[2][3]</p>
+  </section>
+
+  <section class="rp-section" id="ranking">
+    <p class="rp-chapter-no">03 / 全量行业排序</p>
+    <h2>122 个行业完整榜单</h2>
+    <p>主排序字段为研报篇数，降序排列；篇数相同时依次按覆盖公司数降序、行业名称排序。“篇/家”是覆盖密度，不是盈利增速或投资评分。</p>
+    <div class="rp-table-wrap">
+      <table>
+        <thead><tr><th class="rp-num">排名</th><th>行业</th><th class="rp-num">研报篇数</th><th class="rp-num">占比</th><th class="rp-num">覆盖公司</th><th class="rp-num">覆盖机构</th><th class="rp-num">篇/家</th><th class="rp-num">9月*</th><th class="rp-num">10月</th><th class="rp-num">11月</th><th class="rp-num">12月*</th><th>高频覆盖公司（篇数）</th></tr></thead>
+        <tbody>
+<tr><td class="rp-num">1</td><td><strong>半导体</strong></td><td class="rp-num"><strong>176</strong></td><td class="rp-num">6.12%</td><td class="rp-num">89</td><td class="rp-num">21</td><td class="rp-num">1.98</td><td class="rp-num">3</td><td class="rp-num">54</td><td class="rp-num">81</td><td class="rp-num">38</td><td>北方华创（7）、长鑫科技（7）、澜起科技（5）</td></tr>
+<tr><td class="rp-num">2</td><td><strong>通用设备</strong></td><td class="rp-num"><strong>107</strong></td><td class="rp-num">3.72%</td><td class="rp-num">62</td><td class="rp-num">15</td><td class="rp-num">1.73</td><td class="rp-num">4</td><td class="rp-num">39</td><td class="rp-num">53</td><td class="rp-num">11</td><td>冰轮环境（6）、乔锋智能（5）、联讯仪器（5）</td></tr>
+<tr><td class="rp-num">3</td><td><strong>汽车零部件</strong></td><td class="rp-num"><strong>105</strong></td><td class="rp-num">3.65%</td><td class="rp-num">60</td><td class="rp-num">18</td><td class="rp-num">1.75</td><td class="rp-num">4</td><td class="rp-num">40</td><td class="rp-num">52</td><td class="rp-num">9</td><td>潍柴动力（5）、拓普集团（5）、伯特利（5）</td></tr>
+<tr><td class="rp-num">4</td><td><strong>电池</strong></td><td class="rp-num"><strong>103</strong></td><td class="rp-num">3.58%</td><td class="rp-num">45</td><td class="rp-num">17</td><td class="rp-num">2.29</td><td class="rp-num">3</td><td class="rp-num">59</td><td class="rp-num">35</td><td class="rp-num">6</td><td>宁德时代（11）、亿纬锂能（8）、恩捷股份（7）</td></tr>
+<tr><td class="rp-num">5</td><td><strong>自动化设备</strong></td><td class="rp-num"><strong>78</strong></td><td class="rp-num">2.71%</td><td class="rp-num">34</td><td class="rp-num">18</td><td class="rp-num">2.29</td><td class="rp-num">1</td><td class="rp-num">41</td><td class="rp-num">29</td><td class="rp-num">7</td><td>大族激光（6）、中控技术（6）、杰普特（5）</td></tr>
+<tr><td class="rp-num">6</td><td><strong>电网设备</strong></td><td class="rp-num"><strong>74</strong></td><td class="rp-num">2.57%</td><td class="rp-num">29</td><td class="rp-num">12</td><td class="rp-num">2.55</td><td class="rp-num">3</td><td class="rp-num">33</td><td class="rp-num">35</td><td class="rp-num">3</td><td>平高电气（8）、东方电缆（6）、思源电气（5）</td></tr>
+<tr><td class="rp-num">7</td><td><strong>医疗器械</strong></td><td class="rp-num"><strong>73</strong></td><td class="rp-num">2.54%</td><td class="rp-num">43</td><td class="rp-num">12</td><td class="rp-num">1.70</td><td class="rp-num">1</td><td class="rp-num">21</td><td class="rp-num">48</td><td class="rp-num">3</td><td>迈瑞医疗（6）、鱼跃医疗（4）、惠泰医疗（4）</td></tr>
+<tr><td class="rp-num">8</td><td><strong>光伏设备</strong></td><td class="rp-num"><strong>72</strong></td><td class="rp-num">2.51%</td><td class="rp-num">25</td><td class="rp-num">12</td><td class="rp-num">2.88</td><td class="rp-num">5</td><td class="rp-num">31</td><td class="rp-num">34</td><td class="rp-num">2</td><td>德业股份（9）、爱旭股份（7）、阳光电源（7）</td></tr>
+<tr><td class="rp-num">9</td><td><strong>消费电子</strong></td><td class="rp-num"><strong>66</strong></td><td class="rp-num">2.30%</td><td class="rp-num">30</td><td class="rp-num">15</td><td class="rp-num">2.20</td><td class="rp-num">1</td><td class="rp-num">21</td><td class="rp-num">32</td><td class="rp-num">12</td><td>安克创新（8）、影石创新（6）、绿联科技（5）</td></tr>
+<tr><td class="rp-num">10</td><td><strong>通信设备</strong></td><td class="rp-num"><strong>62</strong></td><td class="rp-num">2.16%</td><td class="rp-num">28</td><td class="rp-num">15</td><td class="rp-num">2.21</td><td class="rp-num">4</td><td class="rp-num">26</td><td class="rp-num">26</td><td class="rp-num">6</td><td>中际旭创（9）、移远通信（5）、亨通光电（5）</td></tr>
+<tr><td class="rp-num">11</td><td><strong>煤炭开采</strong></td><td class="rp-num"><strong>58</strong></td><td class="rp-num">2.02%</td><td class="rp-num">20</td><td class="rp-num">5</td><td class="rp-num">2.90</td><td class="rp-num">2</td><td class="rp-num">35</td><td class="rp-num">17</td><td class="rp-num">4</td><td>晋控煤业（5）、淮北矿业（5）、华阳股份（4）</td></tr>
+<tr><td class="rp-num">12</td><td><strong>化学制药</strong></td><td class="rp-num"><strong>55</strong></td><td class="rp-num">1.91%</td><td class="rp-num">33</td><td class="rp-num">13</td><td class="rp-num">1.67</td><td class="rp-num">0</td><td class="rp-num">21</td><td class="rp-num">30</td><td class="rp-num">4</td><td>恒瑞医药（6）、泽璟制药（4）、普洛药业（4）</td></tr>
+<tr><td class="rp-num">13</td><td><strong>白酒Ⅱ</strong></td><td class="rp-num"><strong>55</strong></td><td class="rp-num">1.91%</td><td class="rp-num">15</td><td class="rp-num">12</td><td class="rp-num">3.67</td><td class="rp-num">0</td><td class="rp-num">14</td><td class="rp-num">36</td><td class="rp-num">5</td><td>贵州茅台（11）、泸州老窖（6）、古井贡酒（5）</td></tr>
+<tr><td class="rp-num">14</td><td><strong>元件</strong></td><td class="rp-num"><strong>54</strong></td><td class="rp-num">1.88%</td><td class="rp-num">25</td><td class="rp-num">15</td><td class="rp-num">2.16</td><td class="rp-num">1</td><td class="rp-num">17</td><td class="rp-num">27</td><td class="rp-num">9</td><td>顺络电子（6）、沪电股份（4）、深南电路（4）</td></tr>
+<tr><td class="rp-num">15</td><td><strong>工程机械</strong></td><td class="rp-num"><strong>53</strong></td><td class="rp-num">1.84%</td><td class="rp-num">15</td><td class="rp-num">11</td><td class="rp-num">3.53</td><td class="rp-num">0</td><td class="rp-num">21</td><td class="rp-num">30</td><td class="rp-num">2</td><td>恒立液压（7）、三一重工（7）、中联重科（5）</td></tr>
+<tr><td class="rp-num">16</td><td><strong>电力</strong></td><td class="rp-num"><strong>52</strong></td><td class="rp-num">1.81%</td><td class="rp-num">27</td><td class="rp-num">10</td><td class="rp-num">1.93</td><td class="rp-num">2</td><td class="rp-num">23</td><td class="rp-num">25</td><td class="rp-num">2</td><td>长江电力（5）、中国广核（4）、华电国际（4）</td></tr>
+<tr><td class="rp-num">17</td><td><strong>证券Ⅱ</strong></td><td class="rp-num"><strong>50</strong></td><td class="rp-num">1.74%</td><td class="rp-num">21</td><td class="rp-num">6</td><td class="rp-num">2.38</td><td class="rp-num">1</td><td class="rp-num">25</td><td class="rp-num">22</td><td class="rp-num">2</td><td>中信证券（7）、东方证券（6）、财通证券（4）</td></tr>
+<tr><td class="rp-num">18</td><td><strong>专用设备</strong></td><td class="rp-num"><strong>48</strong></td><td class="rp-num">1.67%</td><td class="rp-num">30</td><td class="rp-num">15</td><td class="rp-num">1.60</td><td class="rp-num">2</td><td class="rp-num">21</td><td class="rp-num">19</td><td class="rp-num">6</td><td>杰瑞股份（9）、伊之密（3）、大族数控（3）</td></tr>
+<tr><td class="rp-num">19</td><td><strong>化学制品</strong></td><td class="rp-num"><strong>45</strong></td><td class="rp-num">1.57%</td><td class="rp-num">29</td><td class="rp-num">14</td><td class="rp-num">1.55</td><td class="rp-num">0</td><td class="rp-num">22</td><td class="rp-num">22</td><td class="rp-num">1</td><td>巨化股份（5）、万华化学（4）、新和成（3）</td></tr>
+<tr><td class="rp-num">20</td><td><strong>医疗服务</strong></td><td class="rp-num"><strong>42</strong></td><td class="rp-num">1.46%</td><td class="rp-num">18</td><td class="rp-num">11</td><td class="rp-num">2.33</td><td class="rp-num">0</td><td class="rp-num">13</td><td class="rp-num">22</td><td class="rp-num">7</td><td>药明康德（8）、康龙化成（5）、药康生物（3）</td></tr>
+<tr><td class="rp-num">21</td><td><strong>工业金属</strong></td><td class="rp-num"><strong>41</strong></td><td class="rp-num">1.43%</td><td class="rp-num">18</td><td class="rp-num">10</td><td class="rp-num">2.28</td><td class="rp-num">0</td><td class="rp-num">26</td><td class="rp-num">12</td><td class="rp-num">3</td><td>西部矿业（5）、神火股份（5）、紫金矿业（4）</td></tr>
+<tr><td class="rp-num">22</td><td><strong>饮料乳品</strong></td><td class="rp-num"><strong>38</strong></td><td class="rp-num">1.32%</td><td class="rp-num">13</td><td class="rp-num">15</td><td class="rp-num">2.92</td><td class="rp-num">0</td><td class="rp-num">15</td><td class="rp-num">22</td><td class="rp-num">1</td><td>新乳业（8）、伊利股份（8）、东鹏饮料（6）</td></tr>
+<tr><td class="rp-num">23</td><td><strong>生物制品</strong></td><td class="rp-num"><strong>36</strong></td><td class="rp-num">1.25%</td><td class="rp-num">24</td><td class="rp-num">10</td><td class="rp-num">1.50</td><td class="rp-num">0</td><td class="rp-num">9</td><td class="rp-num">25</td><td class="rp-num">2</td><td>奥浦迈（3）、长春高新（2）、百普赛斯（2）</td></tr>
+<tr><td class="rp-num">24</td><td><strong>农化制品</strong></td><td class="rp-num"><strong>35</strong></td><td class="rp-num">1.22%</td><td class="rp-num">20</td><td class="rp-num">12</td><td class="rp-num">1.75</td><td class="rp-num">1</td><td class="rp-num">14</td><td class="rp-num">19</td><td class="rp-num">1</td><td>藏格矿业（5）、盐湖股份（3）、扬农化工（3）</td></tr>
+<tr><td class="rp-num">25</td><td><strong>其他电源设备Ⅱ</strong></td><td class="rp-num"><strong>34</strong></td><td class="rp-num">1.18%</td><td class="rp-num">13</td><td class="rp-num">9</td><td class="rp-num">2.62</td><td class="rp-num">2</td><td class="rp-num">8</td><td class="rp-num">23</td><td class="rp-num">1</td><td>盛弘股份（6）、海博思创（5）、东方电气（4）</td></tr>
+<tr><td class="rp-num">26</td><td><strong>家居用品</strong></td><td class="rp-num"><strong>33</strong></td><td class="rp-num">1.15%</td><td class="rp-num">18</td><td class="rp-num">9</td><td class="rp-num">1.83</td><td class="rp-num">0</td><td class="rp-num">23</td><td class="rp-num">10</td><td class="rp-num">0</td><td>公牛集团（5）、致欧科技（3）、慕思股份（2）</td></tr>
+<tr><td class="rp-num">27</td><td><strong>休闲食品</strong></td><td class="rp-num"><strong>31</strong></td><td class="rp-num">1.08%</td><td class="rp-num">10</td><td class="rp-num">11</td><td class="rp-num">3.10</td><td class="rp-num">0</td><td class="rp-num">18</td><td class="rp-num">11</td><td class="rp-num">2</td><td>西麦食品（6）、盐津铺子（5）、万辰集团（5）</td></tr>
+<tr><td class="rp-num">28</td><td><strong>游戏Ⅱ</strong></td><td class="rp-num"><strong>31</strong></td><td class="rp-num">1.08%</td><td class="rp-num">9</td><td class="rp-num">8</td><td class="rp-num">3.44</td><td class="rp-num">3</td><td class="rp-num">11</td><td class="rp-num">15</td><td class="rp-num">2</td><td>恺英网络（8）、吉比特（7）、巨人网络（4）</td></tr>
+<tr><td class="rp-num">29</td><td><strong>调味发酵品Ⅱ</strong></td><td class="rp-num"><strong>31</strong></td><td class="rp-num">1.08%</td><td class="rp-num">9</td><td class="rp-num">12</td><td class="rp-num">3.44</td><td class="rp-num">0</td><td class="rp-num">10</td><td class="rp-num">20</td><td class="rp-num">1</td><td>海天味业（7）、天味食品（5）、安琪酵母（5）</td></tr>
+<tr><td class="rp-num">30</td><td><strong>计算机设备</strong></td><td class="rp-num"><strong>29</strong></td><td class="rp-num">1.01%</td><td class="rp-num">15</td><td class="rp-num">11</td><td class="rp-num">1.93</td><td class="rp-num">1</td><td class="rp-num">14</td><td class="rp-num">12</td><td class="rp-num">2</td><td>海康威视（6）、萤石网络（4）、中科曙光（4）</td></tr>
+<tr><td class="rp-num">31</td><td><strong>养殖业</strong></td><td class="rp-num"><strong>29</strong></td><td class="rp-num">1.01%</td><td class="rp-num">9</td><td class="rp-num">8</td><td class="rp-num">3.22</td><td class="rp-num">0</td><td class="rp-num">15</td><td class="rp-num">13</td><td class="rp-num">1</td><td>温氏股份（6）、立华股份（5）、牧原股份（4）</td></tr>
+<tr><td class="rp-num">32</td><td><strong>非白酒</strong></td><td class="rp-num"><strong>28</strong></td><td class="rp-num">0.97%</td><td class="rp-num">9</td><td class="rp-num">13</td><td class="rp-num">3.11</td><td class="rp-num">1</td><td class="rp-num">13</td><td class="rp-num">12</td><td class="rp-num">2</td><td>燕京啤酒（7）、青岛啤酒（5）、百润股份（4）</td></tr>
+<tr><td class="rp-num">33</td><td><strong>光学光电子</strong></td><td class="rp-num"><strong>27</strong></td><td class="rp-num">0.94%</td><td class="rp-num">16</td><td class="rp-num">11</td><td class="rp-num">1.69</td><td class="rp-num">1</td><td class="rp-num">8</td><td class="rp-num">13</td><td class="rp-num">5</td><td>TCL科技（3）、康冠科技（3）、水晶光电（3）</td></tr>
+<tr><td class="rp-num">34</td><td><strong>小金属</strong></td><td class="rp-num"><strong>27</strong></td><td class="rp-num">0.94%</td><td class="rp-num">13</td><td class="rp-num">9</td><td class="rp-num">2.08</td><td class="rp-num">0</td><td class="rp-num">19</td><td class="rp-num">6</td><td class="rp-num">2</td><td>华锡有色（5）、中钨高新（4）、厦门钨业（3）</td></tr>
+<tr><td class="rp-num">35</td><td><strong>服装家纺</strong></td><td class="rp-num"><strong>27</strong></td><td class="rp-num">0.94%</td><td class="rp-num">13</td><td class="rp-num">7</td><td class="rp-num">2.08</td><td class="rp-num">0</td><td class="rp-num">17</td><td class="rp-num">10</td><td class="rp-num">0</td><td>比音勒芬（5）、开润股份（4）、地素时尚（3）</td></tr>
+<tr><td class="rp-num">36</td><td><strong>银行Ⅱ</strong></td><td class="rp-num"><strong>25</strong></td><td class="rp-num">0.87%</td><td class="rp-num">17</td><td class="rp-num">6</td><td class="rp-num">1.47</td><td class="rp-num">4</td><td class="rp-num">10</td><td class="rp-num">11</td><td class="rp-num">0</td><td>招商银行（3）、宁波银行（2）、苏州银行（2）</td></tr>
+<tr><td class="rp-num">37</td><td><strong>电子化学品Ⅱ</strong></td><td class="rp-num"><strong>25</strong></td><td class="rp-num">0.87%</td><td class="rp-num">13</td><td class="rp-num">14</td><td class="rp-num">1.92</td><td class="rp-num">1</td><td class="rp-num">3</td><td class="rp-num">15</td><td class="rp-num">6</td><td>安集科技（4）、广钢气体（4）、莱特光电（3）</td></tr>
+<tr><td class="rp-num">38</td><td><strong>食品加工</strong></td><td class="rp-num"><strong>25</strong></td><td class="rp-num">0.87%</td><td class="rp-num">9</td><td class="rp-num">12</td><td class="rp-num">2.78</td><td class="rp-num">0</td><td class="rp-num">10</td><td class="rp-num">13</td><td class="rp-num">2</td><td>安井食品（9）、双汇发展（3）、巴比食品（3）</td></tr>
+<tr><td class="rp-num">39</td><td><strong>摩托车及其他</strong></td><td class="rp-num"><strong>25</strong></td><td class="rp-num">0.87%</td><td class="rp-num">7</td><td class="rp-num">8</td><td class="rp-num">3.57</td><td class="rp-num">2</td><td class="rp-num">17</td><td class="rp-num">4</td><td class="rp-num">2</td><td>春风动力（6）、九号公司（5）、爱玛科技（4）</td></tr>
+<tr><td class="rp-num">40</td><td><strong>软件开发</strong></td><td class="rp-num"><strong>24</strong></td><td class="rp-num">0.84%</td><td class="rp-num">14</td><td class="rp-num">11</td><td class="rp-num">1.71</td><td class="rp-num">0</td><td class="rp-num">10</td><td class="rp-num">13</td><td class="rp-num">1</td><td>鼎捷数智（4）、合合信息（4）、恒生电子（2）</td></tr>
+<tr><td class="rp-num">41</td><td><strong>饲料</strong></td><td class="rp-num"><strong>24</strong></td><td class="rp-num">0.84%</td><td class="rp-num">7</td><td class="rp-num">14</td><td class="rp-num">3.43</td><td class="rp-num">2</td><td class="rp-num">14</td><td class="rp-num">7</td><td class="rp-num">1</td><td>海大集团（8）、乖宝宠物（6）、中宠股份（4）</td></tr>
+<tr><td class="rp-num">42</td><td><strong>航运港口</strong></td><td class="rp-num"><strong>23</strong></td><td class="rp-num">0.80%</td><td class="rp-num">13</td><td class="rp-num">9</td><td class="rp-num">1.77</td><td class="rp-num">0</td><td class="rp-num">8</td><td class="rp-num">12</td><td class="rp-num">3</td><td>中远海能（4）、国航远洋（3）、招商轮船（3）</td></tr>
+<tr><td class="rp-num">43</td><td><strong>专业服务</strong></td><td class="rp-num"><strong>23</strong></td><td class="rp-num">0.80%</td><td class="rp-num">10</td><td class="rp-num">9</td><td class="rp-num">2.30</td><td class="rp-num">2</td><td class="rp-num">13</td><td class="rp-num">6</td><td class="rp-num">2</td><td>科锐国际（5）、华测检测（4）、北京人力（3）</td></tr>
+<tr><td class="rp-num">44</td><td><strong>风电设备</strong></td><td class="rp-num"><strong>22</strong></td><td class="rp-num">0.77%</td><td class="rp-num">14</td><td class="rp-num">9</td><td class="rp-num">1.57</td><td class="rp-num">0</td><td class="rp-num">10</td><td class="rp-num">11</td><td class="rp-num">1</td><td>大金重工（5）、金风科技（3）、三一重能（3）</td></tr>
+<tr><td class="rp-num">45</td><td><strong>保险Ⅱ</strong></td><td class="rp-num"><strong>22</strong></td><td class="rp-num">0.77%</td><td class="rp-num">5</td><td class="rp-num">6</td><td class="rp-num">4.40</td><td class="rp-num">0</td><td class="rp-num">11</td><td class="rp-num">11</td><td class="rp-num">0</td><td>中国平安（6）、中国太保（5）、新华保险（4）</td></tr>
+<tr><td class="rp-num">46</td><td><strong>物流</strong></td><td class="rp-num"><strong>21</strong></td><td class="rp-num">0.73%</td><td class="rp-num">10</td><td class="rp-num">8</td><td class="rp-num">2.10</td><td class="rp-num">1</td><td class="rp-num">8</td><td class="rp-num">9</td><td class="rp-num">3</td><td>嘉友国际（4）、圆通速递（3）、东航物流（3）</td></tr>
+<tr><td class="rp-num">47</td><td><strong>化妆品</strong></td><td class="rp-num"><strong>21</strong></td><td class="rp-num">0.73%</td><td class="rp-num">8</td><td class="rp-num">7</td><td class="rp-num">2.62</td><td class="rp-num">1</td><td class="rp-num">11</td><td class="rp-num">9</td><td class="rp-num">0</td><td>珀莱雅（8）、上海家化（4）、水羊股份（2）</td></tr>
+<tr><td class="rp-num">48</td><td><strong>小家电</strong></td><td class="rp-num"><strong>20</strong></td><td class="rp-num">0.70%</td><td class="rp-num">10</td><td class="rp-num">6</td><td class="rp-num">2.00</td><td class="rp-num">0</td><td class="rp-num">10</td><td class="rp-num">9</td><td class="rp-num">1</td><td>石头科技（4）、科沃斯（4）、新宝股份（2）</td></tr>
+<tr><td class="rp-num">49</td><td><strong>白色家电</strong></td><td class="rp-num"><strong>20</strong></td><td class="rp-num">0.70%</td><td class="rp-num">6</td><td class="rp-num">5</td><td class="rp-num">3.33</td><td class="rp-num">0</td><td class="rp-num">9</td><td class="rp-num">10</td><td class="rp-num">1</td><td>美的集团（6）、海尔智家（5）、海信家电（3）</td></tr>
+<tr><td class="rp-num">50</td><td><strong>乘用车</strong></td><td class="rp-num"><strong>20</strong></td><td class="rp-num">0.70%</td><td class="rp-num">5</td><td class="rp-num">7</td><td class="rp-num">4.00</td><td class="rp-num">0</td><td class="rp-num">4</td><td class="rp-num">13</td><td class="rp-num">3</td><td>比亚迪（10）、长城汽车（5）、上汽集团（2）</td></tr>
+<tr><td class="rp-num">51</td><td><strong>IT服务Ⅱ</strong></td><td class="rp-num"><strong>19</strong></td><td class="rp-num">0.66%</td><td class="rp-num">13</td><td class="rp-num">8</td><td class="rp-num">1.46</td><td class="rp-num">1</td><td class="rp-num">6</td><td class="rp-num">10</td><td class="rp-num">2</td><td>紫光股份（5）、优刻得（2）、星图测控（2）</td></tr>
+<tr><td class="rp-num">52</td><td><strong>化学原料</strong></td><td class="rp-num"><strong>19</strong></td><td class="rp-num">0.66%</td><td class="rp-num">12</td><td class="rp-num">10</td><td class="rp-num">1.58</td><td class="rp-num">0</td><td class="rp-num">14</td><td class="rp-num">4</td><td class="rp-num">1</td><td>宝丰能源（4）、卫星化学（3）、振华股份（2）</td></tr>
+<tr><td class="rp-num">53</td><td><strong>炼化及贸易</strong></td><td class="rp-num"><strong>19</strong></td><td class="rp-num">0.66%</td><td class="rp-num">6</td><td class="rp-num">8</td><td class="rp-num">3.17</td><td class="rp-num">0</td><td class="rp-num">8</td><td class="rp-num">11</td><td class="rp-num">0</td><td>荣盛石化（6）、中国石油（4）、桐昆股份（4）</td></tr>
+<tr><td class="rp-num">54</td><td><strong>个护用品</strong></td><td class="rp-num"><strong>18</strong></td><td class="rp-num">0.63%</td><td class="rp-num">6</td><td class="rp-num">10</td><td class="rp-num">3.00</td><td class="rp-num">1</td><td class="rp-num">13</td><td class="rp-num">4</td><td class="rp-num">0</td><td>稳健医疗（5）、登康口腔（4）、润本股份（4）</td></tr>
+<tr><td class="rp-num">55</td><td><strong>贵金属</strong></td><td class="rp-num"><strong>17</strong></td><td class="rp-num">0.59%</td><td class="rp-num">6</td><td class="rp-num">8</td><td class="rp-num">2.83</td><td class="rp-num">0</td><td class="rp-num">10</td><td class="rp-num">4</td><td class="rp-num">3</td><td>赤峰黄金（4）、山金国际（3）、湖南黄金（3）</td></tr>
+<tr><td class="rp-num">56</td><td><strong>中药Ⅱ</strong></td><td class="rp-num"><strong>16</strong></td><td class="rp-num">0.56%</td><td class="rp-num">11</td><td class="rp-num">7</td><td class="rp-num">1.45</td><td class="rp-num">0</td><td class="rp-num">8</td><td class="rp-num">6</td><td class="rp-num">2</td><td>华润三九（3）、众生药业（2）、太极集团（2）</td></tr>
+<tr><td class="rp-num">57</td><td><strong>塑料</strong></td><td class="rp-num"><strong>16</strong></td><td class="rp-num">0.56%</td><td class="rp-num">9</td><td class="rp-num">7</td><td class="rp-num">1.78</td><td class="rp-num">0</td><td class="rp-num">7</td><td class="rp-num">9</td><td class="rp-num">0</td><td>蓝晓科技（4）、东材科技（3）、圣泉集团（2）</td></tr>
+<tr><td class="rp-num">58</td><td><strong>航空装备Ⅱ</strong></td><td class="rp-num"><strong>15</strong></td><td class="rp-num">0.52%</td><td class="rp-num">12</td><td class="rp-num">6</td><td class="rp-num">1.25</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">10</td><td class="rp-num">2</td><td>钢研高纳（2）、光威复材（2）、华秦科技（2）</td></tr>
+<tr><td class="rp-num">59</td><td><strong>包装印刷</strong></td><td class="rp-num"><strong>15</strong></td><td class="rp-num">0.52%</td><td class="rp-num">9</td><td class="rp-num">5</td><td class="rp-num">1.67</td><td class="rp-num">1</td><td class="rp-num">8</td><td class="rp-num">6</td><td class="rp-num">0</td><td>裕同科技（3）、众鑫股份（3）、永新股份（2）</td></tr>
+<tr><td class="rp-num">60</td><td><strong>商用车</strong></td><td class="rp-num"><strong>15</strong></td><td class="rp-num">0.52%</td><td class="rp-num">8</td><td class="rp-num">6</td><td class="rp-num">1.88</td><td class="rp-num">1</td><td class="rp-num">8</td><td class="rp-num">5</td><td class="rp-num">1</td><td>宇通客车（6）、中国重汽（3）、中通客车（1）</td></tr>
+<tr><td class="rp-num">61</td><td><strong>互联网电商</strong></td><td class="rp-num"><strong>15</strong></td><td class="rp-num">0.52%</td><td class="rp-num">5</td><td class="rp-num">7</td><td class="rp-num">3.00</td><td class="rp-num">0</td><td class="rp-num">12</td><td class="rp-num">3</td><td class="rp-num">0</td><td>若羽臣（7）、焦点科技（3）、赛维时代（3）</td></tr>
+<tr><td class="rp-num">62</td><td><strong>金属新材料</strong></td><td class="rp-num"><strong>14</strong></td><td class="rp-num">0.49%</td><td class="rp-num">9</td><td class="rp-num">10</td><td class="rp-num">1.56</td><td class="rp-num">0</td><td class="rp-num">6</td><td class="rp-num">4</td><td class="rp-num">4</td><td>铂科新材（3）、正海磁材（2）、图南股份（2）</td></tr>
+<tr><td class="rp-num">63</td><td><strong>纺织制造</strong></td><td class="rp-num"><strong>14</strong></td><td class="rp-num">0.49%</td><td class="rp-num">7</td><td class="rp-num">8</td><td class="rp-num">2.00</td><td class="rp-num">1</td><td class="rp-num">10</td><td class="rp-num">2</td><td class="rp-num">1</td><td>华利集团（5）、伟星股份（3）、新澳股份（2）</td></tr>
+<tr><td class="rp-num">64</td><td><strong>医药商业</strong></td><td class="rp-num"><strong>14</strong></td><td class="rp-num">0.49%</td><td class="rp-num">6</td><td class="rp-num">6</td><td class="rp-num">2.33</td><td class="rp-num">0</td><td class="rp-num">7</td><td class="rp-num">6</td><td class="rp-num">1</td><td>老百姓（4）、大参林（4）、益丰药房（3）</td></tr>
+<tr><td class="rp-num">65</td><td><strong>饰品</strong></td><td class="rp-num"><strong>14</strong></td><td class="rp-num">0.49%</td><td class="rp-num">5</td><td class="rp-num">8</td><td class="rp-num">2.80</td><td class="rp-num">0</td><td class="rp-num">8</td><td class="rp-num">6</td><td class="rp-num">0</td><td>潮宏基（6）、周大生（4）、飞亚达（2）</td></tr>
+<tr><td class="rp-num">66</td><td><strong>环境治理</strong></td><td class="rp-num"><strong>13</strong></td><td class="rp-num">0.45%</td><td class="rp-num">12</td><td class="rp-num">4</td><td class="rp-num">1.08</td><td class="rp-num">0</td><td class="rp-num">9</td><td class="rp-num">2</td><td class="rp-num">2</td><td>高能环境（2）、兴蓉环境（1）、浙富控股（1）</td></tr>
+<tr><td class="rp-num">67</td><td><strong>其他电子Ⅱ</strong></td><td class="rp-num"><strong>13</strong></td><td class="rp-num">0.45%</td><td class="rp-num">7</td><td class="rp-num">11</td><td class="rp-num">1.86</td><td class="rp-num">1</td><td class="rp-num">5</td><td class="rp-num">6</td><td class="rp-num">1</td><td>汉朔科技（5）、伊戈尔（3）、中熔电气（1）</td></tr>
+<tr><td class="rp-num">68</td><td><strong>多元金融</strong></td><td class="rp-num"><strong>13</strong></td><td class="rp-num">0.45%</td><td class="rp-num">7</td><td class="rp-num">6</td><td class="rp-num">1.86</td><td class="rp-num">0</td><td class="rp-num">11</td><td class="rp-num">2</td><td class="rp-num">0</td><td>江苏金租（5）、瑞达期货（2）、南华期货（2）</td></tr>
+<tr><td class="rp-num">69</td><td><strong>旅游及景区</strong></td><td class="rp-num"><strong>13</strong></td><td class="rp-num">0.45%</td><td class="rp-num">6</td><td class="rp-num">6</td><td class="rp-num">2.17</td><td class="rp-num">0</td><td class="rp-num">7</td><td class="rp-num">6</td><td class="rp-num">0</td><td>岭南控股（3）、九华旅游（3）、三峡旅游（2）</td></tr>
+<tr><td class="rp-num">70</td><td><strong>教育</strong></td><td class="rp-num"><strong>13</strong></td><td class="rp-num">0.45%</td><td class="rp-num">5</td><td class="rp-num">6</td><td class="rp-num">2.60</td><td class="rp-num">0</td><td class="rp-num">8</td><td class="rp-num">3</td><td class="rp-num">2</td><td>行动教育（5）、学大教育（4）、传智教育（2）</td></tr>
+<tr><td class="rp-num">71</td><td><strong>数字媒体</strong></td><td class="rp-num"><strong>13</strong></td><td class="rp-num">0.45%</td><td class="rp-num">5</td><td class="rp-num">8</td><td class="rp-num">2.60</td><td class="rp-num">2</td><td class="rp-num">5</td><td class="rp-num">6</td><td class="rp-num">0</td><td>芒果超媒（4）、昆仑万维（4）、风语筑（3）</td></tr>
+<tr><td class="rp-num">72</td><td><strong>玻璃玻纤</strong></td><td class="rp-num"><strong>13</strong></td><td class="rp-num">0.45%</td><td class="rp-num">5</td><td class="rp-num">6</td><td class="rp-num">2.60</td><td class="rp-num">0</td><td class="rp-num">9</td><td class="rp-num">4</td><td class="rp-num">0</td><td>中国巨石（8）、中材科技（2）、国际复材（1）</td></tr>
+<tr><td class="rp-num">73</td><td><strong>化学纤维</strong></td><td class="rp-num"><strong>12</strong></td><td class="rp-num">0.42%</td><td class="rp-num">7</td><td class="rp-num">6</td><td class="rp-num">1.71</td><td class="rp-num">0</td><td class="rp-num">8</td><td class="rp-num">3</td><td class="rp-num">1</td><td>新凤鸣（4）、华峰化学（3）、恒逸石化（1）</td></tr>
+<tr><td class="rp-num">74</td><td><strong>一般零售</strong></td><td class="rp-num"><strong>12</strong></td><td class="rp-num">0.42%</td><td class="rp-num">6</td><td class="rp-num">6</td><td class="rp-num">2.00</td><td class="rp-num">0</td><td class="rp-num">9</td><td class="rp-num">3</td><td class="rp-num">0</td><td>小商品城（5）、永辉超市（3）、红旗连锁（1）</td></tr>
+<tr><td class="rp-num">75</td><td><strong>家电零部件Ⅱ</strong></td><td class="rp-num"><strong>12</strong></td><td class="rp-num">0.42%</td><td class="rp-num">6</td><td class="rp-num">10</td><td class="rp-num">2.00</td><td class="rp-num">0</td><td class="rp-num">6</td><td class="rp-num">4</td><td class="rp-num">2</td><td>三花智控（5）、同星科技（3）、盾安环境（1）</td></tr>
+<tr><td class="rp-num">76</td><td><strong>军工电子Ⅱ</strong></td><td class="rp-num"><strong>11</strong></td><td class="rp-num">0.38%</td><td class="rp-num">9</td><td class="rp-num">5</td><td class="rp-num">1.22</td><td class="rp-num">1</td><td class="rp-num">2</td><td class="rp-num">7</td><td class="rp-num">1</td><td>国科天成（2）、国睿科技（2）、振华科技（1）</td></tr>
+<tr><td class="rp-num">77</td><td><strong>装修建材</strong></td><td class="rp-num"><strong>11</strong></td><td class="rp-num">0.38%</td><td class="rp-num">7</td><td class="rp-num">6</td><td class="rp-num">1.57</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">8</td><td class="rp-num">0</td><td>兔宝宝（3）、东方雨虹（2）、国亮新材（2）</td></tr>
+<tr><td class="rp-num">78</td><td><strong>房地产开发</strong></td><td class="rp-num"><strong>11</strong></td><td class="rp-num">0.38%</td><td class="rp-num">5</td><td class="rp-num">3</td><td class="rp-num">2.20</td><td class="rp-num">1</td><td class="rp-num">4</td><td class="rp-num">6</td><td class="rp-num">0</td><td>保利发展（4）、滨江集团（3）、招商蛇口（2）</td></tr>
+<tr><td class="rp-num">79</td><td><strong>黑色家电</strong></td><td class="rp-num"><strong>11</strong></td><td class="rp-num">0.38%</td><td class="rp-num">4</td><td class="rp-num">5</td><td class="rp-num">2.75</td><td class="rp-num">0</td><td class="rp-num">4</td><td class="rp-num">7</td><td class="rp-num">0</td><td>海信视像（4）、极米科技（4）、兆驰股份（2）</td></tr>
+<tr><td class="rp-num">80</td><td><strong>铁路公路</strong></td><td class="rp-num"><strong>10</strong></td><td class="rp-num">0.35%</td><td class="rp-num">7</td><td class="rp-num">6</td><td class="rp-num">1.43</td><td class="rp-num">0</td><td class="rp-num">4</td><td class="rp-num">3</td><td class="rp-num">3</td><td>京沪高铁（3）、富临运业（2）、粤高速A（1）</td></tr>
+<tr><td class="rp-num">81</td><td><strong>能源金属</strong></td><td class="rp-num"><strong>9</strong></td><td class="rp-num">0.31%</td><td class="rp-num">7</td><td class="rp-num">5</td><td class="rp-num">1.29</td><td class="rp-num">1</td><td class="rp-num">4</td><td class="rp-num">3</td><td class="rp-num">1</td><td>中矿资源（3）、盛新锂能（1）、力勤资源（1）</td></tr>
+<tr><td class="rp-num">82</td><td><strong>轨交设备Ⅱ</strong></td><td class="rp-num"><strong>9</strong></td><td class="rp-num">0.31%</td><td class="rp-num">7</td><td class="rp-num">5</td><td class="rp-num">1.29</td><td class="rp-num">1</td><td class="rp-num">2</td><td class="rp-num">5</td><td class="rp-num">1</td><td>中国中车（2）、中国通号（2）、长青科技（1）</td></tr>
+<tr><td class="rp-num">83</td><td><strong>农产品加工</strong></td><td class="rp-num"><strong>9</strong></td><td class="rp-num">0.31%</td><td class="rp-num">6</td><td class="rp-num">6</td><td class="rp-num">1.50</td><td class="rp-num">0</td><td class="rp-num">2</td><td class="rp-num">5</td><td class="rp-num">2</td><td>晨光生物（2）、金龙鱼（2）、华资实业（2）</td></tr>
+<tr><td class="rp-num">84</td><td><strong>种植业</strong></td><td class="rp-num"><strong>9</strong></td><td class="rp-num">0.31%</td><td class="rp-num">6</td><td class="rp-num">5</td><td class="rp-num">1.50</td><td class="rp-num">0</td><td class="rp-num">2</td><td class="rp-num">4</td><td class="rp-num">3</td><td>登海种业（2）、北大荒（2）、康农种业（2）</td></tr>
+<tr><td class="rp-num">85</td><td><strong>水泥</strong></td><td class="rp-num"><strong>8</strong></td><td class="rp-num">0.28%</td><td class="rp-num">6</td><td class="rp-num">7</td><td class="rp-num">1.33</td><td class="rp-num">0</td><td class="rp-num">2</td><td class="rp-num">5</td><td class="rp-num">1</td><td>华新建材（2）、海螺水泥（2）、塔牌集团（1）</td></tr>
+<tr><td class="rp-num">86</td><td><strong>文娱用品</strong></td><td class="rp-num"><strong>8</strong></td><td class="rp-num">0.28%</td><td class="rp-num">5</td><td class="rp-num">6</td><td class="rp-num">1.60</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">5</td><td class="rp-num">2</td><td>华立科技（2）、邦泽创科（2）、晨光股份（2）</td></tr>
+<tr><td class="rp-num">87</td><td><strong>燃气Ⅱ</strong></td><td class="rp-num"><strong>8</strong></td><td class="rp-num">0.28%</td><td class="rp-num">4</td><td class="rp-num">5</td><td class="rp-num">2.00</td><td class="rp-num">0</td><td class="rp-num">5</td><td class="rp-num">2</td><td class="rp-num">1</td><td>首华燃气（3）、九丰能源（3）、新奥股份（1）</td></tr>
+<tr><td class="rp-num">88</td><td><strong>专业工程</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">7</td><td class="rp-num">5</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">4</td><td class="rp-num">0</td><td>北方国际（1）、中钢国际（1）、鸿路钢构（1）</td></tr>
+<tr><td class="rp-num">89</td><td><strong>非金属材料Ⅱ</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">7</td><td class="rp-num">6</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">4</td><td class="rp-num">0</td><td>力量钻石（1）、鸿富诚（1）、索通发展（1）</td></tr>
+<tr><td class="rp-num">90</td><td><strong>影视院线</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">5</td><td class="rp-num">4</td><td class="rp-num">1.40</td><td class="rp-num">2</td><td class="rp-num">1</td><td class="rp-num">3</td><td class="rp-num">1</td><td>上海电影（2）、中国电影（2）、儒意电影（1）</td></tr>
+<tr><td class="rp-num">91</td><td><strong>特钢Ⅱ</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">5</td><td class="rp-num">2</td><td class="rp-num">1.40</td><td class="rp-num">0</td><td class="rp-num">6</td><td class="rp-num">1</td><td class="rp-num">0</td><td>盛德鑫泰（2）、甬金股份（2）、中信特钢（1）</td></tr>
+<tr><td class="rp-num">92</td><td><strong>造纸</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">5</td><td class="rp-num">5</td><td class="rp-num">1.40</td><td class="rp-num">0</td><td class="rp-num">4</td><td class="rp-num">3</td><td class="rp-num">0</td><td>太阳纸业（3）、博汇纸业（1）、仙鹤股份（1）</td></tr>
+<tr><td class="rp-num">93</td><td><strong>广告营销</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">4</td><td class="rp-num">5</td><td class="rp-num">1.75</td><td class="rp-num">0</td><td class="rp-num">2</td><td class="rp-num">3</td><td class="rp-num">2</td><td>分众传媒（4）、天娱数科（1）、因赛集团（1）</td></tr>
+<tr><td class="rp-num">94</td><td><strong>环保设备Ⅱ</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">3</td><td class="rp-num">4</td><td class="rp-num">2.33</td><td class="rp-num">1</td><td class="rp-num">3</td><td class="rp-num">3</td><td class="rp-num">0</td><td>紫金龙净（3）、美埃科技（3）、青达环保（1）</td></tr>
+<tr><td class="rp-num">95</td><td><strong>医疗美容</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">2</td><td class="rp-num">5</td><td class="rp-num">3.50</td><td class="rp-num">1</td><td class="rp-num">3</td><td class="rp-num">3</td><td class="rp-num">0</td><td>朗姿股份（4）、爱美客（3）</td></tr>
+<tr><td class="rp-num">96</td><td><strong>航海装备Ⅱ</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">2</td><td class="rp-num">4</td><td class="rp-num">3.50</td><td class="rp-num">0</td><td class="rp-num">5</td><td class="rp-num">2</td><td class="rp-num">0</td><td>松发股份（4）、中国船舶（3）</td></tr>
+<tr><td class="rp-num">97</td><td><strong>酒店餐饮</strong></td><td class="rp-num"><strong>7</strong></td><td class="rp-num">0.24%</td><td class="rp-num">2</td><td class="rp-num">5</td><td class="rp-num">3.50</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">3</td><td class="rp-num">1</td><td>首旅酒店（4）、锦江酒店（3）</td></tr>
+<tr><td class="rp-num">98</td><td><strong>通信服务</strong></td><td class="rp-num"><strong>6</strong></td><td class="rp-num">0.21%</td><td class="rp-num">5</td><td class="rp-num">3</td><td class="rp-num">1.20</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">3</td><td class="rp-num">0</td><td>中国移动（2）、润泽科技（1）、蜂助手（1）</td></tr>
+<tr><td class="rp-num">99</td><td><strong>动物保健Ⅱ</strong></td><td class="rp-num"><strong>6</strong></td><td class="rp-num">0.21%</td><td class="rp-num">4</td><td class="rp-num">3</td><td class="rp-num">1.50</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">3</td><td class="rp-num">2</td><td>瑞普生物（2）、科前生物（2）、回盛生物（1）</td></tr>
+<tr><td class="rp-num">100</td><td><strong>电机Ⅱ</strong></td><td class="rp-num"><strong>6</strong></td><td class="rp-num">0.21%</td><td class="rp-num">4</td><td class="rp-num">6</td><td class="rp-num">1.50</td><td class="rp-num">0</td><td class="rp-num">4</td><td class="rp-num">1</td><td class="rp-num">1</td><td>鸣志电器（3）、兆威机电（1）、八方股份（1）</td></tr>
+<tr><td class="rp-num">101</td><td><strong>橡胶</strong></td><td class="rp-num"><strong>5</strong></td><td class="rp-num">0.17%</td><td class="rp-num">3</td><td class="rp-num">5</td><td class="rp-num">1.67</td><td class="rp-num">0</td><td class="rp-num">4</td><td class="rp-num">1</td><td class="rp-num">0</td><td>彤程新材（2）、中裕科技（2）、科创新源（1）</td></tr>
+<tr><td class="rp-num">102</td><td><strong>房地产服务</strong></td><td class="rp-num"><strong>5</strong></td><td class="rp-num">0.17%</td><td class="rp-num">2</td><td class="rp-num">2</td><td class="rp-num">2.50</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">2</td><td class="rp-num">0</td><td>招商积余（3）、我爱我家（2）</td></tr>
+<tr><td class="rp-num">103</td><td><strong>旅游零售Ⅱ</strong></td><td class="rp-num"><strong>5</strong></td><td class="rp-num">0.17%</td><td class="rp-num">1</td><td class="rp-num">5</td><td class="rp-num">5.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">3</td><td class="rp-num">1</td><td>中国中免（5）</td></tr>
+<tr><td class="rp-num">104</td><td><strong>普钢</strong></td><td class="rp-num"><strong>4</strong></td><td class="rp-num">0.14%</td><td class="rp-num">4</td><td class="rp-num">1</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">1</td><td class="rp-num">0</td><td>新兴铸管（1）、华菱钢铁（1）、首钢股份（1）</td></tr>
+<tr><td class="rp-num">105</td><td><strong>航空机场</strong></td><td class="rp-num"><strong>4</strong></td><td class="rp-num">0.14%</td><td class="rp-num">4</td><td class="rp-num">1</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">3</td><td class="rp-num">1</td><td class="rp-num">0</td><td>白云机场（1）、春秋航空（1）、中国国航（1）</td></tr>
+<tr><td class="rp-num">106</td><td><strong>油服工程</strong></td><td class="rp-num"><strong>4</strong></td><td class="rp-num">0.14%</td><td class="rp-num">2</td><td class="rp-num">4</td><td class="rp-num">2.00</td><td class="rp-num">0</td><td class="rp-num">2</td><td class="rp-num">2</td><td class="rp-num">0</td><td>中海油服（2）、博迈科（2）</td></tr>
+<tr><td class="rp-num">107</td><td><strong>油气开采Ⅱ</strong></td><td class="rp-num"><strong>4</strong></td><td class="rp-num">0.14%</td><td class="rp-num">1</td><td class="rp-num">4</td><td class="rp-num">4.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">3</td><td class="rp-num">0</td><td>中国海油（4）</td></tr>
+<tr><td class="rp-num">108</td><td><strong>冶钢原料</strong></td><td class="rp-num"><strong>3</strong></td><td class="rp-num">0.10%</td><td class="rp-num">3</td><td class="rp-num">3</td><td class="rp-num">1.00</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">0</td><td>钒钛股份（1）、大中矿业（1）、鄂尔多斯（1）</td></tr>
+<tr><td class="rp-num">109</td><td><strong>工程咨询服务Ⅱ</strong></td><td class="rp-num"><strong>3</strong></td><td class="rp-num">0.10%</td><td class="rp-num">3</td><td class="rp-num">2</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">1</td><td>深圳瑞捷（1）、上海建科（1）、青矩技术（1）</td></tr>
+<tr><td class="rp-num">110</td><td><strong>厨卫电器</strong></td><td class="rp-num"><strong>3</strong></td><td class="rp-num">0.10%</td><td class="rp-num">2</td><td class="rp-num">3</td><td class="rp-num">1.50</td><td class="rp-num">0</td><td class="rp-num">2</td><td class="rp-num">1</td><td class="rp-num">0</td><td>老板电器（2）、亿田智能（1）</td></tr>
+<tr><td class="rp-num">111</td><td><strong>体育Ⅱ</strong></td><td class="rp-num"><strong>3</strong></td><td class="rp-num">0.10%</td><td class="rp-num">1</td><td class="rp-num">2</td><td class="rp-num">3.00</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">0</td><td>力盛体育（3）</td></tr>
+<tr><td class="rp-num">112</td><td><strong>出版</strong></td><td class="rp-num"><strong>2</strong></td><td class="rp-num">0.07%</td><td class="rp-num">2</td><td class="rp-num">2</td><td class="rp-num">1.00</td><td class="rp-num">1</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">0</td><td>世纪天鸿（1）、中信出版（1）</td></tr>
+<tr><td class="rp-num">113</td><td><strong>地面兵装Ⅱ</strong></td><td class="rp-num"><strong>2</strong></td><td class="rp-num">0.07%</td><td class="rp-num">2</td><td class="rp-num">2</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">0</td><td class="rp-num">2</td><td class="rp-num">0</td><td>北方导航（1）、国科军工（1）</td></tr>
+<tr><td class="rp-num">114</td><td><strong>汽车服务</strong></td><td class="rp-num"><strong>2</strong></td><td class="rp-num">0.07%</td><td class="rp-num">2</td><td class="rp-num">2</td><td class="rp-num">1.00</td><td class="rp-num">1</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">0</td><td>阿尔特（1）、国机汽车（1）</td></tr>
+<tr><td class="rp-num">115</td><td><strong>照明设备Ⅱ</strong></td><td class="rp-num"><strong>2</strong></td><td class="rp-num">0.07%</td><td class="rp-num">2</td><td class="rp-num">2</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">0</td><td class="rp-num">2</td><td class="rp-num">0</td><td>民爆光电（1）、得邦照明（1）</td></tr>
+<tr><td class="rp-num">116</td><td><strong>航天装备Ⅱ</strong></td><td class="rp-num"><strong>2</strong></td><td class="rp-num">0.07%</td><td class="rp-num">2</td><td class="rp-num">2</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">0</td><td>中国卫星（1）、航天电子（1）</td></tr>
+<tr><td class="rp-num">117</td><td><strong>基础建设</strong></td><td class="rp-num"><strong>2</strong></td><td class="rp-num">0.07%</td><td class="rp-num">1</td><td class="rp-num">2</td><td class="rp-num">2.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">0</td><td>五新智能（2）</td></tr>
+<tr><td class="rp-num">118</td><td><strong>专业连锁Ⅱ</strong></td><td class="rp-num"><strong>1</strong></td><td class="rp-num">0.03%</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">0</td><td class="rp-num">0</td><td>爱婴室（1）</td></tr>
+<tr><td class="rp-num">119</td><td><strong>电视广播Ⅱ</strong></td><td class="rp-num"><strong>1</strong></td><td class="rp-num">0.03%</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">1.00</td><td class="rp-num">1</td><td class="rp-num">0</td><td class="rp-num">0</td><td class="rp-num">0</td><td>歌华有线（1）</td></tr>
+<tr><td class="rp-num">120</td><td><strong>综合Ⅱ</strong></td><td class="rp-num"><strong>1</strong></td><td class="rp-num">0.03%</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">0</td><td class="rp-num">0</td><td>东阳光（1）</td></tr>
+<tr><td class="rp-num">121</td><td><strong>装修装饰Ⅱ</strong></td><td class="rp-num"><strong>1</strong></td><td class="rp-num">0.03%</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">0</td><td class="rp-num">0</td><td>德才股份（1）</td></tr>
+<tr><td class="rp-num">122</td><td><strong>贸易Ⅱ</strong></td><td class="rp-num"><strong>1</strong></td><td class="rp-num">0.03%</td><td class="rp-num">1</td><td class="rp-num">1</td><td class="rp-num">1.00</td><td class="rp-num">0</td><td class="rp-num">1</td><td class="rp-num">0</td><td class="rp-num">0</td><td>苏美达（1）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">* 9 月仅覆盖查询区间内的 9 月 26—30 日实际记录；12 月截至 12 月 24 日，均不是完整自然月。占比以 2,874 篇有行业归属研报为分母。公司列每行业最多展示 3 家。</p>
+    <p class="rp-src">来源：东方财富研报中心 2,881 篇公开个股研报元数据；计算口径见第 02 节。[1][2]</p>
+  </section>
+
+  <section class="rp-section" id="structure">
+    <p class="rp-chapter-no">04 / 头部结构与时序</p>
+    <h2>篇数、覆盖广度与密度给出三种不同信号</h2>
+    <h3>前二十行业：篇数 / 覆盖公司数</h3>
+    <div class="chart-list">
+<div class="chart-row"><div class="chart-label"><span>01</span>半导体</div><div class="chart-track"><div class="chart-bar" style="width:100.00%"></div></div><div class="chart-value">176<small> / 89家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>02</span>通用设备</div><div class="chart-track"><div class="chart-bar" style="width:60.80%"></div></div><div class="chart-value">107<small> / 62家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>03</span>汽车零部件</div><div class="chart-track"><div class="chart-bar" style="width:59.66%"></div></div><div class="chart-value">105<small> / 60家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>04</span>电池</div><div class="chart-track"><div class="chart-bar" style="width:58.52%"></div></div><div class="chart-value">103<small> / 45家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>05</span>自动化设备</div><div class="chart-track"><div class="chart-bar" style="width:44.32%"></div></div><div class="chart-value">78<small> / 34家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>06</span>电网设备</div><div class="chart-track"><div class="chart-bar" style="width:42.05%"></div></div><div class="chart-value">74<small> / 29家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>07</span>医疗器械</div><div class="chart-track"><div class="chart-bar" style="width:41.48%"></div></div><div class="chart-value">73<small> / 43家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>08</span>光伏设备</div><div class="chart-track"><div class="chart-bar" style="width:40.91%"></div></div><div class="chart-value">72<small> / 25家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>09</span>消费电子</div><div class="chart-track"><div class="chart-bar" style="width:37.50%"></div></div><div class="chart-value">66<small> / 30家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>10</span>通信设备</div><div class="chart-track"><div class="chart-bar" style="width:35.23%"></div></div><div class="chart-value">62<small> / 28家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>11</span>煤炭开采</div><div class="chart-track"><div class="chart-bar" style="width:32.95%"></div></div><div class="chart-value">58<small> / 20家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>12</span>化学制药</div><div class="chart-track"><div class="chart-bar" style="width:31.25%"></div></div><div class="chart-value">55<small> / 33家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>13</span>白酒Ⅱ</div><div class="chart-track"><div class="chart-bar" style="width:31.25%"></div></div><div class="chart-value">55<small> / 15家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>14</span>元件</div><div class="chart-track"><div class="chart-bar" style="width:30.68%"></div></div><div class="chart-value">54<small> / 25家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>15</span>工程机械</div><div class="chart-track"><div class="chart-bar" style="width:30.11%"></div></div><div class="chart-value">53<small> / 15家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>16</span>电力</div><div class="chart-track"><div class="chart-bar" style="width:29.55%"></div></div><div class="chart-value">52<small> / 27家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>17</span>证券Ⅱ</div><div class="chart-track"><div class="chart-bar" style="width:28.41%"></div></div><div class="chart-value">50<small> / 21家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>18</span>专用设备</div><div class="chart-track"><div class="chart-bar" style="width:27.27%"></div></div><div class="chart-value">48<small> / 30家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>19</span>化学制品</div><div class="chart-track"><div class="chart-bar" style="width:25.57%"></div></div><div class="chart-value">45<small> / 29家</small></div></div>
+<div class="chart-row"><div class="chart-label"><span>20</span>医疗服务</div><div class="chart-track"><div class="chart-bar" style="width:23.86%"></div></div><div class="chart-value">42<small> / 18家</small></div></div>
+    </div>
+    <div class="rp-grid rp-two" style="margin-top:24px">
+      <div>
+        <h3>广度领先</h3>
+        <p>半导体覆盖 89 家公司，明显高于通用设备的 62 家和汽车零部件的 60 家；前三名均具有较大公司池。医疗器械覆盖 43 家、化学制药覆盖 33 家，亦偏广谱覆盖。</p>
+      </div>
+      <div>
+        <h3>密度领先</h3>
+        <p>前二十中，白酒Ⅱ 3.67 篇/家、工程机械 3.53 篇/家、煤炭开采 2.90 篇/家、光伏设备 2.88 篇/家、电网设备 2.55 篇/家。高密度意味着重点公司被反复研究，不能外推为全行业覆盖。</p>
+      </div>
+    </div>
+    <h3 style="margin-top:26px">月度分布：10—11 月占 88.82%，财报季效应不可忽视</h3>
+    <div class="rp-table-wrap">
+      <table class="compact-table">
+        <thead><tr><th>月份</th><th>实际日期覆盖</th><th class="rp-num">研报篇数</th><th class="rp-num">覆盖行业</th><th class="rp-num">覆盖公司</th><th class="rp-num">覆盖机构</th><th>解释</th></tr></thead>
+        <tbody>
+          <tr><td>2026-09*</td><td>09-26—09-30</td><td class="rp-num">80</td><td class="rp-num">47</td><td class="rp-num">80</td><td class="rp-num">16</td><td>区间尾部，不与完整月直接比较</td></tr>
+          <tr><td>2026-10</td><td>10-01—10-31</td><td class="rp-num">1,257</td><td class="rp-num">117</td><td class="rp-num">763</td><td class="rp-num">28</td><td>三季报披露窗口，完整月</td></tr>
+          <tr><td>2026-11</td><td>11-01—11-30</td><td class="rp-num">1,302</td><td class="rp-num">117</td><td class="rp-num">881</td><td class="rp-num">27</td><td>三季报点评与后续覆盖延续，完整月</td></tr>
+          <tr><td>2026-12*</td><td>12-01—12-24</td><td class="rp-num">242</td><td class="rp-num">75</td><td class="rp-num">215</td><td class="rp-num">20</td><td>截至 24 日，非完整月</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>10 月与 11 月合计 2,559 篇，占全样本 88.82%。半导体在 10 月、11 月和 12 月分别占当月研报 4.30%、6.22%、15.70%；12 月截至 24 日仍有 38 篇，为当月第二名消费电子 12 篇的 3.17 倍，说明其相对关注度在总量回落时仍突出。但这是卖方发布行为，不是需求、订单或利润证据。</p>
+    <p class="rp-src">来源：按接口 publishDate 分月汇总；月份占比的分母为当月全部个股研报。[2]</p>
+  </section>
+
+  <section class="rp-section" id="coverage">
+    <p class="rp-chapter-no">05 / 公司与机构结构</p>
+    <h2>高频公司分散于多条主线，机构来源集中度较高</h2>
+    <h3>研报篇数最多的 20 家公司</h3>
+    <div class="rp-table-wrap">
+      <table class="compact-table">
+        <thead><tr><th class="rp-num">排名</th><th>公司 / 代码</th><th>行业</th><th class="rp-num">研报篇数</th><th class="rp-num">覆盖机构</th><th>最近报告日</th></tr></thead>
+        <tbody>
+<tr><td class="rp-num">1</td><td><strong>贵州茅台</strong><br><span class="rp-note">600519</span></td><td>白酒Ⅱ</td><td class="rp-num">11</td><td class="rp-num">11</td><td>2026-11-19</td></tr>
+<tr><td class="rp-num">2</td><td><strong>宁德时代</strong><br><span class="rp-note">300750</span></td><td>电池</td><td class="rp-num">11</td><td class="rp-num">10</td><td>2026-11-25</td></tr>
+<tr><td class="rp-num">3</td><td><strong>比亚迪</strong><br><span class="rp-note">002594</span></td><td>乘用车</td><td class="rp-num">10</td><td class="rp-num">7</td><td>2026-12-02</td></tr>
+<tr><td class="rp-num">4</td><td><strong>安井食品</strong><br><span class="rp-note">603345</span></td><td>食品加工</td><td class="rp-num">9</td><td class="rp-num">9</td><td>2026-12-17</td></tr>
+<tr><td class="rp-num">5</td><td><strong>杰瑞股份</strong><br><span class="rp-note">002353</span></td><td>专用设备</td><td class="rp-num">9</td><td class="rp-num">8</td><td>2026-12-03</td></tr>
+<tr><td class="rp-num">6</td><td><strong>中际旭创</strong><br><span class="rp-note">300308</span></td><td>通信设备</td><td class="rp-num">9</td><td class="rp-num">8</td><td>2026-11-20</td></tr>
+<tr><td class="rp-num">7</td><td><strong>德业股份</strong><br><span class="rp-note">605117</span></td><td>光伏设备</td><td class="rp-num">9</td><td class="rp-num">6</td><td>2026-12-09</td></tr>
+<tr><td class="rp-num">8</td><td><strong>平高电气</strong><br><span class="rp-note">600312</span></td><td>电网设备</td><td class="rp-num">8</td><td class="rp-num">8</td><td>2026-11-26</td></tr>
+<tr><td class="rp-num">9</td><td><strong>伊利股份</strong><br><span class="rp-note">600887</span></td><td>饮料乳品</td><td class="rp-num">8</td><td class="rp-num">8</td><td>2026-11-23</td></tr>
+<tr><td class="rp-num">10</td><td><strong>海大集团</strong><br><span class="rp-note">002311</span></td><td>饲料</td><td class="rp-num">8</td><td class="rp-num">7</td><td>2026-11-19</td></tr>
+<tr><td class="rp-num">11</td><td><strong>新乳业</strong><br><span class="rp-note">002946</span></td><td>饮料乳品</td><td class="rp-num">8</td><td class="rp-num">7</td><td>2026-11-22</td></tr>
+<tr><td class="rp-num">12</td><td><strong>亿纬锂能</strong><br><span class="rp-note">300014</span></td><td>电池</td><td class="rp-num">8</td><td class="rp-num">7</td><td>2026-12-22</td></tr>
+<tr><td class="rp-num">13</td><td><strong>安克创新</strong><br><span class="rp-note">300866</span></td><td>消费电子</td><td class="rp-num">8</td><td class="rp-num">7</td><td>2026-12-04</td></tr>
+<tr><td class="rp-num">14</td><td><strong>珀莱雅</strong><br><span class="rp-note">603605</span></td><td>化妆品</td><td class="rp-num">8</td><td class="rp-num">7</td><td>2026-11-04</td></tr>
+<tr><td class="rp-num">15</td><td><strong>恺英网络</strong><br><span class="rp-note">002517</span></td><td>游戏Ⅱ</td><td class="rp-num">8</td><td class="rp-num">6</td><td>2026-12-09</td></tr>
+<tr><td class="rp-num">16</td><td><strong>药明康德</strong><br><span class="rp-note">603259</span></td><td>医疗服务</td><td class="rp-num">8</td><td class="rp-num">6</td><td>2026-12-10</td></tr>
+<tr><td class="rp-num">17</td><td><strong>中国巨石</strong><br><span class="rp-note">600176</span></td><td>玻璃玻纤</td><td class="rp-num">8</td><td class="rp-num">5</td><td>2026-11-19</td></tr>
+<tr><td class="rp-num">18</td><td><strong>北方华创</strong><br><span class="rp-note">002371</span></td><td>半导体</td><td class="rp-num">7</td><td class="rp-num">7</td><td>2026-12-04</td></tr>
+<tr><td class="rp-num">19</td><td><strong>三一重工</strong><br><span class="rp-note">600031</span></td><td>工程机械</td><td class="rp-num">7</td><td class="rp-num">7</td><td>2026-11-23</td></tr>
+<tr><td class="rp-num">20</td><td><strong>恒立液压</strong><br><span class="rp-note">601100</span></td><td>工程机械</td><td class="rp-num">7</td><td class="rp-num">7</td><td>2026-11-13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">同一家公司多篇研报可能来自同一机构的连续更新；表中“覆盖机构”用于识别这一差异。高频覆盖不构成个股推荐。</p>
+    <h3 style="margin-top:28px">发布机构前十五</h3>
+    <div class="rp-table-wrap">
+      <table class="compact-table">
+        <thead><tr><th class="rp-num">排名</th><th>机构</th><th class="rp-num">研报篇数</th><th class="rp-num">全样本占比</th></tr></thead>
+        <tbody>
+<tr><td class="rp-num">1</td><td>东吴证券</td><td class="rp-num">487</td><td class="rp-num">16.90%</td></tr>
+<tr><td class="rp-num">2</td><td>开源证券</td><td class="rp-num">326</td><td class="rp-num">11.32%</td></tr>
+<tr><td class="rp-num">3</td><td>国信证券</td><td class="rp-num">296</td><td class="rp-num">10.27%</td></tr>
+<tr><td class="rp-num">4</td><td>国金证券</td><td class="rp-num">284</td><td class="rp-num">9.86%</td></tr>
+<tr><td class="rp-num">5</td><td>华安证券</td><td class="rp-num">240</td><td class="rp-num">8.33%</td></tr>
+<tr><td class="rp-num">6</td><td>国盛证券</td><td class="rp-num">223</td><td class="rp-num">7.74%</td></tr>
+<tr><td class="rp-num">7</td><td>太平洋</td><td class="rp-num">208</td><td class="rp-num">7.22%</td></tr>
+<tr><td class="rp-num">8</td><td>西南证券</td><td class="rp-num">145</td><td class="rp-num">5.03%</td></tr>
+<tr><td class="rp-num">9</td><td>中邮证券</td><td class="rp-num">144</td><td class="rp-num">5.00%</td></tr>
+<tr><td class="rp-num">10</td><td>华鑫证券</td><td class="rp-num">100</td><td class="rp-num">3.47%</td></tr>
+<tr><td class="rp-num">11</td><td>山西证券</td><td class="rp-num">76</td><td class="rp-num">2.64%</td></tr>
+<tr><td class="rp-num">12</td><td>华龙证券</td><td class="rp-num">56</td><td class="rp-num">1.94%</td></tr>
+<tr><td class="rp-num">13</td><td>群益证券</td><td class="rp-num">33</td><td class="rp-num">1.15%</td></tr>
+<tr><td class="rp-num">14</td><td>中银证券</td><td class="rp-num">33</td><td class="rp-num">1.15%</td></tr>
+<tr><td class="rp-num">15</td><td>华金证券</td><td class="rp-num">32</td><td class="rp-num">1.11%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>前 10 家机构合计发布 2,453 篇，占全样本 85.14%；东吴证券单家占 16.90%。因此榜单既反映行业研究关注，也反映公开源中机构覆盖与授权结构。若机构样本发生变化，行业篇数排名可能随之变化。</p>
+    <p class="rp-src">来源：按 stockCode、orgCode 与 infoCode 分组统计。[2]</p>
+  </section>
+
+  <section class="rp-section" id="priorities">
+    <p class="rp-chapter-no">06 / 后续研究优先级与验证</p>
+    <h2>先研究“广泛且持续”，再拆解“高密度但窄覆盖”</h2>
+    <div class="rp-table-wrap">
+      <table>
+        <thead><tr><th>研究顺序</th><th>行业 / 类型</th><th>数据依据</th><th>下一步具体验证</th><th>改变优先级的条件</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rp-tag rp-high">高</span></td><td>半导体</td><td>176 篇、89 家、21 家机构；12 月已 38 篇</td><td>按设备、设计、制造、封测、材料拆分覆盖公司，再用订单、收入与利润验证研报叙事</td><td>后续同口径更新中篇数与覆盖公司同步大幅下滑，或公开源机构结构明显改变</td></tr>
+          <tr><td><span class="rp-tag rp-high">高</span></td><td>通用设备、汽车零部件</td><td>分别 107 / 105 篇，覆盖 62 / 60 家</td><td>区分机器人、工业自动化、传统零部件与智能化主题，避免用行业总量掩盖子行业差异</td><td>覆盖只集中于少数主题，且公司广度不再支持行业级判断</td></tr>
+          <tr><td><span class="rp-tag rp-mid">中高</span></td><td>电池、自动化设备、光伏设备</td><td>103 / 78 / 72 篇；2.29 / 2.29 / 2.88 篇/家</td><td>先去除同一公司连续点评的重复影响，再研究供需、产能、价格与盈利兑现</td><td>高密度仅来自单一事件或少数机构重复发布，新增事实不足</td></tr>
+          <tr><td><span class="rp-tag rp-mid">中</span></td><td>电网设备、通信设备、消费电子</td><td>74 / 62 / 66 篇；覆盖公司 29 / 28 / 30 家</td><td>核验 AI 算力、光互连、电网投资等叙事是否对应真实订单与收入</td><td>订单和收入证据不支持高频叙事，或覆盖密度快速下降</td></tr>
+          <tr><td><span class="rp-tag rp-neutral">观察</span></td><td>白酒Ⅱ、工程机械、煤炭开采</td><td>3.67 / 3.53 / 2.90 篇/家，高密度、较窄公司池</td><td>以公司为单位研究，不把重点龙头的多篇覆盖外推为行业普遍景气</td><td>覆盖公司数量扩张后才升级为行业级研究；否则保持公司研究</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rp-warn" style="margin-top:20px"><p><strong>下一次可复核节点：</strong>2027-01-25 以相同接口、相同查询逻辑滚动抓取三个月数据。重点比较行业篇数、覆盖公司、覆盖机构和篇/家四项，而非只比较篇数。需保留本次 2026-12-25 快照作为基线。</p></div>
+    <p>本篇没有使用股价、成交、资金流、估值或公司财务数据，因此不判断市场涨跌阶段，也不给出个股买卖结论。研究优先级只表示下一步阅读与核验顺序。</p>
+  </section>
+
+  <section class="rp-section" id="limits">
+    <p class="rp-chapter-no">07 / 局限性、来源与免责声明</p>
+    <h2>数量是“研究供给”指标，不是行业景气指标</h2>
+    <div class="rp-grid rp-two">
+      <div>
+        <h3>四项主要局限</h3>
+        <ol>
+          <li><strong>单源覆盖：</strong>“全部”仅限东方财富公开接口可见记录，不代表全市场所有券商、付费平台或未公开研报。</li>
+          <li><strong>报告类型：</strong>主榜仅个股研报，不含独立行业研报、宏观与策略报告，不能解释为全部卖方研究产出。</li>
+          <li><strong>时间偏差：</strong>9 月和 12 月为非完整月；10—11 月受三季报发布节奏影响，不宜直接年化。</li>
+          <li><strong>重复与分类：</strong>同一事件的多机构点评分别计篇；行业以来源字段为准，跨行业主题不会重复计入多个行业。</li>
+        </ol>
+      </div>
+      <div>
+        <h3>适用与不适用范围</h3>
+        <p><strong>适用：</strong>发现卖方研究密集行业、安排后续研究顺序、比较公司覆盖广度与密度。</p>
+        <p><strong>不适用：</strong>直接推断行业盈利上修、资金流入、估值便宜或未来收益。买入/增持占比高也不能消除选择性覆盖与乐观偏差。</p>
+        <p><strong>未获取项：</strong>研报全文观点、盈利预测调整方向、股价与成交、行业基本面指标。上述缺口需另行研究，不能用篇数代替。</p>
+      </div>
+    </div>
+    <h3 style="margin-top:24px">来源与时间戳</h3>
+    <ol class="source-list">
+      <li>[1] <a href="https://data.eastmoney.com/report/stock.jshtml" target="_blank" rel="noopener noreferrer">东方财富研报中心—个股研报</a>，页面用于核对字段、市场与最新记录，访问于 2026-12-25。</li>
+      <li>[2] <a href="https://reportapi.eastmoney.com/report/list?industryCode=*&amp;pageSize=100&amp;industry=*&amp;rating=*&amp;ratingChange=*&amp;beginTime=2026-09-25&amp;endTime=2026-12-25&amp;pageNo=1&amp;fields=&amp;qType=0&amp;orgCode=&amp;code=*&amp;rcode=&amp;p=1&amp;pageNum=1&amp;pageNumber=1" target="_blank" rel="noopener noreferrer">东方财富公开研报列表接口</a>，参数 qType=0、code=*、beginTime=2026-09-25、endTime=2026-12-25；抓取时间 2026-12-25 00:43:40（Asia/Shanghai）。</li>
+      <li>[3] <a href="https://reportapi.eastmoney.com/report/list?industryCode=1036&amp;pageSize=1&amp;industry=*&amp;rating=*&amp;ratingChange=*&amp;beginTime=2026-09-25&amp;endTime=2026-12-25&amp;pageNo=1&amp;fields=&amp;qType=0&amp;orgCode=&amp;code=*&amp;rcode=&amp;p=1&amp;pageNum=1&amp;pageNumber=1" target="_blank" rel="noopener noreferrer">半导体行业独立复核查询</a>，industryCode=1036，返回 hits=176，访问于 2026-12-25。</li>
+    </ol>
+  </section>
+
+  <footer class="rp-foot">
+    <p>数据截至 2026-12-24；公开源查询区间为 2026-09-25—2026-12-25。本文为公开研报元数据的研究记录，不构成投资建议、收益承诺或个股推荐。</p>
+  </footer>
+</main>
+<!-- ↓ 报告导航（通用组件，自动挂载） -->
+<script src="../scripts/report-nav.js" defer></script>
+</body>
+</html>
