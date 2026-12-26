@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-title R2 Ledger Dev
+title QianDuoDuo Dev
 
 set "NODE_EXE=node"
 where node >nul 2>nul

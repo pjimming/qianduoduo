@@ -4,12 +4,8 @@ import { RouterLink, useRoute } from 'vue-router'
 import AppSidebar from '@/components/AppSidebar.vue'
 import BackToTop from '@/components/BackToTop.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
-import ToastBanner from '@/components/ToastBanner.vue'
 
 const route = useRoute()
-const isInvestment = computed(
-  () => route.meta.module === 'investment' || route.name === 'investment-tech-map',
-)
 const showBackToTop = computed(() => route.meta.hideBackToTop !== true)
 const sidebarOpen = ref(false)
 
@@ -33,7 +29,7 @@ watch(
       @click="sidebarOpen = false"
     ></button>
 
-    <div class="app-main" :class="{ 'is-research-main': isInvestment }">
+    <div class="app-main is-research-main">
       <header class="mobile-topbar">
         <button
           class="mobile-menu-button"
@@ -49,26 +45,20 @@ watch(
           <span class="mobile-brand-mark">钱</span>
           <strong>钱多多</strong>
         </RouterLink>
-        <span class="mobile-module">{{ isInvestment ? '投资' : '理财' }}</span>
+        <span class="mobile-module">投资</span>
         <ThemeToggle compact />
       </header>
 
-      <main :class="{ 'research-main': isInvestment }">
+      <main class="research-main">
         <router-view />
       </main>
 
-      <footer v-if="!isInvestment" class="footer">
-        <p>钱多多只做个人记录与计算，不提供代下单或资金操作。R2 理财不保本，过往收益不代表未来表现。</p>
-        <p v-if="route.name === 'r2-screening'" class="footer-meta">公开初筛批次保存在本机独立数据库</p>
-        <p v-else class="footer-meta">数据保存在本机 <code>data/r2_ledger.sqlite</code> · 可随时导出 CSV</p>
-      </footer>
-      <footer v-else class="footer research-footer">
-        <p>投资资料不代表当前行情，不构成投资建议；该模块不进入 R2 收益账本、产品池排序或选品结论。</p>
+      <footer class="footer research-footer">
+        <p>投资资料不代表当前行情，不构成投资建议。</p>
         <p class="footer-meta">每日市场简报 · 主线与强势股 · 交易手册 · 选股 · 股票调研报告 · A股科技图谱 · 资料按原日期归档</p>
       </footer>
     </div>
   </div>
-  <ToastBanner />
   <BackToTop v-if="showBackToTop" />
 </template>
 

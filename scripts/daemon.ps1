@@ -291,7 +291,7 @@ function Run-Supervisor {
   $env:PORT = [string]$Port
   $env:HOST = '127.0.0.1'
   $env:NODE_NO_WARNINGS = '1'
-  $env:R2_STOP_FILE = $ServerStopFile
+  $env:QDD_STOP_FILE = $ServerStopFile
   Write-DaemonLog "supervisor started pid=$PID port=$Port origin=$SupervisorOrigin root=$Root"
 
   $restartDelay = 0
@@ -304,7 +304,7 @@ function Run-Supervisor {
       $startedAt = Get-Date
 
       Write-DaemonLog "starting node=$nodeExe stdout=$stdoutLog"
-      $env:R2_SERVER_PID_FILE = $ServerPidFile
+      $env:QDD_SERVER_PID_FILE = $ServerPidFile
       $previousErrorActionPreference = $ErrorActionPreference
       try {
         # Native stderr is diagnostic output and must not terminate the supervisor.

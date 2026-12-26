@@ -118,34 +118,12 @@ html[data-theme='dark'] body {
     rgba(13, 15, 16, 0.92);
 }
 
-:root[data-theme='dark'] .target-card {
-  background:
-    radial-gradient(circle at 100% 0%, rgba(145, 213, 213, 0.2), transparent 42%),
-    linear-gradient(145deg, #204346 0%, #101f20 100%);
-  box-shadow: 0 24px 54px rgba(16, 39, 40, 0.24);
-}
-
-:root[data-theme='dark'] .target-card :is(
-  .target-status,
-  .target-value-row span,
-  .target-hint,
-  .target-disclaimer
-) {
-  color: #c7dcdf;
-}
-
-:root[data-theme='dark'] .target-track span {
-  background: linear-gradient(90deg, #8ed8d8, #d8c18b);
-}
-
 :root[data-theme='dark'] :is(
   .brand-mark,
   .mobile-brand-mark,
   .nav-group-toggle.is-active .nav-group-icon,
   .sidebar-link.is-active .sidebar-icon,
   .button-primary,
-  .inbox-tabs button.is-active,
-  .rw-button,
   .library-chip.is-active,
   .research-tab.is-active,
   .back-to-top
@@ -163,7 +141,6 @@ html[data-theme='dark'] body {
   .mobile-module,
   .local-pill,
   .button-ghost,
-  .r2-index-link,
   .research-meta span,
   .research-tabs,
   .library-stat,
@@ -177,78 +154,11 @@ html[data-theme='dark'] body {
   background: rgba(var(--card-rgb), 0.78);
 }
 
-:root[data-theme='dark'] .r2-view-switch {
-  background: var(--surface-quiet);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
-}
-
-:root[data-theme='dark'] .r2-view-switch .r2-index-link {
-  border-color: transparent;
-  background: transparent;
-}
-
-:root[data-theme='dark'] .r2-view-switch .r2-index-link:hover {
-  border-color: var(--line);
-  background: var(--card);
-}
-
-:root[data-theme='dark'] .r2-view-switch .r2-index-link[aria-current='true'],
-:root[data-theme='dark'] .r2-view-switch .r2-index-link[aria-current='location'] {
-  border-color: rgba(var(--green-rgb), 0.32);
-  background: var(--card);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
-}
-
-:root[data-theme='dark'] :is(
-  .ledger-table tbody tr:hover,
-  .review-history-row:hover
-) {
-  background: rgba(var(--green-rgb), 0.075);
-}
-
-:root[data-theme='dark'] .icon-button.is-danger:hover {
-  border-color: rgba(255, 143, 128, 0.28);
-  background: var(--surface-danger);
-  color: var(--danger-ink);
-}
-
-:root[data-theme='dark'] a.r2-head-chip:hover {
-  border-color: rgba(240, 197, 123, 0.36);
-  background: var(--surface-warning-strong);
-}
-
 :root[data-theme='dark'] .research-fullscreen-exit:hover {
   background: var(--card);
 }
 
 :root[data-theme='dark'] :is(
-  .panel,
-  .stat-card,
-  .product-module-card,
-  .rw-panel,
-  .rw-quick,
-  .rw-node,
-  .rw-eval-card,
-  .pv-card,
-  .pv-table,
-  .pv-audit,
-  .hr-settings,
-  .hr-candidate-kpi,
-  .hr-candidate-rule,
-  .r2-jump-card,
-  .review-module-card,
-  .inbox-message,
-  .inbox-empty,
-  .income-history,
-  .capture-exceptions,
-  .income-correction,
-  .dt-dialog,
-  .dt-evidence,
-  .dt-revision,
-  .calibration-kpis span,
-  .calibration-errors span,
-  .calibration-record details,
-  .calibration-versions,
   .report-card,
   .library-empty
 ) {
@@ -258,40 +168,7 @@ html[data-theme='dark'] body {
 }
 
 :root[data-theme='dark'] :is(
-  .field input,
-  .field select,
-  .field textarea,
-  .rw-field input,
-  .rw-field select,
-  .rw-field textarea,
-  .rw-case-form input,
-  .rw-case-form select,
-  .rw-case-form textarea,
-  .rw-question textarea,
-  .pv-form input,
-  .pv-form select,
-  .income-product-row input,
-  .income-correction-form input
-) {
-  border-color: var(--line);
-  background: var(--field-bg);
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] :is(input, textarea)::placeholder {
-  color: var(--muted-light);
-  opacity: 1;
-}
-
-:root[data-theme='dark'] :is(
-  .field input:focus,
-  .field select:focus,
-  .field textarea:focus,
-  .rw-field input:focus,
-  .rw-field textarea:focus,
-  .library-search input:focus,
-  .hr-settings-grid .rw-field input:focus,
-  .hr-settings-grid .rw-field textarea:focus
+  .library-search input:focus
 ) {
   border-color: var(--green);
   background: var(--field-bg);
@@ -299,15 +176,6 @@ html[data-theme='dark'] body {
 }
 
 :root[data-theme='dark'] :is(
-  .range-switch,
-  .capital-type-switch,
-  .dialog-head,
-  .dialog-filter-bar,
-  .term-filter,
-  .inbox-tabs,
-  .rw-bucket,
-  .rw-status,
-  .rv-status,
   .report-switcher-trigger,
   .mobile-menu-button,
   .sidebar-close,
@@ -315,128 +183,6 @@ html[data-theme='dark'] body {
 ) {
   border-color: var(--line);
   background: rgba(var(--card-rgb), 0.88);
-}
-
-:root[data-theme='dark'] :is(
-  .dt-head,
-  .dt-close,
-  .dt-summary > span:not(.dt-status),
-  .dt-meta > span,
-  .dt-event-list details,
-  .dt-revision details,
-  .dt-json-grid pre,
-  .dt-empty,
-  .dt-state
-) {
-  border-color: var(--line);
-  background: var(--surface-quiet);
-  color: var(--ink-soft);
-}
-
-:root[data-theme='dark'] .dt-dialog {
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] .dt-head {
-  background: rgba(var(--card-rgb), 0.97);
-}
-
-:root[data-theme='dark'] .dt-state.is-error {
-  border-color: rgba(255, 143, 128, 0.3);
-  background: var(--surface-danger);
-  color: var(--danger-ink);
-}
-
-:root[data-theme='dark'] .dt-status.is-complete {
-  background: var(--surface-info);
-  color: var(--success-ink);
-}
-
-:root[data-theme='dark'] :is(
-  .dt-status.is-partial,
-  .dt-status.is-incomplete
-) {
-  background: var(--surface-warning);
-  color: var(--warning-ink);
-}
-
-:root[data-theme='dark'] :is(
-  .action-badge,
-  .grade-badge,
-  .review-auto-badge,
-  .rw-rating,
-  .rw-status,
-  .pv-card-head > em.is-active
-) {
-  border-color: var(--line);
-  background: var(--green-soft);
-  color: var(--green);
-}
-
-:root[data-theme='dark'] :is(
-  .hr-candidate,
-  .hr-candidate.is-top,
-  .hr-dynamic-threshold
-) {
-  border-color: var(--line);
-  background: var(--card-soft);
-  box-shadow: none;
-}
-
-:root[data-theme='dark'] .hr-candidate.is-top {
-  border-color: rgba(145, 213, 213, 0.26);
-  box-shadow: inset 0 3px 0 rgba(145, 213, 213, 0.62);
-}
-
-:root[data-theme='dark'] :is(
-  .hr-candidate-rule select,
-  .hr-settings-summary span,
-  .hr-settings-grid .rw-field input,
-  .hr-settings-grid .rw-field textarea
-) {
-  border-color: var(--line);
-  background: var(--field-bg);
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] :is(
-  .inbox-hero,
-  .review-period-note,
-  .review-alert.is-ok
-) {
-  border-color: rgba(145, 213, 213, 0.2);
-  background:
-    linear-gradient(125deg, rgba(63, 117, 119, 0.24), transparent 60%),
-    rgba(var(--card-rgb), 0.9);
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] .capital-overview {
-  border-color: rgba(145, 213, 213, 0.2);
-  background:
-    radial-gradient(circle at 95% 5%, rgba(74, 142, 145, 0.16), transparent 38%),
-    linear-gradient(145deg, #204346, #101f20);
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] .capital-uninitialized {
-  border-color: rgba(240, 197, 123, 0.28);
-  background: var(--surface-warning);
-}
-
-:root[data-theme='dark'] .capital-uninitialized p {
-  color: var(--warning-ink);
-}
-
-:root[data-theme='dark'] .product-goal-strip {
-  border-color: var(--line);
-  background:
-    linear-gradient(
-      90deg,
-      rgba(68, 143, 115, 0.14),
-      rgba(var(--card-rgb), 0.82)
-    );
-  color: var(--ink);
 }
 
 :root[data-theme='dark'] .library-crosslink {
@@ -452,342 +198,28 @@ html[data-theme='dark'] body {
 }
 
 :root[data-theme='dark'] :is(
-  .capture-manual,
-  .inbox-message,
-  .inbox-message.is-unread,
-  .capital-metrics > div,
-  .income-history-thumb > a:first-child,
-  .income-product-head,
-  .hr-compare-col.is-current,
-  .hr-compare-col.is-candidate,
-  .review-history-row.is-current,
-  .rw-notification,
-  .rw-job,
-  .rw-draft,
-  .rw-draft-banner,
-  .rw-eval-inline
-) {
-  border-color: var(--line);
-  background: var(--card-soft);
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] :is(
-  .allocation-reasons,
-  .allocation-empty,
-  .hr-gaps span,
-  .income-product-empty,
-  .rw-row-pending
-) {
-  border-color: rgba(232, 189, 113, 0.25);
-  background: var(--surface-warning);
-  color: var(--warning-ink);
-}
-
-:root[data-theme='dark'] .inbox-message.is-unread {
-  background:
-    linear-gradient(90deg, rgba(145, 213, 213, 0.07), transparent 54%),
-    var(--card);
-}
-
-:root[data-theme='dark'] :is(
-  .recent-day-row.is-missing,
-  .record-day.is-missing,
-  .record-day.is-missing:hover
-) {
-  border-color: rgba(255, 143, 128, 0.24);
-  background: var(--surface-danger);
-  color: var(--danger-ink);
-}
-
-:root[data-theme='dark'] :is(
-  .grade-badge.grade-pass,
-  .grade-badge.grade-good,
-  .grade-badge.grade-excellent,
-  .grade-badge.grade-outstanding
-) {
-  border-color: rgba(145, 213, 213, 0.2);
-  background: var(--surface-info);
-  color: var(--success-ink);
-}
-
-:root[data-theme='dark'] :is(
-  .hr-compare-bar,
-  .hr-compare-bar.is-candidate
-) {
-  background: var(--line);
-}
-
-:root[data-theme='dark'] :is(
-  .nav-hero,
-  .nav-formula,
-  .nav-note,
-  .nav-bank,
-  .nav-facts > div,
-  .nav-table-wrap
-) {
-  border-color: var(--line);
-  background-color: var(--card-soft);
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] .nav-hero {
-  background:
-    radial-gradient(circle at 5% 0%, rgba(74, 142, 145, 0.14), transparent 48%),
-    var(--card-soft);
-}
-
-:root[data-theme='dark'] :is(
-  .nav-label,
-  .nav-hero p,
-  .nav-facts span,
-  .nav-formula span,
-  .nav-formula small,
-  .nav-bank span,
-  .nav-note,
-  .nav-components-head span,
-  .nav-components td small
-) {
-  color: var(--muted);
-}
-
-:root[data-theme='dark'] :is(
-  .nav-value,
-  .nav-facts strong,
-  .nav-formula strong,
-  .nav-bank strong,
-  .nav-components-head strong,
-  .nav-components td strong
-) {
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] .nav-status.is-ok {
-  background: var(--surface-info);
-  color: var(--success-ink);
-}
-
-:root[data-theme='dark'] .nav-status.is-warn,
-:root[data-theme='dark'] .nav-bank.is-warn {
-  border-color: rgba(255, 143, 128, 0.26);
-  background: var(--surface-danger);
-  color: var(--danger-ink);
-}
-
-:root[data-theme='dark'] .nav-status.is-note {
-  background: var(--surface-warning);
-  color: var(--warning-ink);
-}
-
-:root[data-theme='dark'] .nav-components th {
-  border-color: var(--line);
-  background: var(--surface-quiet);
-  color: var(--muted);
-}
-
-:root[data-theme='dark'] .nav-components td {
-  border-color: var(--line);
-}
-
-:root[data-theme='dark'] :is(
-  .ledger-table th,
-  .product-table th,
-  .rw-table th,
-  .pv-table th,
-  .calibration-table-block th
-) {
-  border-color: var(--line);
-  background: var(--surface-quiet);
-  color: var(--muted);
-}
-
-:root[data-theme='dark'] :is(
-  .ledger-table td,
-  .product-table td,
-  .rw-table td,
-  .pv-table td,
-  .calibration-table-block td
-) {
-  border-color: var(--line);
-}
-
-:root[data-theme='dark'] :is(
-  .today-notice,
-  .review-alert.is-warn,
-  .action-tag,
-  .action-tag.is-switch,
-  .rw-node.is-overdue,
-  .rw-todo-chip.is-warn,
-  .rw-alert.is-warn,
-  .rw-notification.is-warn,
-  .rw-period-chip,
-  .pv-issue.is-warn,
-  .hr-verdict.is-watch,
-  .hr-candidate-verdict.is-watch,
-  .hr-reminder,
-  .hr-compare-tag.is-watch,
-  .hr-candidate-rule.is-estimated,
-  .quota-badge,
-  .r2-head-chip.is-warn,
-  .report-priority,
-  .inbox-message.is-warn .inbox-severity,
-  .income-history-card.is-conflict .income-history-status,
-  .income-history-card.is-conflict .income-history-notes,
-  .hr-reminder.is-urgent
+  .report-priority
 ) {
   border-color: rgba(232, 189, 113, 0.28);
   background: var(--surface-warning);
   color: var(--warning-ink);
 }
 
-:root[data-theme='dark'] .pv-issue.is-waiting {
-  border-color: var(--line);
-  background: var(--surface-quiet);
-  color: var(--ink-soft);
-}
-
 :root[data-theme='dark'] :is(
-  .grade-badge.grade-fail,
-  .action-tag.is-redeem,
-  .streak-badge.is-warn,
-  .rw-node.is-overdue .rw-node-status,
-  .rw-rating.is-bad,
-  .rw-impact.is-高,
-  .rw-trade-status.is-cancelled,
-  .pv-issue,
-  .hr-verdict.is-replace,
-  .hr-candidate-verdict.is-replace,
-  .hr-candidate-verdict.is-locked,
-  .hr-redemption.is-locked,
-  .income-history-card.is-conflict,
-  .inbox-message.is-urgent .inbox-severity,
-  .report-doc-error,
-  .dashboard-error-state
+  .report-doc-error
 ) {
   border-color: rgba(255, 143, 128, 0.3);
   background: var(--surface-danger);
   color: var(--danger-ink);
 }
 
-:root[data-theme='dark'] .pv-issue.is-missing {
-  border-color: rgba(232, 189, 113, 0.28);
-  background: var(--surface-warning);
-  color: var(--warning-ink);
-}
-
 :root[data-theme='dark'] :is(
-  .review-alert.is-info,
-  .rw-alert.is-info,
-  .rw-inbox-card.is-applied,
-  .rw-eval-inline,
-  .rw-node.is-focus,
-  .rw-node.is-done .rw-node-status,
-  .grade-badge.grade-excellent,
-  .hr-reminder.is-urgent,
-  .hr-compare-tag.is-locked,
-  .hr-compare-col.is-current,
-  .pv-card-head > em.is-redeemed,
-  .income-history-card.is-ignored .income-history-status,
-  .income-history-card.is-conflict .income-history-status
-) {
-  border-color: rgba(145, 213, 213, 0.26);
-  background: var(--surface-info);
-  color: var(--success-ink);
-}
-
-:root[data-theme='dark']
-  .income-history-card.is-product-only
-  .income-history-status {
-  border: 1px solid var(--line);
-  background: var(--surface-quiet);
-  color: var(--ink-soft);
-}
-
-:root[data-theme='dark'] :is(
-  .calibration-kpis span,
-  .calibration-errors span,
-  .calibration-status,
-  .calibration-record details,
-  .calibration-detail pre,
-  .rw-ocr-details pre
-) {
-  border-color: var(--line);
-  background: var(--surface-quiet);
-  color: var(--muted);
-}
-
-:root[data-theme='dark'] :is(
-  .review-history-row.is-selected,
-  .rw-inbox-thumb a
-) {
-  border-color: var(--line);
-  background: var(--green-wash);
-}
-
-:root[data-theme='dark'] .calibration-status.is-hit {
-  background: var(--surface-info);
-  color: var(--success-ink);
-}
-
-:root[data-theme='dark'] :is(
-  .calibration-status.is-miss,
-  .calibration-status.is-invalidated
-) {
-  background: var(--surface-danger);
-  color: var(--danger-ink);
-}
-
-:root[data-theme='dark'] :is(
-  .calibration-status.is-insufficient-data,
-  .calibration-status.is-pending-confirmation,
-  .calibration-status.is-pending
-) {
-  background: var(--surface-warning);
-  color: var(--warning-ink);
-}
-
-:root[data-theme='dark'] :is(
-  .r2-jump-card.is-warn strong,
-  .rw-stat-chip.is-warn,
-  .rw-stat-chip.is-warn strong,
-  .rw-trade-status.is-pending,
-  .capital-event-icon.is-withdraw
+  .report-priority
 ) {
   color: var(--warning-ink);
 }
 
 :root[data-theme='dark'] :is(
-  .pv-card-stats strong.is-negative,
-  .rw-link-button.is-danger,
-  .recent-day-status
-) {
-  color: var(--loss);
-}
-
-:root[data-theme='dark'] :is(
-  .rw-node.is-due .rw-node-status,
-  .rw-node.is-due .rw-node-status em
-) {
-  background: var(--accent-solid);
-  color: var(--on-accent);
-}
-
-:root[data-theme='dark'] :is(
-  .r2-head-chip.is-warn,
-  .report-priority,
-  .hr-reminder,
-  .inbox-message.is-warn .inbox-severity,
-  .hr-gaps span,
-  .rw-node.is-overdue .rw-node-status
-) {
-  color: var(--warning-ink);
-}
-
-:root[data-theme='dark'] :is(
-  .rw-node-status em,
-  .rw-node.is-due .rw-node-status,
-  .rw-node.is-done .rw-node-status,
-  .sidebar-link-badge,
   .button-danger
 ) {
   color: var(--on-accent);
@@ -798,42 +230,10 @@ html[data-theme='dark'] body {
 }
 
 :root[data-theme='dark'] :is(
-  .confirm-backdrop,
   .reader-outline-scrim,
   .sidebar-scrim
 ) {
   background: var(--overlay);
-}
-
-:root[data-theme='dark'] .chart-tooltip {
-  border-color: rgba(200, 220, 211, 0.16);
-  background: rgba(9, 17, 14, 0.96);
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] .chart-tooltip :is(span, small) {
-  color: var(--muted);
-}
-
-:root[data-theme='dark'] .chart-tooltip b {
-  color: var(--ink);
-}
-
-:root[data-theme='dark'] .chart-empty {
-  border-color: var(--line);
-  background:
-    linear-gradient(180deg, rgba(var(--card-rgb), 0.38), rgba(var(--card-rgb), 0.12)),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 47px,
-      rgba(148, 170, 158, 0.07) 48px
-    );
-}
-
-:root[data-theme='dark'] :is(.skeleton-line, .skeleton-card, .skeleton-panel) {
-  background: linear-gradient(90deg, #1a2520 25%, #233029 50%, #1a2520 75%);
-  background-size: 200% 100%;
 }
 
 :root[data-theme='dark'] .body-hit mark,

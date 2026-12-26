@@ -26,8 +26,8 @@ $serverScript = @'
 const fs = require('node:fs');
 const http = require('node:http');
 const mode = process.env.QDD_SMOKE_MODE || 'graceful';
-const pidFile = process.env.R2_SERVER_PID_FILE;
-const stopFile = process.env.R2_STOP_FILE;
+const pidFile = process.env.QDD_SERVER_PID_FILE;
+const stopFile = process.env.QDD_STOP_FILE;
 if (pidFile) fs.writeFileSync(pidFile, String(process.pid), 'ascii');
 console.error('daemon smoke: benign stderr output');
 if (mode === 'crash') {

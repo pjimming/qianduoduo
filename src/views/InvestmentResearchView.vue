@@ -83,7 +83,7 @@ onMounted(() => {
   <section class="library-page">
     <header class="library-head">
       <div class="library-heading">
-        <p class="research-kicker">INVESTMENT LIBRARY · 非 R2 理财产品</p>
+        <p class="research-kicker">INVESTMENT LIBRARY</p>
         <h1>股票调研<span>报告库</span></h1>
         <p class="library-lede">
           个股、产业链与板块研究，按调研日期归档
@@ -230,8 +230,7 @@ onMounted(() => {
     </aside>
 
     <p class="library-footnote">
-      清单生成于 {{ stockReportLibrary.generatedAt }} · 报告内容为公开信息研究整理，不构成投资建议 ·
-      与本机 R2 账本完全隔离
+      清单生成于 {{ stockReportLibrary.generatedAt }} · 报告内容为公开信息研究整理，不构成投资建议
     </p>
   </section>
 </template>

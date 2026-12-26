@@ -6,10 +6,9 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { startServer } = require('../../server/lifecycle');
-const { productCsv } = require('../fixtures');
 
 test('lifecycle starts the app without installing process handlers and stops cleanly', async (t) => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'r2-lifecycle-test-'));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'app-lifecycle-test-'));
   const logger = {
     log() {},
     warn() {},
@@ -25,13 +24,9 @@ test('lifecycle starts the app without installing process handlers and stops cle
   });
 
   runtime = startServer({
-    dbPath: path.join(directory, 'lifecycle.sqlite'),
-    productCsvPath: productCsv,
-    tradeInboxDir: path.join(directory, 'trade-inbox'),
     host: '127.0.0.1',
     port: 0,
     automation: false,
-    maintenance: false,
     installSignalHandlers: false,
     logger,
   });
@@ -52,28 +47,21 @@ test('lifecycle starts the app without installing process handlers and stops cle
       body: '{}',
     },
   );
-  assert.equal(automationRun.status, 200);
-  const automationPayload = await automationRun.json();
-  assert.equal(automationPayload.ok, true);
-  assert.equal(automationPayload.automation.runner.running, false);
-  assert.equal(automationPayload.automation.runner.timedOut, false);
+  assert.equal(automationRun.status, 404);
+  assert.deepEqual(fs.readdirSync(directory), []);
 
   await runtime.stop();
   assert.equal(runtime.server.listening, false);
 });
 
 test('lifecycle observes the supervisor stop marker and shuts down gracefully', async (t) => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'r2-lifecycle-stop-'));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'app-lifecycle-stop-'));
   const stopFile = path.join(directory, 'server.stop');
   const logger = { log() {}, warn() {}, error() {} };
   const runtime = startServer({
-    dbPath: path.join(directory, 'lifecycle.sqlite'),
-    productCsvPath: productCsv,
-    tradeInboxDir: path.join(directory, 'trade-inbox'),
     host: '127.0.0.1',
     port: 0,
     automation: false,
-    maintenance: false,
     installSignalHandlers: false,
     stopFile,
     stopFileExitProcess: false,

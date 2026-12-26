@@ -3,133 +3,29 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
-const { openDatabase } = require('../lib/db');
-const { createDailyBackup, listBackups } = require('../lib/backup');
-const { createServer, resolveProductCsv } = require('../server');
-
-const { productCsv } = require('./fixtures');
-
-function tempDir() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), 'r2-hardening-'));
-}
-
-test('product CSV discovery prefers the newest dated snapshot', () => {
-  const root = tempDir();
-  const dataDir = path.join(root, 'data');
-  fs.mkdirSync(dataDir);
-  fs.writeFileSync(path.join(dataDir, 'cmb_r2_products_2026-09-01.csv'), 'name,code\n');
-  fs.writeFileSync(path.join(dataDir, 'cmb_r2_products_2026-10-18.csv'), 'name,code\n');
-  fs.writeFileSync(path.join(dataDir, 'other.csv'), 'x\n');
-
-  const resolved = resolveProductCsv(root);
-  assert.equal(path.basename(resolved), 'cmb_r2_products_2026-10-18.csv');
-  fs.rmSync(root, { recursive: true, force: true });
-});
-
-test('product CSV discovery prefers the ordinary universe over the selected file', () => {
-  const root = tempDir();
-  const dataDir = path.join(root, 'data');
-  fs.mkdirSync(dataDir);
-  fs.writeFileSync(path.join(dataDir, 'cmb_r2_products_2026-10-20.csv'), 'name,code\n');
-  fs.writeFileSync(path.join(dataDir, 'cmb_r2_universe_2026-10-19.csv'), 'name,code\n');
-
-  const resolved = resolveProductCsv(root);
-  assert.equal(path.basename(resolved), 'cmb_r2_universe_2026-10-19.csv');
-  fs.rmSync(root, { recursive: true, force: true });
-});
-
-test('product CSV discovery uses the combined snapshot only when unopened display is requested', () => {
-  const root = tempDir();
-  const dataDir = path.join(root, 'data');
-  fs.mkdirSync(dataDir);
-  fs.writeFileSync(
-    path.join(dataDir, 'cmb_r2_universe-2026-10-30.csv'),
-    'name,code\n',
-  );
-  fs.writeFileSync(
-    path.join(dataDir, 'cmb_r2_snapshot-2026-10-31.csv'),
-    'name,code\n',
-  );
-
-  assert.equal(
-    path.basename(resolveProductCsv(root)),
-    'cmb_r2_universe-2026-10-30.csv',
-  );
-  assert.equal(
-    path.basename(
-      resolveProductCsv(root, { includeUnopened: true }),
-    ),
-    'cmb_r2_snapshot-2026-10-31.csv',
-  );
-  fs.rmSync(root, { recursive: true, force: true });
-});
-
-test('daily backup creates one snapshot per day and lists it', () => {
-  const directory = tempDir();
-  const repository = openDatabase({
-    dbPath: path.join(directory, 'test.sqlite'),
-    productCsvPath: productCsv,
-    logger: { warn() {} },
-  });
-  const result = createDailyBackup(repository.db, repository.dbPath, {
-    today: '2026-10-18',
-  });
-  assert.equal(result.created, true);
-  assert.ok(fs.existsSync(result.file));
-
-  const again = createDailyBackup(repository.db, repository.dbPath, {
-    today: '2026-10-18',
-  });
-  assert.equal(again.created, false);
-
-  const backups = listBackups(repository.backupDir);
-  assert.equal(backups.length, 1);
-  assert.equal(backups[0].date, '2026-10-18');
-  assert.ok(backups[0].bytes > 0);
-
-  repository.close();
-  fs.rmSync(directory, { recursive: true, force: true });
-});
-
-async function startTestServer(t) {
-  const directory = tempDir();
-  const repository = openDatabase({
-    dbPath: path.join(directory, 'test.sqlite'),
-    productCsvPath: productCsv,
-    logger: { warn() {} },
-  });
-  const server = createServer({ repository });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address();
-  t.after(async () => {
-    await new Promise((resolve) => server.close(resolve));
-    repository.close();
-    fs.rmSync(directory, { recursive: true, force: true });
-  });
-  return `http://127.0.0.1:${port}`;
-}
+const { startTestServer } = require('./helpers/test-context');
 
 test('write API rejects cross-site origins and non-JSON bodies', async (t) => {
-  const base = await startTestServer(t);
+  const { baseUrl: base } = await startTestServer(t, { stockStrengthJob: { rerun: () => ({}) } });
 
-  const crossSite = await fetch(`${base}/api/products/refresh`, {
+  const crossSite = await fetch(`${base}/api/stock-strength/job/run`, {
     method: 'POST',
     headers: { Origin: 'http://evil.example' },
   });
   assert.equal(crossSite.status, 403);
 
-  const sameSite = await fetch(`${base}/api/products/refresh`, {
+  const sameSite = await fetch(`${base}/api/stock-strength/job/run`, {
     method: 'POST',
-    headers: { Origin: base },
+    headers: { Origin: base, 'Content-Type': 'application/json' },
+    body: '{}',
   });
-  assert.equal(sameSite.status, 200);
+  assert.equal(sameSite.status, 202);
 
-  const plainText = await fetch(`${base}/api/records`, {
+  const plainText = await fetch(`${base}/api/stock-strength/job/run`, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ date: '2026-10-18', daily_pnl: 1 }),
+    body: '{}',
   });
   assert.equal(plainText.status, 415);
 });
@@ -141,7 +37,7 @@ test('static responses set cache, compression and HEAD headers', async (t) => {
     t.skip('需要先执行 npm run build');
     return;
   }
-  const base = await startTestServer(t);
+  const { baseUrl: base } = await startTestServer(t, { stockStrengthJob: { rerun: () => ({}) } });
 
   const page = await fetch(`${base}/investment/research`, {
     headers: { 'Accept-Encoding': 'gzip' },

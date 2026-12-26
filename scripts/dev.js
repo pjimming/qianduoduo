@@ -12,7 +12,7 @@ const DEV_PORT = Number(process.env.VITE_DEV_PORT || 5173);
 const BACKEND_HEALTH_URL = `http://${HOST}:${BACKEND_PORT}/api/health`;
 const DEV_URL = `http://${HOST}:${DEV_PORT}`;
 const VITE_BIN = path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js');
-const OPEN_BROWSER = process.env.R2_NO_OPEN !== '1';
+const OPEN_BROWSER = process.env.QDD_NO_OPEN !== '1';
 
 let backendProcess = null;
 let viteProcess = null;

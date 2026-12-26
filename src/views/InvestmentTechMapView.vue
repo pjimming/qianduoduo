@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
   <section class="research-page">
     <header class="research-head">
       <div class="research-heading">
-        <p class="research-kicker">INVESTMENT LIBRARY · 非 R2 理财产品</p>
+        <p class="research-kicker">INVESTMENT LIBRARY</p>
         <h1>A股科技<span>全景图</span></h1>
         <p class="research-lede">
           门类 → 子行业 → 细分方向 → 代表公司

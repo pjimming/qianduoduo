@@ -1,4 +1,4 @@
-import type { ApiErrorPayload } from '@/types/dashboard'
+interface ApiErrorPayload { error?: string }
 
 const baseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 

@@ -1,21 +1,14 @@
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import { initializeTheme } from './composables/useTheme'
 import './styles/tokens.css'
 import './styles/layout.css'
 import './styles/controls.css'
-import './styles/capital.css'
-import './styles/panels.css'
 import './styles/readability.css'
-import './styles/dashboard.css'
-import './styles/review-workspace.css'
 import './styles/research.css'
 import './styles/report.css'
-import './styles/r2-pages.css'
-import './styles/inbox.css'
 import './styles/theme.css'
 
 initializeTheme()
-createApp(App).use(createPinia()).use(router).mount('#app')
+createApp(App).use(router).mount('#app')

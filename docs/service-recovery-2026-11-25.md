@@ -25,4 +25,4 @@
 - 运行证据位于 `run/service-recovery-*.log`、`run/service-recovery-facts-before.json` 和 `run/service-recovery-final.json`。
 - 22:25 正式重启后，Supervisor 17792、Node 10776；`prod:status` Health OK、独立托管正常，host-state 为 started 且无错误，实际进程创建时间自动写入元数据。健康、Dashboard 摘要、消息中心及策略状态四接口均 200，最新 stderr 为 0 字节，无 host.stop。SQLite quick_check=ok；36 条日账、233 条产品收益、20 条决策、2 条账户市值快照和20条银行产品累计记录的数量与内容 SHA256 均与恢复前一致。
 
-本轮未提交 Git；保留开始时已有的股票工作台与 R2 净值补查相关未提交修改。
+本轮未提交 Git；保留开始时已有的股票工作台相关未提交修改。

@@ -63,4 +63,4 @@ npm run prod:status
 - Windows PowerShell 5.1 脚本全部通过语法解析。
 - VBS 契约验证：窗口样式 `0`、PowerShell `-WindowStyle Hidden`、相对脚本路径和退出码返回。
 - 独立托管测试：临时目录、临时端口、临时 Startup 目录和一次性计划任务，覆盖安装/卸载、唯一登录触发、旧快捷方式移出 Startup、已登录启动、旧手工运行时迁移、重复启动、Node 崩溃重启、无周期恢复、停止隔离和显式恢复。
-- 测试不得使用 `data/r2_ledger.sqlite`、正式截图目录、正式端口或正式计划任务名称。
+- 测试不得使用 正式数据目录、正式端口或正式计划任务名称。

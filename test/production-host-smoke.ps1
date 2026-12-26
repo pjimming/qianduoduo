@@ -49,8 +49,8 @@ $serverScript = @'
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const pidFile = process.env.R2_SERVER_PID_FILE;
-const stopFile = process.env.R2_STOP_FILE;
+const pidFile = process.env.QDD_SERVER_PID_FILE;
+const stopFile = process.env.QDD_STOP_FILE;
 const root = process.cwd();
 const countFile = path.join(root, 'run', 'server-starts.txt');
 if (pidFile) fs.writeFileSync(pidFile, String(process.pid), 'ascii');

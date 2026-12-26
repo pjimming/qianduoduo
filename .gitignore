@@ -1,14 +1,4 @@
-data/*.sqlite
-data/*.sqlite-wal
-data/*.sqlite-shm
-data/*.sqlite.holding-monitor.json
-data/*.sqlite.holding-monitor.json.*
-data/backups/
-data/trade-inbox/
-data/income-inbox/
-data/holding-valuation-evidence/
-docs/analysis/td-yield-001-backtest-2026-10-25.json
-docs/analysis/td-yield-001-parameter-decision-2026-10-25.json
+/data/
 node_modules/
 dist/
 .env
@@ -19,8 +9,4 @@ logs/
 src/data/reportDocs/
 src/data/reportSearch.json
 public/research/media/
-
-data/screening-backups/
 .impeccable/review/
-data/r2_screening.enabled
-data/backup/

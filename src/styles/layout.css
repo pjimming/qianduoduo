@@ -82,7 +82,7 @@
 .brand-copy small {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -211,7 +211,7 @@
   overflow: hidden;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   line-height: 1;
   opacity: 0.68;
@@ -222,7 +222,7 @@
 .nav-group-copy small {
   overflow: hidden;
   color: var(--muted);
-  font-size: 9.5px !important;
+  font-size: 12px !important;
   opacity: 0.82;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -257,7 +257,7 @@
 }
 
 .nav-group-items .sidebar-link-copy small {
-  font-size: 10px !important;
+  font-size: 12px !important;
 }
 
 .sidebar-link {
@@ -343,27 +343,9 @@
 .sidebar-link-copy small {
   overflow: hidden;
   color: var(--muted);
-  font-size: 9.5px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.sidebar-link-badge {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  margin-left: auto;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: #a64d3a;
-  color: #fffaf2;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 750;
-  line-height: 1;
 }
 
 .mobile-topbar {
@@ -400,7 +382,7 @@
   border-radius: 999px;
   background: rgba(255, 254, 250, 0.66);
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.06em;
 }
 
