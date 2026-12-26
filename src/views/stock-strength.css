@@ -42,10 +42,28 @@ input::placeholder { color: var(--ink-soft); }
 .brief-layout > div { padding: 16px 20px 18px; }
 .brief .lead { margin-bottom: 12px; font-size: 19px; font-weight: 650; line-height: 1.5; text-wrap: balance; }
 .brief h3 { color: var(--green); font-size: 14px; font-weight: 650; margin: 0 0 3px; }
-.shared-brief { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
-.shared-brief .line { gap: 6px 12px; color: var(--ink-soft); font-size: 13px; }
-.shared-brief .pick { margin-left: auto; font-size: 13px; }
-.shared-brief h3 { margin: 0; }
+.continuity { padding: 14px 20px 12px; border-top: 1px solid var(--line); }
+.continuity .line { justify-content: space-between; margin-bottom: 6px; }
+.continuity .line span, .continuity .basis, .continuity .counts { color: var(--ink-soft); font-size: 12.5px; font-weight: 400; }
+.continuity h3 span { margin-left: 8px; }
+.continuity .interpretation { margin-bottom: 10px; }
+.continuity .counts { display: inline-block; margin-right: 10px; }
+.continuity .basis { margin-top: 7px; }
+.continuity table :is(th, td) { padding: 4px 10px; text-align: right; font-size: 13px; }
+.continuity thead th { padding-block: 0; }
+.continuity table .streaks { text-align: center; padding-inline: 4px; border-left: 1px solid var(--line); }
+.streak-pair { display: grid; grid-template-columns: repeat(2, minmax(66px, 1fr)); align-items: center; }
+.streak-pair > :last-child { border-left: 1px solid var(--line); }
+.continuity .streak-pair .sort { height: 24px; font-size: 12.5px; }
+.continuity .streak-pair .sort[aria-pressed=false] { color: var(--ink-soft); font-weight: 400; }
+.continuity .streak-pair .sort[aria-pressed=false] span::before,
+.continuity .streak-pair .sort[aria-pressed=false] span::after { display: block; }
+.continuity .basis + .basis { margin-top: 0; }
+.continuity table th:first-child { text-align: left; }
+.continuity th[scope=row] { background: transparent; }
+.continuity .pick { height: auto; font-size: 13px; }
+.review-result { margin-top: 8px; }
+.review-result strong { margin-right: 5px; }
 .brief-followup { border-left: 1px solid var(--line); background: var(--card-soft); }
 .review h3 { justify-content: space-between; }
 .review a { text-underline-offset: 3px; text-decoration: underline; }
@@ -125,6 +143,7 @@ tbody tr.chosen { background: var(--green-soft); }
 .stock-overlap b { margin-left: 4px; font-variant-numeric: tabular-nums; }
 .hit small { margin-right: 6px; font-size: 12px; color: var(--green); font-weight: 600; }
 .stocks td { padding-block: 11px; }
+.stocks .drawdown { color: var(--ink); cursor: help; }
 .stocks :is(th,td):nth-child(4) { white-space: normal; min-width: 180px; width: 30%; }
 .stocks td:nth-child(4) { color: var(--ink-soft); }
 .stocks b { font-size: 14px; }

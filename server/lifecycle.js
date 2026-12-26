@@ -20,6 +20,8 @@ const {
   createAutomationRunner,
 } = require('./jobs/automation-runner');
 const { createAutomationScheduler } = require('./jobs/automation-scheduler');
+const { createStockStrengthScheduler } = require('./jobs/stock-strength');
+const { createB1Scheduler } = require('./jobs/b1-snapshots');
 const { createStrategyRepository } = require('./modules/r2-strategy/repository');
 const { createStrategyScheduler } = require('./jobs/r2-strategy-scheduler');
 const { createStrategyRunner } = require('./jobs/r2-strategy-runner');
@@ -148,6 +150,9 @@ function startServer(options = {}) {
     onCycleComplete: () => dashboardQuery.projectDashboard(),
   });
   if (options.automation !== false) scheduler.start();
+  const marketJobsEnabled = options.automation !== false && path.resolve(repository.dbPath) === DEFAULT_DB;
+  const stockStrength = marketJobsEnabled ? createStockStrengthScheduler({ logger }) : null;
+  const b1Snapshots = marketJobsEnabled ? createB1Scheduler({ logger }) : null;
   strategyScheduler = createStrategyScheduler({
     strategy,
     runner: options.strategyRunner || createStrategyRunner({ dbPath: repository.dbPath,
@@ -158,6 +163,7 @@ function startServer(options = {}) {
     onDerived: () => dashboardQuery.projectDashboard(),
   });
   const server = createServer({
+    stockStrengthJob: stockStrength,
     screening,
     repository,
     dashboardQuery,
@@ -171,7 +177,7 @@ function startServer(options = {}) {
 
   function stop({ exitProcess = false, exitCode = 0 } = {}) {
     if (closing) return closing;
-    closing = Promise.allSettled([scheduler.stop(), screening.stop(), strategyScheduler.stop()])
+    closing = Promise.allSettled([scheduler.stop(), screening.stop(), strategyScheduler.stop(), stockStrength?.stop(), b1Snapshots?.stop()])
       .then(() => {
         terminateOcrProcesses();
         return closeServer(server);
@@ -241,6 +247,8 @@ function startServer(options = {}) {
       logger.log?.(`  打开：http://${host}:${actualPort}`);
       logger.log?.(`  数据库：${repository.dbPath}`);
       screening.start();
+      stockStrength?.start();
+        b1Snapshots?.start();
       if (options.automation !== false && options.strategyScheduler !== false) {
         strategyScheduler.start();
       }

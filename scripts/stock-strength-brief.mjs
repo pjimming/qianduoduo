@@ -68,7 +68,7 @@ export function overlapChanges(report, previous) {
   const matched = !!(report.currentCategories || previous?.currentCategories)
   if (!current) return { matched, note: '本期板块分类不完整，无法核对重合名单。' }
   if (report.delta.baseline) return { matched, current: items(current), note: '首期建立重合名单基线，暂无同规则上期。' }
-  if (!previous || previous.date !== report.delta.since || previous.version !== report.version) {
+  if (!snapshot.sameRules(report, previous) || previous.date !== report.delta.since) {
     throw Error('重合名单缺少同规则上期快照')
   }
   const before = snapshot.overlapStocks(previous)
@@ -130,7 +130,7 @@ export function closingBrief(report, previous) {
       { label: '当日表现', text: '入榜股中 ' + up(stocks) + ' 只上涨。后续可对照连续入榜股，区分名单更替和个股涨跌。' },
     ] }
   }
-  if (!previous || previous.date !== delta.since || previous.version !== report.version) {
+  if (!snapshot.sameRules(report, previous) || previous.date !== delta.since) {
     throw Error('收盘简报缺少同规则上期快照')
   }
   const prior = new Map(previous.stocks.map(s => [s.code, s]))
@@ -213,10 +213,16 @@ export async function saveBrief(directory, today, input) {
   if (!snapshot.validDate(prior) || prior >= today || input.reviewDate !== prior) throw Error('上个交易日日期不符')
   if (!input.watch || input.sections[0].label !== '今日判断') throw Error('缺少今日判断或下个交易日验证点')
   const review = await buildReview(directory, prior, input)
-  if (!line(input.overlapAnalysis)) throw Error('缺少行业与概念重合股分析')
-  const overlap = compactOverlap(await readOverlap(directory, today), input.overlapAnalysis)
+  const { continuity } = input
+  if (continuity !== undefined && !snapshot.validContinuity(continuity, report.boards)) {
+    throw Error('主线持续性须覆盖全部当日入榜板块且不得重复，并提供分析')
+  }
+  if (!continuity && !line(input.overlapAnalysis)) throw Error('缺少行业与概念重合股分析')
+  // Keep the original overlap data available to older readers and the independent filter.
+  const overlap = compactOverlap(await readOverlap(directory, today),
+    continuity ? '按股票代码去重，行业与概念可跨周期入选。' : input.overlapAnalysis)
   const brief = { date: today, headline: input.headline, sections: input.sections.map(({ label, text }) => ({ label, text })),
-    review, watch: input.watch, overlap }
+    review, watch: input.watch, overlap, ...(continuity && { continuity }) }
   if (JSON.stringify(report.closingBrief) === JSON.stringify(brief)) return brief
   report.closingBrief = brief
   if (!snapshot.validSnapshot(report, today)) throw Error('收盘解读校验失败')

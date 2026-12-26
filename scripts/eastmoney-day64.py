@@ -11,7 +11,7 @@ import sys
 HEADERS = {'sh': {0x10102, 0x10103}, 'sz': {0x50, 13, 6, 8, 7}, 'bk': {0x2d5a63}}
 
 
-def decode(data, market, day):
+def decode(data, market, day, opens=None):
     if data[:6] != bytes.fromhex('015d00400000'):
         raise ValueError('unsupported day64 header')
     decoder = lzma.LZMADecompressor(format=lzma.FORMAT_RAW, filters=[
@@ -96,6 +96,8 @@ def decode(data, market, day):
         # V43 stores prices as single-precision floats.
         prices = struct.unpack('<fff', struct.pack('<fff', close/scale, hi/scale, lo/scale))
         result[code] = [*(round(p, 2) for p in prices), vol, amount]
+        if opens is not None:
+            opens[code] = round(struct.unpack('<f', struct.pack('<f', op/scale))[0], 2)
     tail = stream.read()
     if len(tail) > 31 or '1' in tail:
         raise ValueError(('tail', len(tail)))
@@ -105,12 +107,13 @@ def decode(data, market, day):
 if __name__ == '__main__':
     request = json.load(sys.stdin)
     bars = {}
+    opens = {} if request.get('includeOpen') else None
     for market in ('bk', 'sh', 'sz'):
         try:
-            group = decode(base64.b64decode(request[market], validate=True), market, request['day'])
+            group = decode(base64.b64decode(request[market], validate=True), market, request['day'], opens)
         except (ValueError, lzma.LZMAError, struct.error) as error:
             sys.exit(f'{market} day64: {error}')
         if bars.keys() & group.keys():
             sys.exit('duplicate codes')
         bars.update(group)
-    json.dump(bars, sys.stdout, separators=(',', ':'))
+    json.dump(bars if opens is None else {'bars': bars, 'opens': opens}, sys.stdout, separators=(',', ':'))

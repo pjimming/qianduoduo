@@ -1,5 +1,5 @@
 import { briefFixtureService, marketBriefSmoke } from './e2e-market-briefs.mjs'
-import { stockStrengthFixture, stockStrengthSmoke } from './e2e-stock-strength.mjs'
+import { stockStrengthFixture, stockStrengthSmoke, stockJobFixture } from './e2e-stock-strength.mjs'
 /**
  * 端到端冒烟：用本机 Chrome/Edge 验证
  * - 报告库 → 正文检索 → 报告直达（无 iframe）
@@ -424,7 +424,8 @@ async function main() {
     repository: screeningStore, enabled: true, schedule: false, collector: async () => screeningFixture,
     clock: () => new Date('2026-11-07T04:26:00Z'),
   })
-  const server = createServer({ repository, screening, marketBriefs: briefFixtureService, stockStrength: stockStrengthFixture })
+  const server = createServer({ repository, screening, marketBriefs: briefFixtureService,
+    stockStrength: stockStrengthFixture, stockStrengthJob: stockJobFixture() })
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
   const base = `http://127.0.0.1:${server.address().port}`
   const browser = await chromium.launch({ executablePath, headless: true })

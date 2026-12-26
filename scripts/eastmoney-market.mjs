@@ -37,8 +37,8 @@ export async function downloadArchive(market, day, request = fetch) {
   }
 }
 
-export function decodeArchives(day, files) {
-  const input = { day: Number(day) }
+export function decodeArchives(day, files, includeOpen = false) {
+  const input = { day: Number(day), includeOpen }
   for (const market of markets) input[market] = files[market].toString('base64')
   const result = spawnSync(python, ['-I', decoder], {
     input: JSON.stringify(input), encoding: 'utf8', timeout: 20000, maxBuffer: 4 * 1024 * 1024, windowsHide: true
@@ -78,16 +78,17 @@ async function loadDay(date, current, root, directory, download) {
       files[market] = local ? await readFile(join(root, 'ClosedDownload/day64', market, day + '.dat'))
         : await download(market, day)
     }
-    const bars = decodeArchives(day, files)
+    const { bars, opens } = decodeArchives(day, files, true)
     if (!validBars(bars)) throw Error(date + ' 行情记录缺失或异常')
-    return bars
+    return { bars, opens }
   }
   // A stale or partial historical client archive can be fetched again. Always
   // request the current session from the feed, even when a cache entry exists.
-  const bars = current ? await read(false) : await read(true).catch(() => read(false))
+  const { bars, opens } = current ? await read(false) : await read(true).catch(() => read(false))
   const temp = file + '.' + process.pid + '.tmp'
   try {
-    await writeFile(temp, JSON.stringify({ date, bars }))
+    // 保持原有五字段行情兼容，额外保存开盘价供本地 K 线使用。
+    await writeFile(temp, JSON.stringify({ date, bars, opens }))
     await rename(temp, file)
   } finally {
     await rm(temp, { force: true })

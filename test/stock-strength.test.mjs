@@ -1,9 +1,29 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { highWindow } from '../lib/stock-strength-snapshot.js'
 import { rankWithHistory } from '../scripts/stock-strength.mjs'
 import { boardQuotes, closingBrief, compare, eligibleBoard, hotRanking, parseShares, popularTags, rankedBoards, scan, shortlist, tradingDate } from '../scripts/stock-strength.mjs'
 
 const date = '2026-12-18'
+
+test('20-session drawdown includes today, uses the intraday high and rejects gaps and price mismatches', () => {
+  const days = Array.from({ length: 21 }, (_, i) => new Date(Date.UTC(2026, 10, 28 + i)).toISOString().slice(0, 10))
+  const sessions = days.slice(-20)
+  const bars = days.map((date, i) => ({ date, high: i === 0 ? 99 : i === 1 ? 15 : 12, close: 10 }))
+  const stock = { date, price: 10 }
+  const result = () => highWindow(stock, bars, sessions)
+  assert.deepEqual(result(), { high20: 15, high20Date: sessions[0], drawdown20: -33.33 })
+  bars.at(-1).high = 15
+  assert.equal(result().high20Date, date)
+  stock.price = bars.at(-1).close = 15
+  assert.equal(result().drawdown20, 0)
+  stock.price = 14
+  assert.equal(result().drawdown20, null)
+  stock.price = 15
+  bars.splice(5, 1)
+  assert.equal(result().drawdown20, null)
+  assert.equal(highWindow(stock, bars.slice(1), sessions).high20, null)
+})
 
 test('market file uses the 5 and 20 session windows and only A shares', () => {
   const start = 48 + 20000 * 516
@@ -53,17 +73,21 @@ test('only an explicit trading day runs, with no scheduled fallback to Friday', 
   await assert.rejects(tradingDate('2026-12-22', false, calendar), /日历/)
 })
 
-test('rank windows independently, including small and overlapping boards', () => {
+const tenMembers = Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(6, '0'))
+test('skip boards below ten distinct A shares and fill both windows independently', () => {
   const boards = Array.from({ length: 6 }, (_, i) => ({
-    date, code: 'BK100' + i, members: ['000001'], r1: 0, r5: -i, r20: i,
+    date, code: 'BK100' + i, members: tenMembers, r1: 0, r5: -i, r20: i,
   }))
   assert.ok(eligibleBoard(boards[0], date))
   assert.ok(!eligibleBoard(boards[0], '2026-12-17'))
-  const ranked = rankedBoards(boards)
+  const small = { ...boards[0], code: 'BK2000', r5: 100, r20: 100, members: tenMembers.slice(1) }
+  const duplicate = { ...small, code: 'BK2001', members: [...small.members, '000002', '900001'] }
+  const ranked = rankedBoards([small, duplicate, ...boards])
+  assert.deepEqual(ranked.map(b => b.code), boards.map(b => b.code))
   assert.equal(ranked.length, 6)
   assert.deepEqual(ranked.map(b => b.rank5), [1,2,3,4,5,undefined])
   assert.deepEqual(ranked.map(b => b.rank20), [undefined,5,4,3,2,1])
-  assert.throws(() => rankedBoards(boards.slice(0, 4)), /不足/)
+  assert.throws(() => rankedBoards([small, ...boards.slice(0, 4)]), /不足/)
 })
 
 test('take each window top 20, deduplicate and keep all qualifying board links', () => {
@@ -97,9 +121,9 @@ test('hot ranking requires 100 distinct stocks in order with a post-close respon
 
 test('hot list does not restrict membership, single-window results and negative returns survive', async () => {
   const boards = Array.from({ length: 5 }, (_, i) => ({
-    date, code: 'BK100' + i, name: '板块' + i, members: ['000001','000002'], r1: 0, r5: 50, r20: 60, cashRatio: 1
+    date, code: 'BK100' + i, name: '板块' + i, members: tenMembers, r1: 0, r5: 50, r20: 60, cashRatio: 1
   }))
-  const data = { boards, daily: () => [{ date, close: 1, vol: 1 }] }
+  const data = { boards, daily: ({ code }) => [{ date, close: 1, vol: Number(code) <= 2 ? 1 : 0 }] }
   const readHot = () => hotRanking(date, fetchHot())
   const sample = { date, code: '000001', name: '*ST样本', price: 1, r1: -2, r5: -4, r20: null }
   const readShares = async () => [sample, { ...sample, code: '000002', r5: null, r20: -8 }]
@@ -113,6 +137,16 @@ test('hot list does not restrict membership, single-window results and negative 
   const { validSnapshot } = (await import('../lib/stock-strength-snapshot.js')).default
   report.delta = compare(report)
   assert.ok(validSnapshot(report, date))
+  assert.equal(report.stocks[0].drawdown20, null)
+  assert.ok(!validSnapshot({ ...report, stocks: report.stocks.map(s => ({ ...s, drawdown20: -10 })) }, date))
+  assert.equal(report.minBoardMembers, 10)
+  assert.equal(report.boards[0].trading, 2)
+  const prior = { ...report, date: '2026-12-17' }
+  assert.equal(compare(report, prior).since, prior.date)
+  assert.deepEqual(compare(report, { ...prior, minBoardMembers: undefined }), { baseline: true })
+  const small = { ...report, boards: report.boards.map(b => ({ ...b, size: 9 })) }
+  assert.ok(!validSnapshot(small, date))
+  assert.ok(validSnapshot({ ...small, minBoardMembers: undefined }, date))
   assert.equal(closingBrief(report), undefined)
   assert.ok(!validSnapshot({ ...report, closingBrief: { date: '2026-12-22' } }, date))
   assert.ok(!validSnapshot({ ...report, hot: null }, date))
@@ -240,10 +274,10 @@ test('interpretation only updates the current brief, with a backup and idempoten
   await assert.rejects(saveBrief(dir, day, { ...input, overlapAnalysis: ' ' }), /重合股分析/)
   const result = await saveBrief(dir, day, input)
   const { validSnapshot } = (await import('../lib/stock-strength-snapshot.js')).default
-  const evidence = { code: '600001', board: 'BK1001', days: 5, rank: null, reason: '无有效排名' }
-  assert.ok(validSnapshot({ ...report, outsideRanks: [evidence] }, day))
-  assert.ok(!validSnapshot({ ...report, outsideRanks: [evidence, evidence] }, day))
-  assert.ok(!validSnapshot({ ...report, outsideRanks: [{ ...evidence, rank: 21, reason: undefined }] }, day))
+  const outside = { code: '600001', board: 'BK1001', days: 5, rank: null, reason: '无有效排名' }
+  assert.ok(validSnapshot({ ...report, outsideRanks: [outside] }, day))
+  assert.ok(!validSnapshot({ ...report, outsideRanks: [outside, outside] }, day))
+  assert.ok(!validSnapshot({ ...report, outsideRanks: [{ ...outside, rank: 21, reason: undefined }] }, day))
   assert.deepEqual(result.overlap.current, [])
   assert.equal(result.headline, input.headline)
   assert.deepEqual(await saveBrief(dir, day, input), result)
@@ -273,6 +307,38 @@ test('interpretation only updates the current brief, with a backup and idempoten
   assert.deepEqual(review.items.map(i => i.status), ['已验证', '需修正', '待验证'])
   assert.equal(review.judgment, input.sections[0].text)
   assert.deepEqual(review.items.map(i => i.point), input.watch)
+  assert.deepEqual(JSON.parse(await readFile(file)).closingBrief, result)
+
+  const { prepareAnalysis, publishAnalysis, boardMetrics } = await import('../server/modules/stock-strength/analysis.mjs')
+  const evidence = JSON.parse(JSON.stringify(await prepareAnalysis(dir, tomorrow)))
+  assert.deepEqual(evidence.review.watch, input.watch)
+  const prose = { date: tomorrow, headline: '尚难判断', judgment: '成交样本有限。', overlapAnalysis: '无重合股。',
+    results: review.items.map(({ point, ...item }) => item), conclusion: '上期部分成立。', watch: '明日观察上涨是否过半。' }
+  await assert.rejects(publishAnalysis(dir, tomorrow, { ...evidence, stockCount: 50 }, prose), /依据/)
+  await assert.rejects(publishAnalysis(dir, tomorrow, evidence, { ...prose, results: [] }), /不完整/)
+  await publishAnalysis(dir, tomorrow, evidence, prose)
+  const published = JSON.parse(await readFile(join(dir, tomorrow + '.json')))
+  assert.deepEqual(published.closingBrief.review.items, review.items)
+  assert.deepEqual(published.closingBrief.watch, [prose.watch])
+  assert.deepEqual({ ...published, closingBrief: next.closingBrief }, next)
+  const metrics = await boardMetrics(evidence)
+  assert.deepEqual(metrics[0], { code: 'BK1001', name: '板块1', cashRatio: 1, priorFour: 1 })
+  const pair = { boards: ['BK1001', 'BK1002'], analysis: '历史两板块解读。' }
+  assert.ok(validSnapshot({ ...published, closingBrief: { ...published.closingBrief, continuity: pair } }, tomorrow))
+  const continuity = { analysis: '各板块成交额均持平。' }
+  const codes = next.boards.map(b => b.code)
+  const revised = { ...prose, overlapAnalysis: undefined, continuity }
+  await assert.rejects(publishAnalysis(dir, tomorrow, evidence, { ...revised, continuity: pair }), /全部/)
+  for (const invalid of [null, { ...continuity, boards: codes, analysis: '  ' },
+    { ...continuity, boards: codes.slice(1) }, { ...continuity, boards: codes.with(1, codes[0]) },
+    { ...continuity, boards: codes.with(0, 'BK9999') }, { ...continuity, boards: codes, r1: 5 }]) {
+    await assert.rejects(publishAnalysis(dir, tomorrow, evidence, { ...revised, continuity: invalid }), /主线持续性/)
+    assert.equal(validSnapshot({ ...next, closingBrief: { ...published.closingBrief, continuity: invalid } }, tomorrow), false)
+  }
+  await publishAnalysis(dir, tomorrow, evidence, revised)
+  const updated = JSON.parse(await readFile(join(dir, tomorrow + '.json')))
+  assert.deepEqual(updated.closingBrief.continuity, { ...continuity, boards: codes })
+  assert.deepEqual({ ...updated, closingBrief: next.closingBrief }, next)
   assert.deepEqual(JSON.parse(await readFile(file)).closingBrief, result)
 })
 

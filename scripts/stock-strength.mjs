@@ -3,7 +3,8 @@ import { copyFile, constants, mkdir, readFile, readdir, rename, stat, writeFile 
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
-import { closingBrief } from './stock-strength-brief.mjs'
+import { closingBrief, compactOverlap, overlapChanges } from './stock-strength-brief.mjs'
+import { createStockStrengthService } from '../server/modules/stock-strength/service.js'
 export { closingBrief }
 import snapshot from '../lib/stock-strength-snapshot.js'
 import { dailyHistory } from './eastmoney-market.mjs'
@@ -169,7 +170,7 @@ export async function downloadedMarket(date) {
     const boards = await localBoards(date, history)
     const daily = row => history(row.code)
     const coverage = checkDownloadedShares(date, boards, daily)
-    return { boards, daily, coverage, previousSession: sessions.at(-2) }
+    return { boards, daily, coverage, previousSession: sessions.at(-2), sessions20: sessions.slice(-20) }
   } catch (error) {
     throw Error('东方财富盘后数据更新或校验失败。' + error.message)
   }
@@ -239,9 +240,12 @@ async function shares(codes, cache, date) {
 
 export function rankedBoards(all) {
   const selected = new Map()
+  // Check coverage on the full feed first. Rank only by distinct A-share membership,
+  // independent of suspensions and the number of quotes with a 20-day history.
+  const eligible = all.filter(b => new Set(b.members.filter(isShare)).size >= snapshot.minBoardMembers)
   for (const key of windows) {
-    const leaders = top(all.filter(b => Number.isFinite(b[key])), key).slice(0, 5)
-    if (leaders.length !== 5) throw Error('可核实板块不足5个')
+    const leaders = top(eligible.filter(b => Number.isFinite(b[key])), key).slice(0, 5)
+    if (leaders.length !== 5) throw Error(key.slice(1) + '日成分股达标的可核实板块不足5个')
     leaders.forEach((b, i) => {
       if (!selected.has(b.code)) selected.set(b.code, { ...b })
       selected.get(b.code)['rank' + key.slice(1)] = i + 1
@@ -283,7 +287,7 @@ export function rankWithHistory(boards, previous) {
 }
 
 export function compare(now, prior) {
-  if (!prior || prior.version !== now.version) return { baseline: true }
+  if (!snapshot.sameRules(now, prior)) return { baseline: true }
   const result = { since: prior.date }
   for (const key of ['boards', 'stocks']) {
     const a = counts(now[key])
@@ -313,13 +317,17 @@ export async function scan(date, downloaded, readHot = hotRanking, readShares = 
     b.available = windows.map(k => b.live.filter(s => Number.isFinite(s[k])).length)
     if (!b.live.length) throw Error('无可核实成分行情 ' + b.code)
   }
-  const { stocks, outsideRanks } = rankWithHistory(selected, previous)
+  const rules = { version: 2, minBoardMembers: snapshot.minBoardMembers }
+  const { stocks, outsideRanks } = rankWithHistory(selected, snapshot.sameRules(rules, previous) ? previous : undefined)
+  for (const stock of stocks) {
+    Object.assign(stock, snapshot.highWindow(stock, downloaded.daily(stock), downloaded.sessions20))
+  }
   const boards = selected.map(({ members, live, ...b }) => ({
     ...b, size: members.length, trading: live.length, up: live.filter(x => x.r1 > 0).length,
     strong: stocks.filter(x => x.hits.some(h => h.board === b.code)).length
   }))
   const checked = new Set(selected.flatMap(b => counts(b.live))).size
-  return { version: 2, date, hot, boards, stocks, outsideRanks, checked, source: '同花顺日榜、东方财富盘后行情、腾讯行情' }
+  return { ...rules, date, hot, boards, stocks, outsideRanks, checked, source: '同花顺日榜、东方财富盘后行情、腾讯行情' }
 }
 
 export function summary(report) {
@@ -327,11 +335,8 @@ export function summary(report) {
   const lines = [date + '｜主线板块 ' + boards.length + ' 个，强势股 ' + stocks.length + ' 只']
   if (brief) {
     lines.push(brief.headline, brief.sections[0].text)
-    const { overlap, review, watch } = brief
-    if (overlap) {
-      const counts = overlap.note ?? ('新增 ' + overlap.added.length + '，持续 ' + overlap.kept.length + '，退出 ' + overlap.removed.length)
-      lines.push('行业与概念重合股｜' + counts + '。' + overlap.analysis)
-    }
+    const { continuity, review, watch } = brief
+    if (continuity) lines.push('主线持续性｜' + continuity.analysis)
     if (review) lines.push('上期复盘｜' + (review.note ?? review.conclusion))
     if (watch) lines.push('下期观察｜' + watch[0])
   }
@@ -362,7 +367,7 @@ async function main() {
   const files = (await readdir(output)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
   const read = async path => JSON.parse(await readFile(path, 'utf8'))
   const existing = files.includes(date + '.json') && await read(file)
-  const reuse = existing?.version === 2
+  const reuse = existing?.version === 2 && existing.minBoardMembers === snapshot.minBoardMembers
   if (reuse && !snapshot.validSnapshot(existing, date)) throw Error('排名快照校验未通过')
   if (reuse && existing.closingBrief?.review) {
     if (existing.closingBrief.review.date !== downloaded.previousSession) throw Error('复盘日期与交易日历不符')
@@ -377,12 +382,16 @@ async function main() {
   report.closingBrief ??= closingBrief(report, previous)
   if (report.closingBrief) {
     report.closingBrief.review = { date: downloaded.previousSession, items: [], note: '等待核对上个交易日的判断。' }
+    const priorReport = report.delta.baseline ? undefined : await createStockStrengthService(output).daily(prior)
+    const overlap = overlapChanges(report, priorReport)
+    report.closingBrief.overlap = compactOverlap(overlap, overlap.note ??
+      ('持续入选的' + overlap.kept.length + '只中，上涨家数由' + overlap.priorUp + '变为' + overlap.currentUp + '。'))
   }
   if (!snapshot.validSnapshot(report, date)) throw Error('收盘简报校验未通过')
   if (preview) return console.log(summary(report))
   if (existing && !reuse) {
     await mkdir(join(output, 'legacy'), { recursive: true })
-    await copyFile(file, join(output, 'legacy', date + '.json'), constants.COPYFILE_EXCL)
+    await copyFile(file, join(output, 'legacy', date + '.before-members-' + Date.now() + '.json'), constants.COPYFILE_EXCL)
   }
   const temp = file + '.' + process.pid + '.tmp'
   await writeFile(temp, JSON.stringify(report, null, 2) + '\n')

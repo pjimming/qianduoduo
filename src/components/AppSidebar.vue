@@ -158,6 +158,40 @@ watch(
           </RouterLink>
           <RouterLink
             class="sidebar-link"
+            to="/investment/trading-manual"
+            active-class="is-active"
+            @click="closeMenu"
+          >
+            <span class="sidebar-icon">
+              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 5Q6 3 2 4v12q4-1 8 1 4-2 8-1V4q-4-1-8 1v12"></path>
+                <path d="M5 8h2m-2 3h2m6-3h2m-2 3h2"></path>
+              </svg>
+            </span>
+            <span class="sidebar-link-copy">
+              <strong>交易手册</strong>
+              <small>交易规则 · 仓位管理</small>
+            </span>
+          </RouterLink>
+          <RouterLink
+            class="sidebar-link"
+            to="/investment/scoring"
+            active-class="is-active"
+            @click="closeMenu"
+          >
+            <span class="sidebar-icon">
+              <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="3.5" y="2" width="13" height="16" rx="2"></rect>
+                <path d="M6.5 6h7M6.5 10H7m3 0h.5m3 0h.1M6.5 14H7m3 0h.5m3 0h.1"></path>
+              </svg>
+            </span>
+            <span class="sidebar-link-copy">
+              <strong>选股</strong>
+              <small>B1 快照 · 形态评分</small>
+            </span>
+          </RouterLink>
+          <RouterLink
+            class="sidebar-link"
             to="/investment/tech-map"
             active-class="is-active"
             @click="closeMenu"

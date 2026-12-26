@@ -2,33 +2,35 @@
 import { computed, nextTick, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { apiRequest } from '@/api/client'
+import StockStrengthJob from './StockStrengthJob.vue'
 
 type Quote = { name: string; code: string; r1: number; r5: number | null; r20: number | null }
 type Category = '行业' | '概念' | '未分类'
+type Streak = { days: number; since: string; partial: boolean }
 type Board = Quote & {
+  streak5?: Streak | null; streak20?: Streak | null
   category?: '行业' | '概念'
   rank5?: number; rank20?: number; cashRatio: number
   up: number; trading: number; size: number; strong: number
 }
-type Stock = Quote & { price: number; hits: { board: string; name: string; days: 5 | 20; rank: number }[] }
+type Stock = Quote & {
+  price: number; high20?: number | null; high20Date?: string | null; drawdown20?: number | null
+  hits: { board: string; name: string; days: 5 | 20; rank: number }[]
+}
 type Hot = { rank: number; name: string; code: string; tags: string[] }
 type Change = { added: string[]; removed: string[] }
-type Member = { name: string; code: string }
-type ExitedMember = Member & { stillListed: boolean }
-type OverlapBrief = { analysis: string; matched: boolean } & (
-  { note: string; current?: Member[] } |
-  { since: string; added: Member[]; kept: Member[]; removed: ExitedMember[]; priorUp: number; currentUp: number }
-)
+type Continuity = { boards: string[]; analysis: string }
 type Review = {
   date: string; note?: string; judgment?: string; conclusion?: string
   items: { point: string; status: string; evidence: string; revision?: string }[]
 }
 type Snapshot = {
+  minBoardMembers?: number
   focusCodes?: string[] | null
   currentCategories?: boolean
   closingBrief?: {
     date: string; headline: string; sections: { label: string; text: string }[]
-    review?: Review; watch?: string[]; overlap?: OverlapBrief
+    review?: Review; watch?: string[]; continuity?: Continuity
   }
   hot?: { asOf: string; list: Hot[] }
   date: string; source: string; checked: number; boards: Board[]; stocks: Stock[]
@@ -42,18 +44,36 @@ const focusOnly = ref(false)
 const focusCodes = computed(() => new Set(report.value?.focusCodes))
 const brief = computed(() => report.value?.closingBrief)
 const review = computed(() => brief.value?.review)
-const sharedBrief = computed(() => brief.value?.overlap)
-// Summarize older, detailed comparisons without editing the archived snapshot.
-const overlapText = computed(() => {
-  const data = sharedBrief.value
-  if (!data || 'note' in data || brief.value?.sections.length === 1) return data?.analysis
-  const changes = [
-    data.added.length === 1 && data.added[0].name + '新进',
-    data.removed.length === 1 && data.removed[0].name + '退出重合名单' + (data.removed[0].stillListed ? '，仍在总榜' : ''),
-  ].filter(Boolean)
-  const breadth = data.kept.length ? '持续入选股中，上期 ' + data.priorUp + ' 只上涨，本期 ' + data.currentUp + ' 只上涨。' : ''
-  return (changes.length ? changes.join('，') + '。' : '') + breadth
-})
+const continuity = computed(() => brief.value?.continuity)
+const comparisonColumns = [
+  { key: 'name', label: '板块' },
+  { key: 'priorFour', label: '此前 4 日' },
+  { key: 'r1', label: '当日涨幅' },
+  { key: 'r5', label: '5 日涨幅' },
+  { key: 'r20', label: '20 日涨幅' },
+  { key: 'breadth', label: '上涨占比' },
+  { key: 'cashRatio', label: '成交额倍数' },
+] as const
+const streakColumns = [
+  { key: 'days5', field: 'streak5', label: '5 日榜' },
+  { key: 'days20', field: 'streak20', label: '20 日榜' },
+] as const
+type ComparisonKey = typeof comparisonColumns[number]['key'] | typeof streakColumns[number]['key']
+function streakText(streak?: Streak | null) {
+  return streak ? (streak.partial ? '≥' : '') + streak.days + ' 天' : streak === null ? '—' : '待核'
+}
+function streakTitle(label: string, streak?: Streak | null) {
+  if (!streak) return label + (streak === null ? '当日未入选' : '连续入选记录待核')
+  return label + '自 ' + streak.since + ' 起连续入选' + (streak.partial ? '，更早记录不完整' : '')
+}
+const comparisonSort = ref<Sort<ComparisonKey>>({ key: 'r5', direction: 'descending' })
+// Snapshot boards are unique by code across both windows, including in legacy briefs.
+const comparison = computed(() => sorted((report.value?.boards ?? []).map(b => ({
+  ...b,
+  days5: b.streak5?.days, days20: b.streak20?.days,
+  priorFour: b.r5 === null || b.r1 <= -100 ? null : Math.round((b.r5 - b.r1) * 10000 / (100 + b.r1)) / 100,
+  breadth: b.trading ? b.up / b.trading : null,
+})), comparisonSort.value))
 const dates = ref<string[]>([])
 const selected = ref('')
 const loading = ref(false)
@@ -98,6 +118,7 @@ const stockColumns = [
   { key: 'r1', label: '当日涨幅' },
   { key: 'r5', label: '5 日涨幅' },
   { key: 'r20', label: '20 日涨幅' },
+  { key: 'drawdown20', label: '20 日高点回撤' },
   { key: 'hotRank', label: '人气排名' },
 ] as const
 const stockHeaders = computed(() => stockColumns.filter(c => c.key !== 'hotRank' || report.value?.hot))
@@ -158,7 +179,7 @@ const candidates = computed(() => {
     const types = new Set(periodHits.map(h => boardTypes.value.get(h.board)))
     const both = types.has('行业') && types.has('概念')
     const hits = periodHits.filter(h => boardCodes.value.has(h.board) && (!board.value || h.board === board.value))
-    return { ...s, hits, both, bestRank: Math.min(...hits.map(h => h.rank)), hotRank: hotRanks.value.get(s.code) }
+    return { ...s, drawdown20: s.drawdown20 ?? null, hits, both, bestRank: Math.min(...hits.map(h => h.rank)), hotRank: hotRanks.value.get(s.code) }
   }).filter(s => s.hits.length)
 })
 const sharedStocks = computed(() => candidates.value.filter(s => s.both && (!focusOnly.value || focusCodes.value.has(s.code))))
@@ -200,9 +221,10 @@ function reset() {
   setOverlap(false)
   resetControls()
 }
-async function showSharedStocks() {
+async function showBoardStocks(code: string) {
   resetControls()
-  await setOverlap(true)
+  board.value = code
+  await setOverlap(false)
   await nextTick()
   stockSection.value?.scrollIntoView({ block: 'start', behavior: 'instant' })
 }
@@ -276,6 +298,7 @@ onUnmounted(() => controller?.abort())
         <button class="refresh" :disabled="loading" @click="load">刷新快照</button>
       </div>
     </header>
+    <StockStrengthJob @completed="load" />
     <p v-if="loading" class="notice" role="status">正在读取筛选快照…</p>
     <p v-else-if="error" class="notice" role="alert">{{ error }}</p>
     <p v-else-if="!report" class="notice">暂无筛选快照。收盘筛选成功后，点击「刷新快照」查看。</p>
@@ -289,15 +312,6 @@ onUnmounted(() => controller?.abort())
           <div>
             <p class="lead">{{ brief.headline }}</p>
             <p>{{ brief.sections[0].text }}</p>
-            <section v-if="sharedBrief" class="shared-brief">
-              <div class="line">
-                <h3>行业与概念重合股</h3>
-                <span v-if="'note' in sharedBrief">{{ sharedBrief.note }}</span>
-                <span v-else>新增 {{ sharedBrief.added.length }} · 持续 {{ sharedBrief.kept.length }} · 退出 {{ sharedBrief.removed.length }}</span>
-                <button v-if="'added' in sharedBrief || sharedBrief.current" class="pick" @click="showSharedStocks">查看本期重合股</button>
-              </div>
-              <p v-if="overlapText">{{ overlapText }}</p>
-            </section>
           </div>
           <div v-if="review || brief.watch" class="brief-followup">
             <section v-if="review" class="review">
@@ -308,6 +322,9 @@ onUnmounted(() => controller?.abort())
                 <time v-else :datetime="review.date">{{ review.date }}</time>
               </h3>
               <p>{{ review.note ?? review.conclusion }}</p>
+              <p v-for="item in review.items" :key="item.point" class="review-result">
+                <strong>{{ item.status }}</strong> {{ item.evidence }} {{ item.revision }}
+              </p>
             </section>
             <section v-if="brief.watch" class="next-checks">
               <h3>下个交易日验证</h3>
@@ -315,6 +332,60 @@ onUnmounted(() => controller?.abort())
             </section>
           </div>
         </div>
+        <section v-if="comparison.length" class="continuity">
+          <div class="line">
+            <h3>主线持续性 <span>全部 {{ comparison.length }} 个板块</span></h3>
+            <span>点击表头排序 · 点击板块查看强势股</span>
+          </div>
+          <p v-if="continuity" class="interpretation">{{ continuity.analysis }}</p>
+          <div class="scroll">
+            <table aria-label="主线持续性对照">
+              <thead><tr>
+                <th v-for="c in comparisonColumns" :key="c.key" scope="col"
+                  :aria-sort="comparisonSort.key === c.key ? comparisonSort.direction : undefined">
+                  <button class="sort" type="button" @click="comparisonSort = nextSort(comparisonSort, c.key)">
+                    {{ c.label }}<span aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="streaks"
+                  :aria-sort="streakColumns.some(c => c.key === comparisonSort.key) ? comparisonSort.direction : undefined">
+                  连续入选
+                  <div class="streak-pair">
+                    <button v-for="c in streakColumns" :key="c.key" class="sort" type="button"
+                      :aria-label="c.label + '连续入选天数'" :aria-pressed="comparisonSort.key === c.key"
+                      @click="comparisonSort = nextSort(comparisonSort, c.key)">
+                      {{ c.label }}<span aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </th>
+              </tr></thead>
+              <tbody>
+                <tr v-for="b in comparison" :key="b.code">
+                  <th scope="row"><button class="pick" :aria-label="'查看' + b.name + '强势股'" @click="showBoardStocks(b.code)">{{ b.name }}</button></th>
+                  <td>{{ pct(b.priorFour) }}</td>
+                  <td>{{ pct(b.r1) }}</td>
+                  <td>{{ pct(b.r5) }}</td>
+                  <td>{{ pct(b.r20) }}</td>
+                  <td>
+                    <template v-if="b.breadth !== null">
+                      <span class="counts">{{ b.up }} / {{ b.trading }}</span>{{ (b.breadth * 100).toFixed(1) }}%
+                    </template>
+                    <template v-else>—</template>
+                  </td>
+                  <td>{{ Number.isFinite(b.cashRatio) ? b.cashRatio.toFixed(2) + ' 倍' : '—' }}</td>
+                  <td class="streaks">
+                    <div class="streak-pair">
+                      <span v-for="c in streakColumns" :key="c.key" :title="streakTitle(c.label, b[c.field])"
+                        :aria-label="c.label + ' ' + streakText(b[c.field])">{{ streakText(b[c.field]) }}</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="basis">连续入选按历次实际榜单分开计数，含所选交易日。— 表示当日未入该榜，≥ 表示更早记录不完整。</p>
+          <p class="basis">此前 4 日为近 5 日剔除今天后的累计涨幅估算。上涨占比按有交易的成分股计算，成交额与此前 5 日均值比较。</p>
+        </section>
       </article>
       <p v-else-if="report.date === dates[0] && report.date < '2026-12-22'" class="sheet pending">
         收盘简报将从 2026-12-22 起随交易日 16:00 的筛选结果发布。
@@ -341,6 +412,7 @@ onUnmounted(() => controller?.abort())
       <section class="sheet">
         <div class="line tools">
           <h2>主线板块</h2>
+          <span v-if="report.minBoardMembers">成分股 ≥ {{ report.minBoardMembers }} 只</span>
           <div class="line tabs board-categories" role="group" aria-label="板块类型">
             <button v-for="tab in categories" :key="tab.label" type="button"
               :aria-pressed="category === tab.label" :disabled="!tab.count" @click="selectCategory(tab.label)">
@@ -425,9 +497,10 @@ onUnmounted(() => controller?.abort())
             当前关注 <b>{{ focusedStocks.length }}</b>
           </button>
           <span v-else>未能读取东方财富「关注」分组</span>
-          <span v-if="overlapOnly">所选周期内同时入选行业与概念。此表新增、持续按强势股总榜统计，重合名单变化见收盘简报。</span>
+          <span v-if="overlapOnly">所选周期内同时入选行业与概念。新增、持续按强势股总榜统计。</span>
           <span v-else-if="report.hot">各板块按 5 日、20 日涨幅各取前 20 名，合并后按代码去重。板块内排名按当前筛选范围的最好名次排序。</span>
           <span v-if="categories.some(tab => tab.label === '未分类')">未分类板块不参与重合判定。</span>
+          <span v-if="status !== '移出'">回撤按收盘价相对含当日在内的近 20 个交易日最高价计算，未复权。悬停可看高点价格和日期。</span>
         </div>
         <template v-if="status === '移出'">
           <p class="foot">以下股票曾入选 {{ change?.since }} 的名单，本期已移出。仅按名称或代码搜索。</p>
@@ -459,6 +532,10 @@ onUnmounted(() => controller?.abort())
                 </div></td>
                 <td class="num">{{ s.price.toFixed(2) }}</td>
                 <td v-for="key in (['r1','r5','r20'] as const)" :key="key" class="num" :class="{ down: (s[key] ?? 0) < 0 }">{{ pct(s[key]) }}</td>
+                <td class="num drawdown" :title="s.high20 != null && s.high20Date
+                  ? s.high20Date + ' 高点 ' + s.high20.toFixed(2) + ' 元' : '近 20 个交易日日线不完整或价格无法核对'">
+                  {{ pct(s.drawdown20) }}
+                </td>
                 <td v-if="report.hot" class="num">{{ s.hotRank ?? '—' }}</td>
               </tr>
             </tbody>

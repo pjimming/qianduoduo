@@ -356,6 +356,24 @@ const router = createRouter({
       },
     },
     {
+      path: '/investment/trading-manual',
+      name: 'investment-trading-manual',
+      component: () => import('@/views/TradingManualView.vue'),
+      meta: {
+        module: 'investment',
+        title: '投资 · 交易手册 · 钱多多',
+      },
+    },
+    {
+      path: '/investment/scoring',
+      name: 'investment-scoring',
+      component: () => import('@/views/InvestmentScoringView.vue'),
+      meta: {
+        module: 'investment',
+        title: '投资 · 选股 · 钱多多',
+      },
+    },
+    {
       path: '/investment/research/:slug',
       name: 'investment-report',
       component: () => import('@/views/InvestmentReportView.vue'),
